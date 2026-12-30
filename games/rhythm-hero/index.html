@@ -849,6 +849,7 @@ document.getElementById("rhythmQuiz").hidden = true;
 document.getElementById("rhythmMaster").hidden = true;
   document.getElementById("listeningChallenge").hidden = true;
   stopBeat();
+  stopListeningPlayback();
 
   currentLevel = level;
 
@@ -1675,45 +1676,42 @@ function showListeningQuestion() {
 async function playListeningRhythm() {
   if (listeningPlaying || listeningAnswered) return;
 
-  const playButton =
-    document.getElementById("playRhythmButton");
+  const playButton = document.getElementById("playRhythmButton");
+  const feedback = document.getElementById("listeningFeedback");
 
-  const feedback =
-    document.getElementById("listeningFeedback");
+  const audioFiles = {
+    "2/4": "rhythm-02-04.wav",
+    "3/4": "rhythm-03-04.wav",
+    "4/4": "rhythm-04-04.wav",
+    "6/8": "rhythm-06-08.wav",
+    "9/8": "rhythm-09-08.wav",
+    "12/8": "rhythm-12-08.wav"
+  };
 
   try {
     const question = listeningQuestions[listeningIndex];
+    const filename = audioFiles[question.time];
 
-    // Select the correct recording for the time signature
-    const audioFiles = {
-      "2/4": "audio/rhythm-02-04.wav",
-      "3/4": "audio/rhythm-03-04.wav",
-      "4/4": "audio/rhythm-04-04.wav",
-      "6/8": "audio/rhythm-06-08.wav",
-      "9/8": "audio/rhythm-09-08.wav",
-      "12/8": "audio/rhythm-12-08.wav"
-    };
-
-    const audioPath = audioFiles[question.time];
-
-    if (!audioPath) {
-      throw new Error("Audio recording not found.");
+    if (!filename) {
+      throw new Error("No recording assigned to this question.");
     }
+
+    const audioPath = new URL(
+      "audio/" + filename,
+      window.location.href
+    ).href;
 
     listeningPlaying = true;
     playButton.disabled = true;
     playButton.textContent = "♪ Loading...";
+    feedback.textContent = "";
 
-    // Create the audio player
     const audio = new Audio(audioPath);
-
-    // Keep a reference so playback can be stopped
     listeningAudio = audio;
 
     audio.onended = () => {
       listeningPlaying = false;
       listeningAudio = null;
-
       playButton.disabled = false;
       playButton.textContent = "↻ Play Again";
     };
@@ -1721,29 +1719,26 @@ async function playListeningRhythm() {
     audio.onerror = () => {
       listeningPlaying = false;
       listeningAudio = null;
-
       playButton.disabled = false;
       playButton.textContent = "▶ Play Rhythm";
 
       feedback.textContent =
-        "Unable to load the recording. Please check the audio file.";
+        "Recording not found. Check the audio folder and filename.";
     };
 
-    playButton.textContent = "♪ Playing...";
-
     await audio.play();
+    playButton.textContent = "♪ Playing...";
 
   } catch (error) {
     listeningPlaying = false;
     listeningAudio = null;
-
     playButton.disabled = false;
     playButton.textContent = "▶ Play Rhythm";
 
     feedback.textContent =
-      "Unable to play the recording. Please try again.";
+      "Unable to play audio: " + error.message;
 
-    console.error("Listening audio error:", error);
+    console.error("Listening Challenge error:", error);
   }
 }
 
