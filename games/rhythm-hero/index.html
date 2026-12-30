@@ -325,6 +325,135 @@ footer {
   font-size: 0.9rem;
 }
 
+/* RHYTHM EXPLORER QUIZ */
+
+.quiz-panel[hidden] {
+  display: none;
+}
+
+#beatGame[hidden] {
+  display: none;
+}
+
+.quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 800;
+  margin: 20px 0 12px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--light);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--purple);
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.question-card {
+  background: #F5FAFF;
+  padding: 28px 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.question-label {
+  color: #6B69C9;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.question-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  margin: 15px 0;
+}
+
+.question-hint {
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.answer-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.answer-option {
+  padding: 15px 10px;
+  background: white;
+  border: 2px solid #DCEFFC;
+  border-radius: 14px;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.answer-option:hover:not(:disabled) {
+  border-color: var(--sky);
+  background: #EAF7FF;
+}
+
+.answer-option:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.answer-option.correct {
+  background: #DDF6E8;
+  border-color: #43B779;
+  color: #176B42;
+}
+
+.answer-option.incorrect {
+  background: #FFE5E5;
+  border-color: #E58A8A;
+  color: #A43B3B;
+}
+
+.quiz-feedback {
+  min-height: 45px;
+  margin: 20px 0 10px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+#nextQuestionButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media(max-width: 450px) {
+  .answer-options {
+    grid-template-columns: 1fr;
+  }
+
+  .question-card {
+    padding: 22px 14px;
+  }
+
+  .quiz-progress {
+    font-size: 0.85rem;
+  }
+}
+  
 @media(max-width: 750px) {
   .level-grid {
     grid-template-columns: 1fr;
@@ -413,11 +542,16 @@ footer {
 
   </section>
 
-  <section class="game-area" id="gameArea">
-    <h2 id="gameTitle">Beat Beginner</h2>
-    <p class="game-description" id="gameDescription">
-      Get ready to follow the beat!
-    </p>
+ 
+<section class="game-area" id="gameArea">
+
+  <h2 id="gameTitle">Beat Beginner</h2>
+  <p class="game-description" id="gameDescription">
+    Get ready to follow the beat!
+  </p>
+
+  <!-- LEVEL 1: BEAT BEGINNER -->
+  <div id="beatGame">
 
     <p><strong>Follow the four beats:</strong></p>
 
@@ -443,28 +577,63 @@ footer {
     </p>
 
     <div class="score-board">
-  <div class="score-item">
-    <span>🎯 Score</span>
-    <strong id="scoreValue">0</strong>
+      <div class="score-item">
+        <span>🎯 Score</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+      <div class="score-item">
+        <span>👆 Your Taps</span>
+        <strong id="tapCount">0</strong>
+      </div>
+      <div class="score-item">
+        <span>⭐ Accuracy</span>
+        <strong id="accuracyValue">0%</strong>
+      </div>
+    </div>
+
+    <p id="resultMessage" class="game-message" aria-live="polite"></p>
+
   </div>
 
-  <div class="score-item">
-    <span>👆 Your Taps</span>
-    <strong id="tapCount">0</strong>
+  <!-- LEVEL 2: RHYTHM EXPLORER -->
+  <div id="rhythmQuiz" class="quiz-panel" hidden>
+
+    <div class="quiz-progress">
+      <span id="questionNumber">Question 1 of 8</span>
+      <span id="quizScore">Score: 0</span>
+    </div>
+
+    <div class="progress-track">
+      <div id="quizProgress" class="progress-fill"></div>
+    </div>
+
+    <div class="question-card">
+      <span class="question-label">MUSICAL KNOWLEDGE</span>
+
+      <h3 id="questionText">Question goes here</h3>
+
+      <p id="questionHint" class="question-hint"></p>
+
+      <div id="answerOptions" class="answer-options"></div>
+
+      <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+
+      <button id="nextQuestionButton"
+        class="play-button"
+        onclick="nextQuestion()"
+        disabled>
+        Next Question →
+      </button>
+    </div>
+
   </div>
 
-  <div class="score-item">
-    <span>⭐ Accuracy</span>
-    <strong id="accuracyValue">0%</strong>
-  </div>
-</div>
+  <button class="play-button" onclick="backToLevels()">
+    ← Back to Levels
+  </button>
 
-<p id="resultMessage" class="game-message" aria-live="polite"></p>
+</section>
 
-    <button class="play-button" onclick="backToLevels()">
-      ← Back to Levels
-    </button>
-  </section>
 
 </main>
 
@@ -505,6 +674,7 @@ const levelDetails = {
   }
 };
 
+
 function startLevel(level) {
   stopBeat();
 
@@ -516,15 +686,25 @@ function startLevel(level) {
   document.getElementById("gameDescription").textContent =
     levelDetails[level].description;
 
-  resetScore();
-
-  document.getElementById("gameMessage").textContent =
-    "Press Start Beat when you're ready!";
-
-  document.getElementById("startBeatButton").disabled = false;
-  document.getElementById("tapButton").disabled = true;
-
   document.getElementById("gameArea").classList.add("active");
+
+  if (level === 2) {
+    document.getElementById("beatGame").hidden = true;
+    document.getElementById("rhythmQuiz").hidden = false;
+
+    startRhythmQuiz();
+  } else {
+    document.getElementById("beatGame").hidden = false;
+    document.getElementById("rhythmQuiz").hidden = true;
+
+    resetScore();
+
+    document.getElementById("gameMessage").textContent =
+      "Press Start Beat when you're ready!";
+
+    document.getElementById("startBeatButton").disabled = false;
+    document.getElementById("tapButton").disabled = true;
+  }
 
   document.getElementById("gameArea").scrollIntoView({
     behavior: "smooth",
@@ -747,6 +927,217 @@ function backToLevels() {
   });
 }
 
+// RHYTHM EXPLORER - LEVEL 2
+
+const rhythmQuestions = [
+  {
+    question: "How many quarter-note beats does a whole note receive?",
+    hint: "Think about the longest basic note value in this activity.",
+    options: ["1 beat", "2 beats", "3 beats", "4 beats"],
+    answer: "4 beats",
+    explanation: "A whole note receives 4 quarter-note beats."
+  },
+  {
+    question: "How many beats does a half note receive?",
+    hint: "A half note is half the duration of a whole note.",
+    options: ["1 beat", "2 beats", "3 beats", "4 beats"],
+    answer: "2 beats",
+    explanation: "A half note receives 2 quarter-note beats."
+  },
+  {
+    question: "How many beats does a quarter note receive?",
+    hint: "This is our basic counting beat.",
+    options: ["1 beat", "2 beats", "3 beats", "4 beats"],
+    answer: "1 beat",
+    explanation: "A quarter note receives 1 beat."
+  },
+  {
+    question: "How many beats does an eighth note receive?",
+    hint: "Two eighth notes fit into one quarter-note beat.",
+    options: ["1 beat", "Half a beat", "2 beats", "4 beats"],
+    answer: "Half a beat",
+    explanation: "An eighth note receives half a quarter-note beat."
+  },
+  {
+    question: "How many beats does a quarter rest receive?",
+    hint: "A rest represents silence.",
+    options: ["Half a beat", "1 beat", "2 beats", "4 beats"],
+    answer: "1 beat",
+    explanation: "A quarter rest represents one beat of silence."
+  },
+  {
+    question: "How many beats does a half rest receive?",
+    hint: "It has the same duration as a half note.",
+    options: ["1 beat", "2 beats", "3 beats", "4 beats"],
+    answer: "2 beats",
+    explanation: "A half rest represents two beats of silence."
+  },
+  {
+    question: "A 4/4 bar contains two quarter notes. What note completes the bar?",
+    hint: "A 4/4 bar contains four quarter-note beats.",
+    options: ["Whole note", "Half note", "Eighth note", "Quarter note"],
+    answer: "Half note",
+    explanation: "Two quarter notes use two beats. A half note fills the remaining two beats."
+  },
+  {
+    question: "A 4/4 bar contains one half note and two quarter notes. How many beats are there?",
+    hint: "Add the durations together.",
+    options: ["2 beats", "3 beats", "4 beats", "5 beats"],
+    answer: "4 beats",
+    explanation: "A half note has 2 beats and two quarter notes have 2 more. Total = 4 beats."
+  }
+];
+
+let quizIndex = 0;
+let quizPoints = 0;
+let quizAnswered = false;
+
+function startRhythmQuiz() {
+  quizIndex = 0;
+  quizPoints = 0;
+  quizAnswered = false;
+
+  showRhythmQuestion();
+}
+
+function showRhythmQuestion() {
+  const question = rhythmQuestions[quizIndex];
+
+  quizAnswered = false;
+
+  document.getElementById("questionNumber").textContent =
+    "Question " + (quizIndex + 1) + " of " + rhythmQuestions.length;
+
+  document.getElementById("quizScore").textContent =
+    "Score: " + quizPoints;
+
+  document.getElementById("quizProgress").style.width =
+    ((quizIndex / rhythmQuestions.length) * 100) + "%";
+
+  document.getElementById("questionText").textContent =
+    question.question;
+
+  document.getElementById("questionHint").textContent =
+    question.hint;
+
+  document.getElementById("quizFeedback").textContent = "";
+
+  const optionsContainer =
+    document.getElementById("answerOptions");
+
+  optionsContainer.innerHTML = "";
+
+  question.options.forEach(option => {
+    const button = document.createElement("button");
+
+    button.className = "answer-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      checkRhythmAnswer(option, button);
+    });
+
+    optionsContainer.appendChild(button);
+  });
+
+  const nextButton =
+    document.getElementById("nextQuestionButton");
+
+  nextButton.disabled = true;
+  nextButton.textContent =
+    quizIndex === rhythmQuestions.length - 1
+      ? "See My Results →"
+      : "Next Question →";
+}
+
+function checkRhythmAnswer(selected, selectedButton) {
+  if (quizAnswered) return;
+
+  quizAnswered = true;
+
+  const question = rhythmQuestions[quizIndex];
+  const buttons = document.querySelectorAll(".answer-option");
+
+  buttons.forEach(button => {
+    button.disabled = true;
+
+    if (button.textContent === question.answer) {
+      button.classList.add("correct");
+    }
+  });
+
+  if (selected === question.answer) {
+    quizPoints += 10;
+
+    document.getElementById("quizFeedback").textContent =
+      "Correct! 🌟 " + question.explanation;
+  } else {
+    selectedButton.classList.add("incorrect");
+
+    document.getElementById("quizFeedback").textContent =
+      "Not quite! The correct answer is " +
+      question.answer + ". " + question.explanation;
+  }
+
+  document.getElementById("quizScore").textContent =
+    "Score: " + quizPoints;
+
+  document.getElementById("nextQuestionButton").disabled = false;
+}
+
+function nextQuestion() {
+  if (!quizAnswered) return;
+
+  if (quizIndex < rhythmQuestions.length - 1) {
+    quizIndex++;
+    showRhythmQuestion();
+  } else {
+    showRhythmResults();
+  }
+}
+
+function showRhythmResults() {
+  document.getElementById("questionNumber").textContent =
+    "Challenge Completed!";
+
+  document.getElementById("quizProgress").style.width = "100%";
+
+  document.getElementById("questionText").textContent =
+    "Well done, Rhythm Explorer! 🏆";
+
+  document.getElementById("questionHint").textContent =
+    "You have completed all eight questions.";
+
+  document.getElementById("answerOptions").innerHTML = "";
+
+  const percentage = Math.round(
+    (quizPoints / (rhythmQuestions.length * 10)) * 100
+  );
+
+  let message = "Keep practising!";
+
+  if (percentage === 100) {
+    message = "Perfect performance! You're a Rhythm Star! 🌟";
+  } else if (percentage >= 70) {
+    message = "Excellent work! You understand rhythm values well! 🎵";
+  } else if (percentage >= 40) {
+    message = "Good effort! Keep practising your note values.";
+  }
+
+  document.getElementById("quizFeedback").textContent =
+    "Final Score: " + quizPoints + "/80 | " +
+    "Accuracy: " + percentage + "% | " + message;
+
+  document.getElementById("quizScore").textContent =
+    "Final Score: " + quizPoints;
+
+  const nextButton =
+    document.getElementById("nextQuestionButton");
+
+  nextButton.disabled = false;
+  nextButton.textContent = "Play Again ↻";
+  nextButton.onclick = startRhythmQuiz;
+}
 window.addEventListener("beforeunload", stopBeat);
 </script>
 
