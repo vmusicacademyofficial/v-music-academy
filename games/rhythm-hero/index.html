@@ -1605,7 +1605,9 @@ let listeningPoints = 0;
 let listeningAnswered = false;
 let listeningPlaying = false;
 let listeningPlaybackTimer = null;
+let listeningAudio = null;
 let listeningOscillators = [];
+  
 
 function startListeningChallenge() {
   stopListeningPlayback();
@@ -1669,114 +1671,97 @@ function showListeningQuestion() {
   });
 }
 
+
 async function playListeningRhythm() {
   if (listeningPlaying || listeningAnswered) return;
 
+  const playButton =
+    document.getElementById("playRhythmButton");
+
+  const feedback =
+    document.getElementById("listeningFeedback");
+
   try {
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioContextClass) {
-      document.getElementById("listeningFeedback").textContent =
-        "Audio is not supported in this browser.";
-      return;
-    }
-
-    if (!audioContext) {
-      audioContext = new AudioContextClass();
-    }
-
-    if (audioContext.state === "suspended") {
-      await audioContext.resume();
-    }
-
     const question = listeningQuestions[listeningIndex];
 
-    const pulseDuration = 0.6;
-    const subdivisionDuration =
-      pulseDuration / question.groupSize;
+    // Select the correct recording for the time signature
+    const audioFiles = {
+      "2/4": "audio/rhythm-02-04.wav",
+      "3/4": "audio/rhythm-03-04.wav",
+      "4/4": "audio/rhythm-04-04.wav",
+      "6/8": "audio/rhythm-06-08.wav",
+      "9/8": "audio/rhythm-09-08.wav",
+      "12/8": "audio/rhythm-12-08.wav"
+    };
 
-    const subdivisionsPerBar =
-      question.beats * question.groupSize;
+    const audioPath = audioFiles[question.time];
 
-    const totalSubdivisions = subdivisionsPerBar * 2;
-
-    const startAt = audioContext.currentTime + 0.15;
-
-    listeningPlaying = true;
-
-    const playButton =
-      document.getElementById("playRhythmButton");
-
-    playButton.disabled = true;
-    playButton.textContent = "♪ Playing...";
-
-    for (let i = 0; i < totalSubdivisions; i++) {
-      const accent = i % question.groupSize === 0;
-
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-
-      oscillator.type = "sine";
-      oscillator.frequency.value = accent ? 880 : 560;
-
-      const noteTime =
-        startAt + i * subdivisionDuration;
-
-      gain.gain.setValueAtTime(0.0001, noteTime);
-
-      gain.gain.exponentialRampToValueAtTime(
-        accent ? 0.28 : 0.13,
-        noteTime + 0.015
-      );
-
-      gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        noteTime + 0.11
-      );
-
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-
-      oscillator.start(noteTime);
-      oscillator.stop(noteTime + 0.12);
-
-      listeningOscillators.push(oscillator);
+    if (!audioPath) {
+      throw new Error("Audio recording not found.");
     }
 
-    const totalDuration =
-      totalSubdivisions * subdivisionDuration;
+    listeningPlaying = true;
+    playButton.disabled = true;
+    playButton.textContent = "♪ Loading...";
 
-    listeningPlaybackTimer = setTimeout(() => {
+    // Create the audio player
+    const audio = new Audio(audioPath);
+
+    // Keep a reference so playback can be stopped
+    listeningAudio = audio;
+
+    audio.onended = () => {
       listeningPlaying = false;
-      listeningOscillators = [];
+      listeningAudio = null;
 
       playButton.disabled = false;
       playButton.textContent = "↻ Play Again";
-    }, (totalDuration + 0.25) * 1000);
+    };
+
+    audio.onerror = () => {
+      listeningPlaying = false;
+      listeningAudio = null;
+
+      playButton.disabled = false;
+      playButton.textContent = "▶ Play Rhythm";
+
+      feedback.textContent =
+        "Unable to load the recording. Please check the audio file.";
+    };
+
+    playButton.textContent = "♪ Playing...";
+
+    await audio.play();
 
   } catch (error) {
     listeningPlaying = false;
-
-    document.getElementById("listeningFeedback").textContent =
-      "Unable to play the rhythm. Please try again.";
-
-    const playButton =
-      document.getElementById("playRhythmButton");
+    listeningAudio = null;
 
     playButton.disabled = false;
     playButton.textContent = "▶ Play Rhythm";
+
+    feedback.textContent =
+      "Unable to play the recording. Please try again.";
+
+    console.error("Listening audio error:", error);
   }
 }
 
+
 function stopListeningPlayback() {
+  if (listeningAudio) {
+    listeningAudio.pause();
+    listeningAudio.currentTime = 0;
+    listeningAudio = null;
+  }
+
   clearTimeout(listeningPlaybackTimer);
 
   listeningOscillators.forEach(oscillator => {
     try {
       oscillator.stop();
     } catch (error) {
-      // The oscillator may have already stopped.
+      // Oscillator may have already stopped.
     }
   });
 
