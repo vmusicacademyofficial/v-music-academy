@@ -567,6 +567,31 @@ footer {
 
   </section>
 
+    <!-- BONUS CHALLENGE CARD -->
+  <section class="level-grid" style="margin-top: 22px;">
+
+    <div class="level-card">
+      <div class="level-icon">🎧</div>
+
+      <h3>Listening Challenge</h3>
+
+      <p>
+        Listen to musical rhythms and identify
+        their time signatures.
+      </p>
+
+      <span class="level-label">
+        Bonus Challenge · Listening
+      </span>
+
+      <br>
+
+      <button class="play-button" onclick="startLevel(4)">
+        Start Challenge →
+      </button>
+    </div>
+
+  </section>
  
 <section class="game-area" id="gameArea">
 
@@ -719,6 +744,54 @@ footer {
 
   </section>
 
+    <!-- BONUS CHALLENGE: LISTENING CHALLENGE -->
+  <section id="listeningChallenge" class="quiz-panel" hidden>
+
+    <div class="quiz-progress">
+      <span id="listeningQuestionNumber">
+        Question 1 of 6
+      </span>
+
+      <span>
+        Score: <span id="listeningScore">0</span>
+      </span>
+    </div>
+
+    <div class="progress-track">
+      <div id="listeningProgress" class="progress-fill"></div>
+    </div>
+
+    <div class="question-card">
+
+      <span class="question-label">
+        🎧 TIME SIGNATURE LISTENING CHALLENGE
+      </span>
+
+      <h3 id="listeningQuestionText">
+        Listen carefully and identify the time signature.
+      </h3>
+
+      <button id="playRhythmButton" class="play-button">
+        ▶ Play Rhythm
+      </button>
+
+      <p id="listeningHint" class="question-hint"></p>
+
+      <div id="listeningOptions" class="answer-options"></div>
+
+      <p id="listeningFeedback" class="quiz-feedback"
+         aria-live="polite"></p>
+
+      <button id="listeningNextButton"
+              class="play-button"
+              hidden>
+        Next Question →
+      </button>
+
+    </div>
+
+  </section>
+
   <button class="play-button" onclick="backToLevels()">
     ← Back to Levels
   </button>
@@ -767,6 +840,10 @@ const levelDetails = {
 
 
 function startLevel(level) {
+  document.getElementById("beatGame").hidden = true;
+document.getElementById("rhythmQuiz").hidden = true;
+document.getElementById("rhythmMaster").hidden = true;
+  document.getElementById("listeningChallenge").hidden = true;
   stopBeat();
 
   currentLevel = level;
@@ -788,10 +865,14 @@ function startLevel(level) {
     startRhythmQuiz();
 
   } else if (level === 3) {
-    document.getElementById("rhythmMaster").hidden = false;
-    startRhythmMaster();
+  document.getElementById("rhythmMaster").hidden = false;
+  startRhythmMaster();
 
-  } else {
+} else if (level === 4) {
+  document.getElementById("listeningChallenge").hidden = false;
+  startListeningChallenge();
+
+} else {
     document.getElementById("beatGame").hidden = false;
 
     resetScore();
@@ -1012,6 +1093,7 @@ function stopBeat() {
 
 function backToLevels() {
   stopBeat();
+  stopListeningPlayback();
 
   document.getElementById("gameArea").classList.remove("active");
 
@@ -1466,6 +1548,344 @@ function showRhythmResults() {
   nextButton.textContent = "Play Again ↻";
   nextButton.onclick = startRhythmQuiz;
 }
+
+// ======================================
+// BONUS CHALLENGE - LISTENING CHALLENGE
+// ======================================
+
+const listeningQuestions = [
+  {
+    time: "2/4",
+    beats: 2,
+    groupSize: 2,
+    explanation: "2/4 is simple duple time. It has two main crotchet beats, each divided into two quavers."
+  },
+  {
+    time: "3/4",
+    beats: 3,
+    groupSize: 2,
+    explanation: "3/4 is simple triple time. It has three main crotchet beats, each divided into two quavers."
+  },
+  {
+    time: "4/4",
+    beats: 4,
+    groupSize: 2,
+    explanation: "4/4 is simple quadruple time. It has four main crotchet beats, each divided into two quavers."
+  },
+  {
+    time: "6/8",
+    beats: 2,
+    groupSize: 3,
+    explanation: "6/8 is compound duple time. It has two main dotted-crotchet beats, each divided into three quavers."
+  },
+  {
+    time: "9/8",
+    beats: 3,
+    groupSize: 3,
+    explanation: "9/8 is compound triple time. It has three main dotted-crotchet beats, each divided into three quavers."
+  },
+  {
+    time: "12/8",
+    beats: 4,
+    groupSize: 3,
+    explanation: "12/8 is compound quadruple time. It has four main dotted-crotchet beats, each divided into three quavers."
+  }
+];
+
+const listeningOptions = [
+  "2/4", "3/4", "4/4", "6/8", "9/8", "12/8"
+];
+
+let listeningIndex = 0;
+let listeningPoints = 0;
+let listeningAnswered = false;
+let listeningPlaying = false;
+let listeningPlaybackTimer = null;
+let listeningOscillators = [];
+
+function startListeningChallenge() {
+  stopListeningPlayback();
+
+  listeningIndex = 0;
+  listeningPoints = 0;
+  listeningAnswered = false;
+
+  showListeningQuestion();
+}
+
+function showListeningQuestion() {
+  const question = listeningQuestions[listeningIndex];
+
+  listeningAnswered = false;
+
+  document.getElementById("listeningQuestionNumber").textContent =
+    "Question " + (listeningIndex + 1) + " of 6";
+
+  document.getElementById("listeningScore").textContent =
+    listeningPoints;
+
+  document.getElementById("listeningProgress").style.width =
+    (listeningIndex / listeningQuestions.length) * 100 + "%";
+
+  document.getElementById("listeningQuestionText").textContent =
+    "Listen carefully. Which time signature do you hear?";
+
+  document.getElementById("listeningHint").textContent =
+    "Listen to the strong beats and the grouping of the quavers.";
+
+  document.getElementById("listeningFeedback").textContent = "";
+
+  const playButton =
+    document.getElementById("playRhythmButton");
+
+  playButton.disabled = false;
+  playButton.textContent = "▶ Play Rhythm";
+  playButton.onclick = playListeningRhythm;
+
+  const nextButton =
+    document.getElementById("listeningNextButton");
+
+  nextButton.hidden = true;
+  nextButton.onclick = nextListeningQuestion;
+
+  const optionsContainer =
+    document.getElementById("listeningOptions");
+
+  optionsContainer.innerHTML = "";
+
+  listeningOptions.forEach(option => {
+    const button = document.createElement("button");
+
+    button.className = "answer-option";
+    button.textContent = option;
+
+    button.onclick = () => checkListeningAnswer(option, button);
+
+    optionsContainer.appendChild(button);
+  });
+}
+
+async function playListeningRhythm() {
+  if (listeningPlaying || listeningAnswered) return;
+
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      document.getElementById("listeningFeedback").textContent =
+        "Audio is not supported in this browser.";
+      return;
+    }
+
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+
+    const question = listeningQuestions[listeningIndex];
+
+    const pulseDuration = 0.6;
+    const subdivisionDuration =
+      pulseDuration / question.groupSize;
+
+    const subdivisionsPerBar =
+      question.beats * question.groupSize;
+
+    const totalSubdivisions = subdivisionsPerBar * 2;
+
+    const startAt = audioContext.currentTime + 0.15;
+
+    listeningPlaying = true;
+
+    const playButton =
+      document.getElementById("playRhythmButton");
+
+    playButton.disabled = true;
+    playButton.textContent = "♪ Playing...";
+
+    for (let i = 0; i < totalSubdivisions; i++) {
+      const accent = i % question.groupSize === 0;
+
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = accent ? 880 : 560;
+
+      const noteTime =
+        startAt + i * subdivisionDuration;
+
+      gain.gain.setValueAtTime(0.0001, noteTime);
+
+      gain.gain.exponentialRampToValueAtTime(
+        accent ? 0.28 : 0.13,
+        noteTime + 0.015
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        noteTime + 0.11
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(noteTime);
+      oscillator.stop(noteTime + 0.12);
+
+      listeningOscillators.push(oscillator);
+    }
+
+    const totalDuration =
+      totalSubdivisions * subdivisionDuration;
+
+    listeningPlaybackTimer = setTimeout(() => {
+      listeningPlaying = false;
+      listeningOscillators = [];
+
+      playButton.disabled = false;
+      playButton.textContent = "↻ Play Again";
+    }, (totalDuration + 0.25) * 1000);
+
+  } catch (error) {
+    listeningPlaying = false;
+
+    document.getElementById("listeningFeedback").textContent =
+      "Unable to play the rhythm. Please try again.";
+
+    const playButton =
+      document.getElementById("playRhythmButton");
+
+    playButton.disabled = false;
+    playButton.textContent = "▶ Play Rhythm";
+  }
+}
+
+function stopListeningPlayback() {
+  clearTimeout(listeningPlaybackTimer);
+
+  listeningOscillators.forEach(oscillator => {
+    try {
+      oscillator.stop();
+    } catch (error) {
+      // The oscillator may have already stopped.
+    }
+  });
+
+  listeningOscillators = [];
+  listeningPlaying = false;
+
+  const playButton =
+    document.getElementById("playRhythmButton");
+
+  if (playButton) {
+    playButton.disabled = false;
+    playButton.textContent = "▶ Play Rhythm";
+  }
+}
+
+function checkListeningAnswer(selected, selectedButton) {
+  if (listeningAnswered) return;
+
+  listeningAnswered = true;
+
+  const question = listeningQuestions[listeningIndex];
+
+  const buttons = document.querySelectorAll(
+    "#listeningOptions .answer-option"
+  );
+
+  buttons.forEach(button => {
+    button.disabled = true;
+
+    if (button.textContent === question.time) {
+      button.classList.add("correct");
+    }
+  });
+
+  const feedback =
+    document.getElementById("listeningFeedback");
+
+  if (selected === question.time) {
+    listeningPoints += 10;
+    selectedButton.classList.add("correct");
+
+    feedback.textContent =
+      "Correct! +10 points. " + question.explanation;
+
+  } else {
+    selectedButton.classList.add("incorrect");
+
+    feedback.textContent =
+      "Not quite! The correct answer is " +
+      question.time + ". " + question.explanation;
+  }
+
+  document.getElementById("listeningScore").textContent =
+    listeningPoints;
+
+  document.getElementById("listeningProgress").style.width =
+    ((listeningIndex + 1) / listeningQuestions.length) * 100 + "%";
+
+  const nextButton =
+    document.getElementById("listeningNextButton");
+
+  nextButton.textContent =
+    listeningIndex === listeningQuestions.length - 1
+      ? "See Results →"
+      : "Next Question →";
+
+  nextButton.hidden = false;
+
+  document.getElementById("playRhythmButton").disabled = true;
+}
+
+function nextListeningQuestion() {
+  if (!listeningAnswered) return;
+
+  listeningIndex++;
+
+  if (listeningIndex < listeningQuestions.length) {
+    showListeningQuestion();
+  } else {
+    showListeningResults();
+  }
+}
+
+function showListeningResults() {
+  document.getElementById("listeningQuestionNumber").textContent =
+    "Challenge Completed!";
+
+  document.getElementById("listeningQuestionText").textContent =
+    "Excellent listening, Rhythm Hero! 🏆";
+
+  document.getElementById("listeningHint").textContent =
+    "You have completed all six time-signature challenges.";
+
+  document.getElementById("listeningOptions").innerHTML = "";
+
+  document.getElementById("listeningProgress").style.width = "100%";
+
+  document.getElementById("listeningFeedback").textContent =
+    "Your final score: " + listeningPoints + " / 60";
+
+  const playButton =
+    document.getElementById("playRhythmButton");
+
+  playButton.disabled = true;
+
+  const nextButton =
+    document.getElementById("listeningNextButton");
+
+  nextButton.textContent = "Play Again ↻";
+  nextButton.hidden = false;
+  nextButton.onclick = startListeningChallenge;
+}
+ 
 window.addEventListener("beforeunload", stopBeat);
 </script>
 
