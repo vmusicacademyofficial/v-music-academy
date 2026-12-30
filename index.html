@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore music through interactive games, lessons and creative learning resources at V Music Academy.">
+  <title>V Music Academy | Learn Music Differently</title>
+
+  <style>
+    :root {
+      --sky-blue: #75C9F5;
+      --dark-navy: #173B59;
+      --light-blue: #DCEFFC;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--white);
+      color: var(--dark-navy);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--white);
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid var(--light-blue);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--dark-navy);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark-navy);
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #168BC5;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--light-blue), var(--sky-blue));
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      font-size: 1.1rem;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--dark-navy);
+      color: var(--white);
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background: #24577C;
+    }
+
+    section {
+      padding: 65px 7%;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #536A7C;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    .card {
+      background: #F5FAFE;
+      border: 1px solid var(--light-blue);
+      border-radius: 14px;
+      padding: 25px;
+    }
+
+    .card .emoji {
+      font-size: 2rem;
+    }
+
+    .card h3 {
+      margin: 12px 0 8px;
+    }
+
+    .card p {
+      color: #536A7C;
+    }
+
+    .coming-soon {
+      display: inline-block;
+      margin-top: 12px;
+      color: #1679AA;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .about {
+      background: var(--light-blue);
+    }
+
+    footer {
+      background: var(--dark-navy);
+      color: var(--white);
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    footer p {
+      margin: 5px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 65px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🎵 V Music Academy</div>
+
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#games">Game Zone</a>
+      <a href="#learning">Learning</a>
+      <a href="#teachers">Teachers</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>Discover the World of Music</h1>
+      <p>
+        Learn music, explore new sounds and develop your musical
+        knowledge through interactive games and creative lessons.
+      </p>
+      <a class="button" href="#games">Explore Music Games</a>
+    </section>
+
+    <section id="games">
+      <h2>🎮 Music Game Zone</h2>
+      <p class="intro">
+        Learn through play! Explore musical notes, rhythms,
+        scales and instruments with interactive activities.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="emoji">🎼</div>
+          <h3>Musical Note Hunter</h3>
+          <p>Discover notes on the musical staff and improve your notation skills.</p>
+          <span class="coming-soon">Coming soon</span>
+        </article>
+
+        <article class="card">
+          <div class="emoji">🥁</div>
+          <h3>Rhythm Hero</h3>
+          <p>Explore note values, beats and musical rhythms.</p>
+          <span class="coming-soon">Coming soon</span>
+        </article>
+
+        <article class="card">
+          <div class="emoji">🎹</div>
+          <h3>Scale Explorer</h3>
+          <p>Discover musical scales and understand the keyboard.</p>
+          <span class="coming-soon">Coming soon</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="learning">
+      <h2>📚 Learning Zone</h2>
+      <p class="intro">
+        Build your musical knowledge with simple explanations,
+        demonstrations and educational videos.
+      </p>
+    </section>
+
+    <section id="teachers" class="about">
+      <h2>👩‍🏫 Teacher Zone</h2>
+      <p class="intro">
+        A growing collection of classroom activities,
+        worksheets and creative teaching resources.
+      </p>
+    </section>
+
+    <section id="about">
+      <h2>About V Music Academy</h2>
+      <p class="intro">
+        Our mission is to make music education more accessible,
+        enjoyable and understandable through interactive games,
+        digital lessons and teacher-friendly resources.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>V Music Academy</strong></p>
+    <p>Learn. Play. Discover.</p>
+    <p>&copy; 2026 V Music Academy. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
