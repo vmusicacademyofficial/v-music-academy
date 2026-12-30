@@ -929,64 +929,66 @@ function backToLevels() {
 
 // RHYTHM EXPLORER - LEVEL 2
 
+
 const rhythmQuestions = [
   {
-    question: "How many quarter-note beats does a whole note receive?",
+    question: "How many crotchet beats does a semibreve receive?",
     hint: "Think about the longest basic note value in this activity.",
     options: ["1 beat", "2 beats", "3 beats", "4 beats"],
     answer: "4 beats",
-    explanation: "A whole note receives 4 quarter-note beats."
+    explanation: "A semibreve receives 4 crotchet beats."
   },
   {
-    question: "How many beats does a half note receive?",
-    hint: "A half note is half the duration of a whole note.",
+    question: "How many crotchet beats does a minim receive?",
+    hint: "A minim is half the duration of a semibreve.",
     options: ["1 beat", "2 beats", "3 beats", "4 beats"],
     answer: "2 beats",
-    explanation: "A half note receives 2 quarter-note beats."
+    explanation: "A minim receives 2 crotchet beats."
   },
   {
-    question: "How many beats does a quarter note receive?",
+    question: "How many beats does a crotchet receive?",
     hint: "This is our basic counting beat.",
     options: ["1 beat", "2 beats", "3 beats", "4 beats"],
     answer: "1 beat",
-    explanation: "A quarter note receives 1 beat."
+    explanation: "A crotchet receives 1 beat."
   },
   {
-    question: "How many beats does an eighth note receive?",
-    hint: "Two eighth notes fit into one quarter-note beat.",
+    question: "How many beats does a quaver receive?",
+    hint: "Two quavers fit into one crotchet beat.",
     options: ["1 beat", "Half a beat", "2 beats", "4 beats"],
     answer: "Half a beat",
-    explanation: "An eighth note receives half a quarter-note beat."
+    explanation: "A quaver receives half a crotchet beat."
   },
   {
-    question: "How many beats does a quarter rest receive?",
+    question: "How many beats does a crotchet rest represent?",
     hint: "A rest represents silence.",
     options: ["Half a beat", "1 beat", "2 beats", "4 beats"],
     answer: "1 beat",
-    explanation: "A quarter rest represents one beat of silence."
+    explanation: "A crotchet rest represents one beat of silence."
   },
   {
-    question: "How many beats does a half rest receive?",
-    hint: "It has the same duration as a half note.",
+    question: "How many beats does a minim rest represent?",
+    hint: "It has the same duration as a minim.",
     options: ["1 beat", "2 beats", "3 beats", "4 beats"],
     answer: "2 beats",
-    explanation: "A half rest represents two beats of silence."
+    explanation: "A minim rest represents two beats of silence."
   },
   {
-    question: "A 4/4 bar contains two quarter notes. What note completes the bar?",
-    hint: "A 4/4 bar contains four quarter-note beats.",
-    options: ["Whole note", "Half note", "Eighth note", "Quarter note"],
-    answer: "Half note",
-    explanation: "Two quarter notes use two beats. A half note fills the remaining two beats."
+    question: "A 4/4 bar contains two crotchets. Which note completes the bar?",
+    hint: "A 4/4 bar contains four crotchet beats.",
+    options: ["Semibreve", "Minim", "Quaver", "Crotchet"],
+    answer: "Minim",
+    explanation: "Two crotchets use two beats. A minim fills the remaining two beats."
   },
   {
-    question: "A 4/4 bar contains one half note and two quarter notes. How many beats are there?",
-    hint: "Add the durations together.",
+    question: "A 4/4 bar contains one minim and two crotchets. How many beats are there?",
+    hint: "Add the note values together.",
     options: ["2 beats", "3 beats", "4 beats", "5 beats"],
     answer: "4 beats",
-    explanation: "A half note has 2 beats and two quarter notes have 2 more. Total = 4 beats."
+    explanation: "A minim has 2 beats and two crotchets have 2 more. Total = 4 beats."
   }
 ];
+
 
 let quizIndex = 0;
 let quizPoints = 0;
