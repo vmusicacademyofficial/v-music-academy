@@ -331,6 +331,13 @@ footer {
   display: none;
 }
 
+  #rhythmMaster[hidden] {
+  display: none;
+}
+
+#rhythmMaster {
+  width: 100%;
+}
 #beatGame[hidden] {
   display: none;
 }
@@ -628,47 +635,46 @@ footer {
 
   </div>
 
+  <!-- LEVEL 3: RHYTHM MASTER -->
+  <section id="rhythmMaster" class="quiz-panel" hidden>
+
+    <div class="quiz-progress">
+      <span>Question <span id="masterQuestionNumber">1</span> of 8</span>
+      <span>Score: <span id="masterScore">0</span></span>
+    </div>
+
+    <div class="progress-track">
+      <div id="masterProgress" class="progress-fill"></div>
+    </div>
+
+    <div class="question-card">
+      <span class="question-label">RHYTHM MASTER CHALLENGE</span>
+
+      <h3 id="masterQuestionText">
+        Which time signature represents simple duple time?
+      </h3>
+
+      <p id="masterQuestionHint" class="question-hint"></p>
+
+      <div id="masterAnswerOptions" class="answer-options"></div>
+
+      <p id="masterFeedback" class="quiz-feedback" aria-live="polite"></p>
+
+      <button
+        id="masterNextButton"
+        class="play-button"
+        onclick="nextMasterQuestion()"
+        hidden
+      >
+        Next Question →
+      </button>
+    </div>
+
+  </section>
+
   <button class="play-button" onclick="backToLevels()">
     ← Back to Levels
   </button>
-
-</section>
-
-  <section id="rhythmMaster" hidden>
-
-  <div class="quiz-header">
-    <h2>Rhythm Master</h2>
-    <p>Challenge yourself with simple and compound time signatures!</p>
-  </div>
-
-  <div class="quiz-progress">
-    <p>Question <span id="masterQuestionNumber">1</span> of 8</p>
-    <p>Score: <span id="masterScore">0</span></p>
-  </div>
-
-  <div class="progress-bar">
-    <div id="masterProgress" class="progress-fill"></div>
-  </div>
-
-  <div class="question-card">
-    <h3 id="masterQuestionText">
-      Which time signature represents simple duple time?
-    </h3>
-
-    <p id="masterQuestionHint"></p>
-
-    <div id="masterAnswerOptions" class="answer-options"></div>
-
-    <div id="masterFeedback"></div>
-
-    <button
-      id="masterNextButton"
-      onclick="nextMasterQuestion()"
-      hidden
-    >
-      Next Question
-    </button>
-  </div>
 
 </section>
 
