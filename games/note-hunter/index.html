@@ -631,6 +631,7 @@ const noteLearning = {
   let correctAnswers = 0;
   let currentNote = "";
   let answered = false;
+  let questionSequence = createQuestionSequence();
 
   const scoreDisplay = document.getElementById("score");
   const questionDisplay = document.getElementById("questionNumber");
@@ -659,6 +660,37 @@ const noteLearning = {
     return copy;
   }
 
+  function createQuestionSequence() {
+  const sequence = [];
+
+  levels.forEach(notes => {
+    let bag = [];
+    let previousNote = "";
+
+    for (let i = 0; i < 4; i++) {
+
+      if (bag.length === 0) {
+        bag = shuffle(notes);
+
+        // Avoid repeating the previous question.
+        if (
+          bag.length > 1 &&
+          bag[bag.length - 1] === previousNote
+        ) {
+          [bag[0], bag[bag.length - 1]] =
+            [bag[bag.length - 1], bag[0]];
+        }
+      }
+
+      const nextNote = bag.pop();
+
+      sequence.push(nextNote);
+      previousNote = nextNote;
+    }
+  });
+
+  return sequence;
+}
   
 function updateStaff(note) {
   const position = noteData[note];
@@ -714,11 +746,8 @@ function updateStaff(note) {
     answered = false;
 
     const levelIndex = getCurrentLevel();
-    const availableNotes = levels[levelIndex];
 
-    currentNote = availableNotes[
-      Math.floor(Math.random() * availableNotes.length)
-    ];
+currentNote = questionSequence[questionIndex];
 
     scoreDisplay.textContent = score;
     questionDisplay.textContent =
@@ -841,6 +870,7 @@ function selectAnswer(selectedNote, button) {
     correctAnswers = 0;
     currentNote = "";
     answered = false;
+    questionSequence = createQuestionSequence();
 
     result.classList.remove("show");
     gameArea.classList.remove("hidden");
