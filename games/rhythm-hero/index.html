@@ -276,6 +276,48 @@ header {
   color: var(--navy);
 }
 
+  .score-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 550px;
+  margin: 25px auto;
+}
+
+.score-item {
+  background: #EAF6FF;
+  padding: 15px 8px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.score-item span {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.score-item strong {
+  font-size: 1.5rem;
+  color: var(--navy);
+}
+
+@media(max-width: 450px) {
+  .score-board {
+    gap: 7px;
+  }
+
+  .score-item {
+    padding: 12px 4px;
+  }
+
+  .score-item span {
+    font-size: 0.72rem;
+  }
+}
+
 footer {
   text-align: center;
   padding: 25px 15px;
@@ -400,7 +442,24 @@ footer {
       Press Start Beat when you're ready!
     </p>
 
-    <p><strong>Your taps: </strong><span id="tapCount">0</span></p>
+    <div class="score-board">
+  <div class="score-item">
+    <span>🎯 Score</span>
+    <strong id="scoreValue">0</strong>
+  </div>
+
+  <div class="score-item">
+    <span>👆 Your Taps</span>
+    <strong id="tapCount">0</strong>
+  </div>
+
+  <div class="score-item">
+    <span>⭐ Accuracy</span>
+    <strong id="accuracyValue">0%</strong>
+  </div>
+</div>
+
+<p id="resultMessage" class="game-message" aria-live="polite"></p>
 
     <button class="play-button" onclick="backToLevels()">
       ← Back to Levels
@@ -414,11 +473,22 @@ footer {
 </footer>
 
 <script>
+
 let currentLevel = 1;
 let tapCount = 0;
 let beatTimer = null;
 let beatIndex = 0;
 let gameRunning = false;
+
+const beatInterval = 800;
+const totalBeats = 16;
+
+let startTime = 0;
+let score = 0;
+let perfectCount = 0;
+let goodCount = 0;
+let lastJudgedBeat = -1;
+let audioContext = null;
 
 const levelDetails = {
   1: {
@@ -436,8 +506,9 @@ const levelDetails = {
 };
 
 function startLevel(level) {
+  stopBeat();
+
   currentLevel = level;
-  tapCount = 0;
 
   document.getElementById("gameTitle").textContent =
     levelDetails[level].title;
@@ -445,7 +516,8 @@ function startLevel(level) {
   document.getElementById("gameDescription").textContent =
     levelDetails[level].description;
 
-  document.getElementById("tapCount").textContent = "0";
+  resetScore();
+
   document.getElementById("gameMessage").textContent =
     "Press Start Beat when you're ready!";
 
@@ -460,50 +532,200 @@ function startLevel(level) {
   });
 }
 
-function startBeat() {
-  stopBeat();
-
-  beatIndex = 0;
-  gameRunning = true;
-
-  const beats = document.querySelectorAll(".beat");
-  const tapButton = document.getElementById("tapButton");
-
+function resetScore() {
   tapCount = 0;
+  score = 0;
+  perfectCount = 0;
+  goodCount = 0;
+  lastJudgedBeat = -1;
+
   document.getElementById("tapCount").textContent = "0";
-  document.getElementById("gameMessage").textContent =
-    "Follow the beat and tap along!";
+  document.getElementById("scoreValue").textContent = "0";
+  document.getElementById("accuracyValue").textContent = "0%";
+  document.getElementById("resultMessage").textContent = "";
+}
+
+function playMetronomeClick(accent = false) {
+  if (!audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = accent ? 1000 : 700;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    accent ? 0.3 : 0.18,
+    audioContext.currentTime + 0.01
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + 0.12
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.13);
+}
+
+async function startBeat() {
+  stopBeat();
+  resetScore();
+
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      document.getElementById("gameMessage").textContent =
+        "Audio is not supported in this browser.";
+      return;
+    }
+
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+
+  } catch (error) {
+    document.getElementById("gameMessage").textContent =
+      "Please allow audio playback and try again.";
+    return;
+  }
+
+  gameRunning = true;
+  beatIndex = 0;
+  startTime = performance.now() + 1000;
 
   document.getElementById("startBeatButton").disabled = true;
-  tapButton.disabled = false;
+  document.getElementById("tapButton").disabled = false;
 
-  function playNextBeat() {
+  document.getElementById("gameMessage").textContent =
+    "Get ready! The rhythm is starting...";
+
+  scheduleBeat();
+}
+
+function scheduleBeat() {
+  if (!gameRunning) return;
+
+  const expectedTime = startTime + beatIndex * beatInterval;
+  const delay = Math.max(0, expectedTime - performance.now());
+
+  beatTimer = setTimeout(() => {
     if (!gameRunning) return;
+
+    const beats = document.querySelectorAll(".beat");
 
     beats.forEach(beat => beat.classList.remove("active"));
 
-    beats[beatIndex].classList.add("active");
+    const position = beatIndex % 4;
+    beats[position].classList.add("active");
 
-    beatIndex = (beatIndex + 1) % beats.length;
+    playMetronomeClick(position === 0);
 
-    beatTimer = setTimeout(playNextBeat, 800);
-  }
+    beatIndex++;
 
-  playNextBeat();
+    if (beatIndex < totalBeats) {
+      scheduleBeat();
+    } else {
+      beatTimer = setTimeout(finishBeat, beatInterval);
+    }
+
+  }, delay);
 }
 
 function tapBeat() {
   if (!gameRunning) return;
 
+  const now = performance.now();
+  const elapsed = now - startTime;
+
+  const nearestBeat = Math.round(elapsed / beatInterval);
+
+  if (nearestBeat < 0 || nearestBeat >= totalBeats) {
+    document.getElementById("gameMessage").textContent =
+      "Wait for the next round!";
+    return;
+  }
+
+  if (nearestBeat === lastJudgedBeat) {
+    document.getElementById("gameMessage").textContent =
+      "One tap for each beat!";
+    return;
+  }
+
+  lastJudgedBeat = nearestBeat;
   tapCount++;
 
+  const expectedTime = startTime + nearestBeat * beatInterval;
+  const difference = now - expectedTime;
+  const absoluteDifference = Math.abs(difference);
+
+  let feedback = "";
+  let points = 0;
+
+  if (absoluteDifference <= 100) {
+    feedback = "PERFECT! 🌟";
+    points = 10;
+    perfectCount++;
+  } else if (absoluteDifference <= 200) {
+    feedback = "GOOD! 👏";
+    points = 5;
+    goodCount++;
+  } else if (difference < 0) {
+    feedback = "EARLY! Try to follow the beat.";
+  } else {
+    feedback = "LATE! Try to follow the beat.";
+  }
+
+  score += points;
+
   document.getElementById("tapCount").textContent = tapCount;
+  document.getElementById("scoreValue").textContent = score;
+
+  const accuracy = Math.round(
+    (score / (totalBeats * 10)) * 100
+  );
+
+  document.getElementById("accuracyValue").textContent =
+    accuracy + "%";
+
   document.getElementById("gameMessage").textContent =
-    "Great! Keep following the beat! 🎵";
+    feedback + " +" + points + " points";
+}
+
+function finishBeat() {
+  if (!gameRunning) return;
+
+  stopBeat();
+
+  document.getElementById("tapButton").disabled = true;
+  document.getElementById("startBeatButton").disabled = false;
+
+  const accuracy = Math.round(
+    (score / (totalBeats * 10)) * 100
+  );
+
+  document.getElementById("gameMessage").textContent =
+    "Challenge completed! 🏆";
+
+  document.getElementById("resultMessage").textContent =
+    "Final Score: " + score + "/160 | " +
+    "Accuracy: " + accuracy + "% | " +
+    "Perfect: " + perfectCount +
+    " | Good: " + goodCount;
 }
 
 function stopBeat() {
   gameRunning = false;
+
   clearTimeout(beatTimer);
 
   document.querySelectorAll(".beat").forEach(beat => {
