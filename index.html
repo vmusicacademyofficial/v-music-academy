@@ -548,8 +548,8 @@ a:focus-visible,button:focus-visible { outline:3px solid #0b76da; outline-offset
 .option-arrow {font-weight:800;margin-left:auto;flex:none}
 .youtube-section {padding-top:0;background:#fff}
 .youtube-box {max-width:none;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;text-align:left;gap:48px;padding:46px;background:radial-gradient(ellipse at top left,#fff8f9,#fff 65%);border:1px solid #f1dde0;border-radius:26px;box-shadow:0 10px 34px #50233409}
-.yt-brand {display:inline-flex;align-items:center;gap:8px;font-size:1.2rem;font-weight:900;letter-spacing:-.06em;color:#0f0f0f;margin-bottom:20px}
-.yt-mark {width:36px;height:26px;display:block;flex:none}
+.yt-brand {display:inline-flex;align-items:center;margin-bottom:24px;padding:4px 0;max-width:100%}
+.youtube-wordmark {display:block;width:148px;height:auto;max-width:100%;object-fit:contain}
 .youtube-content h2 {font-size:clamp(1.75rem,3.25vw,2.6rem);color:#172d46;margin-bottom:12px}
 .youtube-content p {margin:0 0 24px;max-width:460px;color:var(--text)}
 .youtube-actions {display:flex;gap:10px;flex-wrap:wrap}
@@ -729,7 +729,7 @@ footer {padding:38px 0 20px}
   <div class="container">
     <div class="youtube-box">
       <div class="youtube-content">
-        <div class="yt-brand"><svg class="yt-mark" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M27.42 3.12A3.51 3.51 0 0 0 24.95.64C22.76 0 14 0 14 0S5.24 0 3.05.64A3.51 3.51 0 0 0 .58 3.12C0 5.32 0 10 0 10s0 4.68.58 6.88a3.51 3.51 0 0 0 2.47 2.48C5.24 20 14 20 14 20s8.76 0 10.95-.64a3.51 3.51 0 0 0 2.47-2.48C28 14.68 28 10 28 10s0-4.68-.58-6.88Z"/><path fill="#fff" d="m11.2 14.3 7.3-4.3-7.3-4.3z"/></svg><span>YouTube</span></div>
+        <a class="yt-brand" href="https://www.youtube.com/@vmusicacademy" target="_blank" rel="noopener noreferrer" aria-label="V Music Academy on YouTube"><img class="youtube-wordmark" src="https://upload.wikimedia.org/wikipedia/commons/2/20/YouTube_2024.svg" alt="YouTube" width="148" height="32"></a>
         <h2>Music lessons.<br>Beyond the classroom.</h2>
         <p>Watch music theory explanations, practical demonstrations and bite-sized lessons on the V Music Academy channel.</p>
         <div class="youtube-actions">
