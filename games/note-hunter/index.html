@@ -421,24 +421,40 @@
       </div>
 
       <div class="staff-box">
-        <svg id="staff" viewBox="0 0 340 245" role="img" aria-label="Treble clef musical staff with a note to identify">
-          <g stroke="#38546A" stroke-width="2">
-            <line x1="35" y1="75" x2="310" y2="75"/>
-            <line x1="35" y1="100" x2="310" y2="100"/>
-            <line x1="35" y1="125" x2="310" y2="125"/>
-            <line x1="35" y1="150" x2="310" y2="150"/>
-            <line x1="35" y1="175" x2="310" y2="175"/>
-          </g>
-          <text x="42" y="169" font-size="105" fill="#173B59"
-            font-family="serif">𝄞</text>
-          <g id="ledgerLines" stroke="#38546A" stroke-width="2"></g>
-          <g id="noteGraphic">
-            <ellipse id="noteHead" cx="220" cy="175" rx="10" ry="7"
-              fill="#269BD8" transform="rotate(-20 220 175)"/>
-            <line id="noteStem" x1="229" y1="175" x2="229" y2="127"
-              stroke="#269BD8" stroke-width="3"/>
-          </g>
-        </svg>
+      
+<svg id="staff" viewBox="0 0 340 245"
+     role="img" aria-label="Treble clef staff with a musical note">
+
+  <!-- Five lines of the musical staff -->
+  <g stroke="#38546A" stroke-width="2">
+    <line x1="35" y1="75" x2="310" y2="75"/>
+    <line x1="35" y1="100" x2="310" y2="100"/>
+    <line x1="35" y1="125" x2="310" y2="125"/>
+    <line x1="35" y1="150" x2="310" y2="150"/>
+    <line x1="35" y1="175" x2="310" y2="175"/>
+  </g>
+
+  <!-- Larger treble clef -->
+  <text x="35" y="181"
+        font-size="130"
+        fill="#173B59"
+        font-family="serif">𝄞</text>
+
+  <!-- Ledger lines -->
+  <g id="ledgerLines" stroke="#38546A" stroke-width="2"></g>
+
+  <!-- Semibreve notehead: no stem -->
+  <ellipse id="noteHead"
+           cx="220"
+           cy="175"
+           rx="13"
+           ry="9"
+           fill="#269BD8"
+           stroke="#173B59"
+           stroke-width="1.5"
+           transform="rotate(-20 220 175)"/>
+
+</svg>
       </div>
 
       <div class="answers" id="answers">
@@ -490,15 +506,17 @@
 
   // Notes are positioned using treble-clef staff positions.
   // E4 is the bottom staff line.
-  const noteData = {
-    C: { y: 225, ledger: true },
-    D: { y: 212.5, ledger: false },
-    E: { y: 200, ledger: false },
-    F: { y: 187.5, ledger: false },
-    G: { y: 175, ledger: false },
-    A: { y: 162.5, ledger: false },
-    B: { y: 150, ledger: false }
-  };
+  
+const noteData = {
+  C: { y: 200, ledger: true },  // C4 - Middle C
+  D: { y: 187.5, ledger: false }, // D4
+  E: { y: 175, ledger: false }, // E4 - Bottom line
+  F: { y: 162.5, ledger: false }, // F4
+  G: { y: 150, ledger: false }, // G4
+  A: { y: 137.5, ledger: false }, // A4
+  B: { y: 125, ledger: false }  // B4
+};
+
 
   // Each level introduces more notes.
   const levels = [
@@ -540,24 +558,24 @@
     return copy;
   }
 
-  function updateStaff(note) {
-    const position = noteData[note];
-    const head = document.getElementById("noteHead");
-    const stem = document.getElementById("noteStem");
-    const ledger = document.getElementById("ledgerLines");
+  
+function updateStaff(note) {
+  const position = noteData[note];
 
-    head.setAttribute("cy", position.y);
-    stem.setAttribute("y1", position.y);
-    stem.setAttribute("y2", position.y - 48);
+  const head = document.getElementById("noteHead");
+  const ledger = document.getElementById("ledgerLines");
 
-    // The C4 note needs one ledger line below the staff.
-    ledger.innerHTML = "";
+  // Move the semibreve to the correct staff position.
+  head.setAttribute("cy", position.y);
 
-    if (position.ledger) {
-      ledger.innerHTML =
-        '<line x1="195" y1="225" x2="245" y2="225"/>';
-    }
+  // Display the ledger line for Middle C (C4).
+  ledger.innerHTML = "";
+
+  if (position.ledger) {
+    ledger.innerHTML =
+      '<line x1="195" y1="200" x2="245" y2="200"/>';
   }
+}
 
   function updateProgress() {
     const percentage = Math.round(
