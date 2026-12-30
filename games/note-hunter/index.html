@@ -754,57 +754,6 @@ function selectAnswer(selectedNote, button) {
 
   const learning = noteLearning[currentNote];
 
-  if (selectedNote === currentNote) {
-    score += POINTS_PER_CORRECT_ANSWER;
-    correctAnswers++;
-
-    button.classList.add("correct");
-
-    feedback.textContent =
-      "✓ Excellent! That's correct. +10 points!";
-
-    feedback.className = "feedback show good";
-
-  } else {
-    button.classList.add("wrong");
-
-    const correctButton = [...optionButtons].find(
-      item => item.dataset.note === currentNote
-    );
-
-    if (correctButton) {
-      correctButton.classList.add("correct");
-    }
-
-    feedback.textContent =
-      "Not quite! Let's learn why this is the correct answer.";
-
-    feedback.className = "feedback show bad";
-  }
-
-  // Display the learning explanation.
-  document.getElementById("learningTitle").textContent =
-    learning.name;
-
-  document.getElementById("learningPosition").textContent =
-    learning.position;
-
-  document.getElementById("learningTip").textContent =
-    "💡 Remember: " + learning.tip;
-
-  document.getElementById("learningBox").classList.remove("hidden");
-
-  scoreDisplay.textContent = score;
-  nextButton.disabled = false;
-
-  if (questionIndex === TOTAL_QUESTIONS - 1) {
-    nextButton.textContent = "See My Results →";
-  } else {
-    nextButton.textContent = "Next Question →";
-  }
-}
-
-    
     if (selectedNote === currentNote) {
       score += POINTS_PER_CORRECT_ANSWER;
       correctAnswers++;
