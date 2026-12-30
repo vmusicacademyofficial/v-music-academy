@@ -444,15 +444,15 @@
   <g id="ledgerLines" stroke="#38546A" stroke-width="2"></g>
 
   <!-- Semibreve notehead: no stem -->
-  <ellipse id="noteHead"
-           cx="220"
-           cy="175"
-           rx="13"
-           ry="9"
-           fill="#269BD8"
-           stroke="#173B59"
-           stroke-width="1.5"
-           transform="rotate(-20 220 175)"/>
+ <ellipse id="noteHead"
+         cx="220"
+         cy="175"
+         rx="13"
+         ry="9"
+         fill="white"
+         stroke="#173B59"
+         stroke-width="2"
+         transform="rotate(-20 220 175)"/>
 
 </svg>
       </div>
@@ -565,12 +565,16 @@ function updateStaff(note) {
   const head = document.getElementById("noteHead");
   const ledger = document.getElementById("ledgerLines");
 
-  // Move the semibreve to the correct staff position.
+  // Keep the notehead centred at the same horizontal position.
+  head.setAttribute("cx", 220);
+
+  // Move the semibreve to the correct vertical position.
   head.setAttribute("cy", position.y);
 
-  // Display the ledger line for Middle C (C4).
+  // Clear previous ledger lines.
   ledger.innerHTML = "";
 
+  // Draw the ledger line through the centre of Middle C.
   if (position.ledger) {
     ledger.innerHTML =
       '<line x1="195" y1="200" x2="245" y2="200"/>';
