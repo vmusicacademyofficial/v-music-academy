@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Zone | V Music Academy</title>
+  <meta name="description" content="Explore fun and interactive music learning games at V Music Academy.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #173B59;
+      --blue: #75C9F5;
+      --blue-dark: #269BD8;
+      --light: #DCEFFC;
+      --white: #FFFFFF;
+      --text: #38546A;
+      --purple: #A88AE8;
+      --yellow: #FFD66B;
+      --mint: #91E2CE;
+      --pink: #F5A9C5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      color: var(--text);
+      background: #F7FBFF;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    header {
+      background: white;
+      padding: 16px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 3px 15px rgba(23, 59, 89, 0.07);
+    }
+
+    .logo {
+      color: var(--navy);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+    }
+
+    .logo span {
+      color: var(--blue-dark);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    nav a:hover {
+      color: var(--blue-dark);
+    }
+
+    .home-link {
+      background: var(--light);
+      padding: 9px 18px;
+      border-radius: 30px;
+    }
+
+    .hero {
+      padding: 75px 7% 65px;
+      text-align: center;
+      background: linear-gradient(135deg, #DCEFFC, #B9E6FC);
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: white;
+      color: var(--blue-dark);
+      font-weight: 900;
+      padding: 7px 17px;
+      border-radius: 30px;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      font-size: 18px;
+    }
+
+    .hero-note {
+      font-size: 38px;
+      margin-top: 20px;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 65px 24px 80px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 24px;
+    }
+
+    .game-card {
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(23, 59, 89, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(23, 59, 89, 0.13);
+    }
+
+    .game-art {
+      min-height: 155px;
+      display: grid;
+      place-items: center;
+      font-size: 65px;
+    }
+
+    .art-blue { background: #DCEFFC; }
+    .art-purple { background: #EEE6FF; }
+    .art-yellow { background: #FFF1C8; }
+    .art-mint { background: #D9F6ED; }
+
+    .game-content {
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .game-content h3 {
+      font-size: 21px;
+      margin-bottom: 9px;
+    }
+
+    .game-content p {
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: var(--light);
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .play-button {
+      display: inline-block;
+      text-align: center;
+      background: var(--blue-dark);
+      color: white;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 900;
+      transition: background 0.2s;
+    }
+
+    .play-button:hover {
+      background: var(--navy);
+    }
+
+    .coming-soon {
+      background: #A9B9C5;
+      cursor: not-allowed;
+    }
+
+    .coming-soon:hover {
+      background: #A9B9C5;
+    }
+
+    .info-box {
+      background: white;
+      border: 2px solid var(--light);
+      border-radius: 20px;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 55px;
+    }
+
+    .info-box h2 {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+      }
+
+      .hero {
+        padding: 55px 20px;
+      }
+
+      main {
+        padding: 45px 18px 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="../index.html" class="logo">♫ V Music <span>Academy</span></a>
+
+    <nav>
+      <a href="../index.html" class="home-link">Home</a>
+      <a href="#games">Games</a>
+      <a href="../index.html#learning">Learning</a>
+      <a href="../index.html#teachers">Teachers</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-label">🎮 LEARN THROUGH PLAY</span>
+    <h1>Welcome to the Game Zone!</h1>
+    <p>
+      Discover the wonderful world of music through fun challenges,
+      interactive activities and exciting musical games.
+    </p>
+    <div class="hero-note">🎹 🎵 🎼</div>
+  </section>
+
+  <main>
+    <section id="games">
+      <div class="section-heading">
+        <h2>Explore Our Games</h2>
+        <p>Choose a game and start your musical adventure!</p>
+      </div>
+
+      <div class="game-grid">
+
+        <article class="game-card">
+          <div class="game-art art-blue">🎼</div>
+          <div class="game-content">
+            <span class="tag">NOTATION</span>
+            <h3>Musical Note Hunter</h3>
+            <p>Test your knowledge of musical notes and discover their positions on the staff.</p>
+            <a href="note-hunter/" class="play-button">Play Game →</a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art art-purple">🥁</div>
+          <div class="game-content">
+            <span class="tag">RHYTHM</span>
+            <h3>Rhythm Hero</h3>
+            <p>Explore beats, note values and rhythmic patterns through exciting challenges.</p>
+            <span class="play-button coming-soon">Coming Soon</span>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art art-yellow">🎹</div>
+          <div class="game-content">
+            <span class="tag">SCALES & KEYBOARD</span>
+            <h3>Scale Explorer</h3>
+            <p>Discover musical scales, keyboard notes and the fascinating world of melodies.</p>
+            <span class="play-button coming-soon">Coming Soon</span>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art art-mint">🎧</div>
+          <div class="game-content">
+            <span class="tag">EAR TRAINING</span>
+            <h3>Ear Training Challenge</h3>
+            <p>Develop your listening skills by exploring sounds, pitches and musical patterns.</p>
+            <span class="play-button coming-soon">Coming Soon</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="info-box">
+      <h2>🌟 Every Game is a New Discovery!</h2>
+      <p>Learn music, practise your skills and enjoy every step of your musical journey.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>V Music Academy</strong></p>
+    <p>Learn. Play. Discover.</p>
+    <p>© 2026 V Music Academy. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
