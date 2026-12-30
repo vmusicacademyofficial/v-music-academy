@@ -453,7 +453,13 @@
          stroke="#173B59"
          stroke-width="2"
          transform="rotate(-20 220 175)"/>
-
+  
+<line id="noteLineOverlay"
+      x1="195" y1="175"
+      x2="245" y2="175"
+      stroke="#38546A"
+      stroke-width="2"
+      visibility="hidden"/>
 </svg>
       </div>
 
@@ -564,20 +570,33 @@ function updateStaff(note) {
 
   const head = document.getElementById("noteHead");
   const ledger = document.getElementById("ledgerLines");
+  const overlay = document.getElementById("noteLineOverlay");
 
-  // Keep the notehead centred at the same horizontal position.
-  head.setAttribute("cx", 220);
+  const noteX = 220;
 
-  // Move the semibreve to the correct vertical position.
+  head.setAttribute("cx", noteX);
   head.setAttribute("cy", position.y);
 
-  // Clear previous ledger lines.
   ledger.innerHTML = "";
 
-  // Draw the ledger line through the centre of Middle C.
+  // Reset the overlay.
+  overlay.setAttribute("visibility", "hidden");
+
+  // C4 ledger line.
   if (position.ledger) {
     ledger.innerHTML =
       '<line x1="195" y1="200" x2="245" y2="200"/>';
+
+    overlay.setAttribute("y1", position.y);
+    overlay.setAttribute("y2", position.y);
+    overlay.setAttribute("visibility", "visible");
+  }
+
+  // Show the staff line through notes placed on staff lines.
+  else if (["E", "G", "B"].includes(note)) {
+    overlay.setAttribute("y1", position.y);
+    overlay.setAttribute("y2", position.y);
+    overlay.setAttribute("visibility", "visible");
   }
 }
 
