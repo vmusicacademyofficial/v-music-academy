@@ -367,6 +367,24 @@ footer {
   transition: width 0.3s;
 }
 
+  .notation-display {
+  max-width: 350px;
+  margin: 15px auto 25px;
+  padding: 12px;
+  background: white;
+  border: 2px solid #DCEFFC;
+  border-radius: 16px;
+}
+
+.notation-display svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.notation-display[hidden] {
+  display: none;
+}
 .question-card {
   background: #F5FAFF;
   padding: 28px 20px;
@@ -653,6 +671,35 @@ footer {
       <h3 id="masterQuestionText">
         Which time signature represents simple duple time?
       </h3>
+
+      <div id="masterNotation" class="notation-display" hidden>
+  <svg viewBox="0 0 320 180" role="img"
+       aria-label="Musical staff displaying a time signature">
+
+    <!-- Treble clef -->
+    <text x="35" y="115" font-size="75" fill="#173B59">𝄞</text>
+
+    <!-- Five staff lines -->
+    <g stroke="#173B59" stroke-width="1.5">
+      <line x1="15" y1="55" x2="300" y2="55"/>
+      <line x1="15" y1="72" x2="300" y2="72"/>
+      <line x1="15" y1="89" x2="300" y2="89"/>
+      <line x1="15" y1="106" x2="300" y2="106"/>
+      <line x1="15" y1="123" x2="300" y2="123"/>
+    </g>
+
+    <!-- Time signature -->
+    <g id="masterTimeSignature"
+       font-size="35"
+       font-weight="bold"
+       fill="#6B69C9"
+       text-anchor="middle">
+      <text x="115" y="83">4</text>
+      <text x="115" y="119">4</text>
+    </g>
+
+  </svg>
+</div>
 
       <p id="masterQuestionHint" class="question-hint"></p>
 
@@ -1143,6 +1190,22 @@ function showMasterQuestion() {
 
   document.getElementById("masterQuestionText").textContent =
     question.question;
+
+  const notation = document.getElementById("masterNotation");
+const timeSignature = document.getElementById("masterTimeSignature");
+
+if (question.timeSignature) {
+  const [top, bottom] = question.timeSignature.split("/");
+
+  timeSignature.innerHTML = `
+    <text x="115" y="83">${top}</text>
+    <text x="115" y="119">${bottom}</text>
+  `;
+
+  notation.hidden = false;
+} else {
+  notation.hidden = true;
+}
 
   document.getElementById("masterQuestionHint").textContent =
     question.hint;
