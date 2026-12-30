@@ -1106,7 +1106,7 @@ const masterQuestions = [
     hint: "Duple time has two main beats in a bar.",
     options: ["2/4", "3/4", "4/4", "6/8"],
     answer: "2/4",
-    explanation: "2/4 is simple duple time. It has two crotchet beats in each bar."
+    explanation: "2/4 is simple duple time. It has two crotchet beats in each bar.",
     timeSignature: "2/4"
   },
   {
@@ -1114,7 +1114,7 @@ const masterQuestions = [
     hint: "Triple time has three main beats in a bar.",
     options: ["2/4", "3/4", "4/4", "9/8"],
     answer: "3/4",
-    explanation: "3/4 is simple triple time. It has three crotchet beats in each bar."
+    explanation: "3/4 is simple triple time. It has three crotchet beats in each bar.",
     timeSignature: "3/4"
   },
   {
@@ -1122,15 +1122,15 @@ const masterQuestions = [
     hint: "Quadruple time has four main beats in a bar.",
     options: ["3/4", "6/8", "4/4", "12/8"],
     answer: "4/4",
-    explanation: "4/4 is simple quadruple time. It has four crotchet beats in each bar."
+    explanation: "4/4 is simple quadruple time. It has four crotchet beats in each bar.",
     timeSignature: "4/4"
   },
   {
     question: "Which time signature represents compound duple time?",
-    hint: "There are two main beats, each divided into three quavers.",
+    hint: "There are two main beats, each divided into three quavers.",,
     options: ["2/4", "3/4", "6/8", "9/8"],
     answer: "6/8",
-    explanation: "6/8 is compound duple time. It has two main dotted-crotchet beats, each divided into three quavers."
+    explanation: "6/8 is compound duple time. It has two main dotted-crotchet beats, each divided into three quavers.",
     timeSignature: "6/8"
   },
   {
@@ -1138,7 +1138,7 @@ const masterQuestions = [
     hint: "There are three main beats, each divided into three quavers.",
     options: ["3/4", "6/8", "9/8", "12/8"],
     answer: "9/8",
-    explanation: "9/8 is compound triple time. It has three main dotted-crotchet beats."
+    explanation: "9/8 is compound triple time. It has three main dotted-crotchet beats.",
     timeSignature: "9/8"
   },
   {
@@ -1146,7 +1146,7 @@ const masterQuestions = [
     hint: "There are four main beats, each divided into three quavers.",
     options: ["4/4", "6/8", "9/8", "12/8"],
     answer: "12/8",
-    explanation: "12/8 is compound quadruple time. It has four main dotted-crotchet beats."
+    explanation: "12/8 is compound quadruple time. It has four main dotted-crotchet beats.",
     timeSignature: "12/8"
   },
   {
@@ -1383,8 +1383,9 @@ function checkRhythmAnswer(selected, selectedButton) {
   quizAnswered = true;
 
   const question = rhythmQuestions[quizIndex];
-  const buttons = document.querySelectorAll(".answer-option");
-
+ const buttons = document.querySelectorAll(
+  "#answerOptions .answer-option"
+);
   buttons.forEach(button => {
     button.disabled = true;
 
