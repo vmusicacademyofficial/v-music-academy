@@ -4,173 +4,699 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore music through interactive games, lessons and creative learning resources at V Music Academy.">
-  <title>V Music Academy | Learn Music Differently</title>
+
+  <meta name="description" content="Discover music through interactive games, creative lessons and educational resources at V Music Academy.">
+
+  <meta name="theme-color" content="#173B59">
+
+  <title>V Music Academy | Learn. Play. Discover.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --sky-blue: #75C9F5;
-      --dark-navy: #173B59;
-      --light-blue: #DCEFFC;
+      --navy: #173B59;
+      --blue: #75C9F5;
+      --blue-dark: #269BD5;
+      --light: #EAF7FF;
       --white: #FFFFFF;
+      --text: #496174;
+      --purple: #8975E8;
+      --yellow: #FFD66B;
+      --mint: #8ADCC4;
+      --pink: #FFB7C9;
+      --shadow: 0 12px 35px rgba(23,59,89,0.09);
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Nunito Sans', sans-serif;
+      color: var(--navy);
       background: var(--white);
-      color: var(--dark-navy);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
     header {
-      background: var(--white);
-      padding: 18px 7%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #E5F1F8;
+    }
+
+    .navbar {
+      min-height: 78px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      border-bottom: 1px solid var(--light-blue);
-    }
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: var(--dark-navy);
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
       gap: 20px;
     }
 
-    nav a {
-      text-decoration: none;
-      color: var(--dark-navy);
-      font-weight: 600;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
-    nav a:hover {
-      color: #168BC5;
+    .brand-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--navy);
+      color: white;
+      font-size: 1.4rem;
     }
+
+    .brand small {
+      display: block;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      font-size: 0.91rem;
+      font-weight: 800;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-dark);
+    }
+
+    .nav-cta {
+      background: var(--navy);
+      color: white !important;
+      padding: 11px 19px;
+      border-radius: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: var(--light);
+      color: var(--navy);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
 
     .hero {
-      background: linear-gradient(135deg, var(--light-blue), var(--sky-blue));
-      text-align: center;
-      padding: 90px 20px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.8), transparent 27%),
+        linear-gradient(125deg, #EAF7FF 0%, #BCE7FC 55%, #8DD5F8 100%);
+      padding: 100px 0 95px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      top: -100px;
+      right: -30px;
+    }
+
+    .hero::after {
+      width: 150px;
+      height: 150px;
+      bottom: -80px;
+      left: 40%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      margin-bottom: 15px;
-    }
-
-    .hero p {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.15;
+      letter-spacing: -2px;
       max-width: 650px;
-      margin: 0 auto 25px;
-      font-size: 1.1rem;
     }
 
-    .button {
-      display: inline-block;
-      background: var(--dark-navy);
-      color: var(--white);
-      padding: 12px 25px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
+    .hero h1 span {
+      color: #168BC5;
     }
 
-    .button:hover {
-      background: #24577C;
+    .hero-description {
+      max-width: 530px;
+      margin: 22px 0 30px;
+      color: #3E5F77;
+      font-size: 1.08rem;
     }
+
+    .hero-buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 23px;
+      border-radius: 11px;
+      font-weight: 900;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--navy);
+    }
+
+    .hero-art {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .music-circle {
+      width: min(310px, 75vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.68);
+      border: 12px solid rgba(255,255,255,0.55);
+      border-radius: 50%;
+      box-shadow: 0 25px 65px rgba(23,59,89,0.12);
+      font-size: 8rem;
+      transform: rotate(-5deg);
+    }
+
+    .float-note {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      font-size: 2rem;
+      box-shadow: var(--shadow);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .note-one {
+      top: 20px;
+      right: 5px;
+      background: var(--yellow);
+    }
+
+    .note-two {
+      bottom: 15px;
+      left: 5px;
+      background: var(--mint);
+      animation-delay: 1s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-13px) rotate(5deg); }
+    }
+
+    /* GENERAL SECTIONS */
 
     section {
-      padding: 65px 7%;
+      scroll-margin-top: 90px;
+    }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 42px;
+    }
+
+    .section-label {
+      color: var(--blue-dark);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .section-heading h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.25;
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: var(--text);
+    }
+
+    /* GAME CARDS */
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .game-card {
+      overflow: hidden;
+      border: 1px solid #E5F0F7;
+      border-radius: 19px;
+      background: white;
+      box-shadow: 0 8px 25px rgba(23,59,89,0.055);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .game-art {
+      min-height: 175px;
+      display: grid;
+      place-items: center;
+      font-size: 5rem;
+    }
+
+    .game-art.blue { background: #DFF3FF; }
+    .game-art.purple { background: #EEE8FF; }
+    .game-art.yellow { background: #FFF3CD; }
+    .game-art.mint { background: #E0F8F0; }
+    .game-art.pink { background: #FFE8EF; }
+    .game-art.navy { background: #E4EDF6; }
+
+    .game-info {
+      padding: 23px;
+    }
+
+    .game-info h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.13rem;
+      margin-bottom: 8px;
+    }
+
+    .game-info p {
+      color: var(--text);
+      font-size: 0.92rem;
+      min-height: 50px;
+    }
+
+    .game-tag {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 6px 12px;
+      background: var(--light);
+      color: #1679AA;
+      font-size: 0.75rem;
+      font-weight: 900;
+      border-radius: 30px;
+    }
+
+    /* LEARNING */
+
+    .learning-section {
+      background: #F5FAFE;
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .learning-card {
+      padding: 30px;
+      background: white;
+      border-radius: 17px;
+      border: 1px solid #E5F0F7;
+    }
+
+    .learning-icon {
+      font-size: 2.4rem;
+      margin-bottom: 13px;
+    }
+
+    .learning-card h3 {
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .learning-card p {
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    /* TEACHER ZONE */
+
+    .teacher-box {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 35px;
+      align-items: center;
+      padding: 45px;
+      border-radius: 25px;
+      background: linear-gradient(120deg, #173B59, #245D83);
+      color: white;
+    }
+
+    .teacher-visual {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      font-size: 7rem;
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+    }
+
+    .teacher-box p {
+      color: #DCEFFC;
+      margin: 15px 0 23px;
+    }
+
+    .teacher-box .btn {
+      background: white;
+      color: var(--navy);
+    }
+
+    /* YOUTUBE */
+
+    .youtube-section {
+      background: #FFF9F9;
+    }
+
+    .youtube-box {
+      max-width: 850px;
+      margin: auto;
+      padding: 45px 25px;
+      text-align: center;
+      background: white;
+      border: 1px solid #F3E6E6;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .youtube-icon {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+
+    .youtube-box h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+    }
+
+    .youtube-box p {
+      max-width: 550px;
+      margin: 10px auto 23px;
+      color: var(--text);
+    }
+
+    .youtube-button {
+      background: #E62117;
+      color: white;
+    }
+
+    /* ABOUT */
+
+    .about-section {
       text-align: center;
     }
 
-    section h2 {
-      font-size: 2rem;
-      margin-bottom: 12px;
+    .about-text {
+      max-width: 760px;
+      margin: auto;
+      color: var(--text);
+      font-size: 1.05rem;
     }
 
-    .intro {
-      max-width: 700px;
-      margin: 0 auto 30px;
-      color: #536A7C;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-      margin-top: 30px;
-      text-align: left;
-    }
-
-    .card {
-      background: #F5FAFE;
-      border: 1px solid var(--light-blue);
-      border-radius: 14px;
-      padding: 25px;
-    }
-
-    .card .emoji {
-      font-size: 2rem;
-    }
-
-    .card h3 {
-      margin: 12px 0 8px;
-    }
-
-    .card p {
-      color: #536A7C;
-    }
-
-    .coming-soon {
+    .tagline {
       display: inline-block;
-      margin-top: 12px;
-      color: #1679AA;
-      font-size: 0.85rem;
-      font-weight: bold;
+      margin-top: 25px;
+      padding: 12px 22px;
+      border-radius: 30px;
+      background: var(--light);
+      color: var(--navy);
+      font-weight: 900;
     }
 
-    .about {
-      background: var(--light-blue);
-    }
+    /* FOOTER */
 
     footer {
-      background: var(--dark-navy);
-      color: var(--white);
+      padding: 45px 0 22px;
+      background: #102D45;
+      color: white;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .footer-content p {
+      color: #BBD0DF;
+      max-width: 350px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: #DCEFFC;
+      font-size: 0.9rem;
+    }
+
+    .copyright {
+      border-top: 1px solid #31516B;
+      padding-top: 20px;
       text-align: center;
-      padding: 25px 15px;
+      color: #BBD0DF;
+      font-size: 0.82rem;
     }
 
-    footer p {
-      margin: 5px;
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 20px;
+      }
+
+      .game-grid,
+      .learning-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
+    @media (max-width: 650px) {
+      .navbar {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        background: white;
+        border-bottom: 1px solid #E5F0F7;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 5px 0;
+      }
+
+      .nav-cta {
         text-align: center;
       }
 
-      nav {
-        justify-content: center;
-        gap: 12px;
+      .hero {
+        padding: 65px 0 55px;
       }
 
-      .hero {
-        padding: 65px 18px;
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-art {
+        min-height: 260px;
+      }
+
+      .music-circle {
+        width: 225px;
+        font-size: 6rem;
+      }
+
+      .float-note {
+        width: 52px;
+        height: 52px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .game-grid,
+      .learning-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-info p {
+        min-height: 0;
+      }
+
+      .teacher-box {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        text-align: center;
+      }
+
+      .teacher-visual {
+        min-height: 160px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -178,90 +704,327 @@
 
 <body>
 
-  <header>
-    <div class="logo">🎵 V Music Academy</div>
+<header>
+  <div class="container navbar">
 
-    <nav aria-label="Main navigation">
+    <a href="#home" class="brand" aria-label="V Music Academy home">
+      <span class="brand-icon">♫</span>
+      <span>
+        V Music Academy
+        <small>LEARN. PLAY. DISCOVER.</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="navLinks">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
       <a href="#home">Home</a>
       <a href="#games">Game Zone</a>
       <a href="#learning">Learning</a>
       <a href="#teachers">Teachers</a>
       <a href="#about">About</a>
+      <a href="#youtube" class="nav-cta">Explore More ↗</a>
     </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <h1>Discover the World of Music</h1>
-      <p>
-        Learn music, explore new sounds and develop your musical
-        knowledge through interactive games and creative lessons.
-      </p>
-      <a class="button" href="#games">Explore Music Games</a>
-    </section>
+  </div>
+</header>
 
-    <section id="games">
-      <h2>🎮 Music Game Zone</h2>
-      <p class="intro">
-        Learn through play! Explore musical notes, rhythms,
-        scales and instruments with interactive activities.
-      </p>
+<main>
 
-      <div class="cards">
-        <article class="card">
-          <div class="emoji">🎼</div>
-          <h3>Musical Note Hunter</h3>
-          <p>Discover notes on the musical staff and improve your notation skills.</p>
-          <span class="coming-soon">Coming soon</span>
-        </article>
+  <section class="hero" id="home">
+    <div class="container hero-content">
 
-        <article class="card">
-          <div class="emoji">🥁</div>
-          <h3>Rhythm Hero</h3>
-          <p>Explore note values, beats and musical rhythms.</p>
-          <span class="coming-soon">Coming soon</span>
-        </article>
+      <div>
+        <span class="eyebrow">🎵 YOUR MUSICAL JOURNEY STARTS HERE</span>
 
-        <article class="card">
-          <div class="emoji">🎹</div>
-          <h3>Scale Explorer</h3>
-          <p>Discover musical scales and understand the keyboard.</p>
-          <span class="coming-soon">Coming soon</span>
-        </article>
+        <h1>
+          Discover Music.<br>
+          Learn with <span>Joy.</span>
+        </h1>
+
+        <p class="hero-description">
+          Explore the wonderful world of music through interactive
+          games, creative lessons and exciting learning experiences.
+          Music education made enjoyable for everyone!
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#games" class="btn btn-primary">
+            Explore Games 🎮
+          </a>
+
+          <a href="#learning" class="btn btn-secondary">
+            Start Learning →
+          </a>
+        </div>
       </div>
-    </section>
 
-    <section id="learning">
-      <h2>📚 Learning Zone</h2>
-      <p class="intro">
-        Build your musical knowledge with simple explanations,
-        demonstrations and educational videos.
-      </p>
-    </section>
+      <div class="hero-art" aria-hidden="true">
+        <div class="music-circle">🎹</div>
+        <div class="float-note note-one">🎵</div>
+        <div class="float-note note-two">🎼</div>
+      </div>
 
-    <section id="teachers" class="about">
-      <h2>👩‍🏫 Teacher Zone</h2>
-      <p class="intro">
-        A growing collection of classroom activities,
-        worksheets and creative teaching resources.
-      </p>
-    </section>
+    </div>
+  </section>
 
-    <section id="about">
-      <h2>About V Music Academy</h2>
-      <p class="intro">
-        Our mission is to make music education more accessible,
+  <section class="section" id="games">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="section-label">PLAY AND LEARN</span>
+        <h2>Welcome to the Game Zone!</h2>
+        <p>
+          Challenge yourself, discover new musical skills and
+          learn something exciting every time you play.
+        </p>
+      </div>
+
+      <div class="game-grid">
+
+        <article class="game-card">
+          <div class="game-art blue">🎼</div>
+          <div class="game-info">
+            <h3>Musical Note Hunter</h3>
+            <p>Explore the musical staff and become confident at identifying notes.</p>
+            <span class="game-tag">NOTATION</span>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art purple">🥁</div>
+          <div class="game-info">
+            <h3>Rhythm Hero</h3>
+            <p>Discover beats, note values and rhythms through musical challenges.</p>
+            <span class="game-tag">RHYTHM</span>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art yellow">🎹</div>
+          <div class="game-info">
+            <h3>Scale Explorer</h3>
+            <p>Discover major, minor and other musical scales on the keyboard.</p>
+            <span class="game-tag">SCALES</span>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art mint">👂</div>
+          <div class="game-info">
+            <h3>Ear Training Challenge</h3>
+            <p>Develop your listening skills and explore the sounds of music.</p>
+            <span class="game-tag">LISTENING</span>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art pink">🎻</div>
+          <div class="game-info">
+            <h3>Orchestra Detective</h3>
+            <p>Meet the instruments and discover the different orchestra families.</p>
+            <span class="game-tag">INSTRUMENTS</span>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art navy">🎶</div>
+          <div class="game-info">
+            <h3>Music Memory Master</h3>
+            <p>Test your musical memory with fun sound and symbol challenges.</p>
+            <span class="game-tag">MUSIC SKILLS</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section learning-section" id="learning">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="section-label">GROW YOUR KNOWLEDGE</span>
+        <h2>Explore the Learning Zone</h2>
+        <p>
+          Understand music step by step with clear explanations,
+          practical examples and creative activities.
+        </p>
+      </div>
+
+      <div class="learning-grid">
+
+        <article class="learning-card">
+          <div class="learning-icon">📖</div>
+          <h3>Music Theory</h3>
+          <p>Understand notes, scales, intervals, chords and musical language.</p>
+        </article>
+
+        <article class="learning-card">
+          <div class="learning-icon">🎧</div>
+          <h3>Listening Lessons</h3>
+          <p>Explore musical styles, sounds, instruments and listening activities.</p>
+        </article>
+
+        <article class="learning-card">
+          <div class="learning-icon">🎹</div>
+          <h3>Practical Music</h3>
+          <p>Develop musical skills through keyboard demonstrations and activities.</p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="teachers">
+    <div class="container">
+
+      <div class="teacher-box">
+
+        <div class="teacher-visual" aria-hidden="true">👩‍🏫🎵</div>
+
+        <div>
+          <span class="section-label" style="color:#8DD5F8">
+            FOR MUSIC EDUCATORS
+          </span>
+
+          <h2 style="font-family:Poppins,sans-serif;font-size:2rem">
+            Teaching Music Can Be More Creative!
+          </h2>
+
+          <p>
+            Discover classroom activities, printable learning
+            resources and creative ideas designed to make music
+            lessons more engaging and meaningful.
+          </p>
+
+          <a href="#about" class="btn">
+            Discover Our Mission →
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section youtube-section" id="youtube">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="section-label">WATCH AND EXPLORE</span>
+        <h2>Learn Music Beyond the Classroom</h2>
+        <p>
+          Discover educational videos, musical demonstrations
+          and more through our YouTube channel.
+        </p>
+      </div>
+
+      <div class="youtube-box">
+        <div class="youtube-icon">▶️</div>
+        <h3>V Music Academy on YouTube</h3>
+        <p>
+          Our video learning collection is growing.
+          Stay connected for upcoming music lessons,
+          demonstrations and educational content.
+        </p>
+
+        <span class="game-tag">YOUTUBE CHANNEL LINK COMING SOON</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section about-section" id="about">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="section-label">OUR PURPOSE</span>
+        <h2>Making Music Education Accessible to Everyone</h2>
+      </div>
+
+      <p class="about-text">
+        V Music Academy aims to make music education more accessible,
         enjoyable and understandable through interactive games,
         digital lessons and teacher-friendly resources.
-      </p>
-    </section>
-  </main>
 
-  <footer>
-    <p><strong>V Music Academy</strong></p>
-    <p>Learn. Play. Discover.</p>
-    <p>&copy; 2026 V Music Academy. All rights reserved.</p>
-  </footer>
+        Whether you are beginning your musical journey or developing
+        your teaching skills, there is always something new to discover.
+      </p>
+
+      <div class="tagline">
+        Learn. Play. Discover. 🎵
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div>
+        <div class="footer-brand">♫ V Music Academy</div>
+        <p>
+          Making music learning enjoyable,
+          accessible and meaningful.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#learning">Learning</a>
+        <a href="#teachers">Teachers</a>
+        <a href="#about">About</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 V Music Academy. All rights reserved.
+      <br>
+      Learn. Play. Discover.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", function () {
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.textContent = "☰";
+    });
+  });
+</script>
 
 </body>
 </html>
