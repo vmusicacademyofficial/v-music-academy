@@ -1046,6 +1046,210 @@ function startRhythmQuiz() {
   showRhythmQuestion();
 }
 
+
+const masterQuestions = [
+  {
+    question: "Which time signature represents simple duple time?",
+    hint: "Duple time has two main beats in a bar.",
+    options: ["2/4", "3/4", "4/4", "6/8"],
+    answer: "2/4",
+    explanation: "2/4 is simple duple time. It has two crotchet beats in each bar."
+  },
+  {
+    question: "Which time signature represents simple triple time?",
+    hint: "Triple time has three main beats in a bar.",
+    options: ["2/4", "3/4", "4/4", "9/8"],
+    answer: "3/4",
+    explanation: "3/4 is simple triple time. It has three crotchet beats in each bar."
+  },
+  {
+    question: "Which time signature represents simple quadruple time?",
+    hint: "Quadruple time has four main beats in a bar.",
+    options: ["3/4", "6/8", "4/4", "12/8"],
+    answer: "4/4",
+    explanation: "4/4 is simple quadruple time. It has four crotchet beats in each bar."
+  },
+  {
+    question: "Which time signature represents compound duple time?",
+    hint: "There are two main beats, each divided into three quavers.",
+    options: ["2/4", "3/4", "6/8", "9/8"],
+    answer: "6/8",
+    explanation: "6/8 is compound duple time. It has two main dotted-crotchet beats, each divided into three quavers."
+  },
+  {
+    question: "Which time signature represents compound triple time?",
+    hint: "There are three main beats, each divided into three quavers.",
+    options: ["3/4", "6/8", "9/8", "12/8"],
+    answer: "9/8",
+    explanation: "9/8 is compound triple time. It has three main dotted-crotchet beats."
+  },
+  {
+    question: "Which time signature represents compound quadruple time?",
+    hint: "There are four main beats, each divided into three quavers.",
+    options: ["4/4", "6/8", "9/8", "12/8"],
+    answer: "12/8",
+    explanation: "12/8 is compound quadruple time. It has four main dotted-crotchet beats."
+  },
+  {
+    question: "What is the main difference between 3/4 and 6/8?",
+    hint: "Think about how the beats are grouped.",
+    options: [
+      "3/4 has two main beats",
+      "6/8 has two main beats",
+      "Both have four main beats",
+      "Both are compound time"
+    ],
+    answer: "6/8 has two main beats",
+    explanation: "3/4 has three simple beats, while 6/8 has two compound beats, each divided into three quavers."
+  },
+  {
+    question: "In 6/8 time, how many quavers make one main beat?",
+    hint: "Each main beat is divided into three equal parts.",
+    options: ["1", "2", "3", "6"],
+    answer: "3",
+    explanation: "In 6/8, each dotted-crotchet beat contains three quavers."
+  }
+];
+
+let masterCurrentQuestion = 0;
+let masterTotalScore = 0;
+let masterAnswered = false;
+
+function startRhythmMaster() {
+  masterCurrentQuestion = 0;
+  masterTotalScore = 0;
+  masterAnswered = false;
+
+  showMasterQuestion();
+}
+
+function showMasterQuestion() {
+  const question = masterQuestions[masterCurrentQuestion];
+
+  document.getElementById("masterQuestionNumber").textContent =
+    masterCurrentQuestion + 1;
+
+  document.getElementById("masterScore").textContent =
+    masterTotalScore;
+
+  document.getElementById("masterProgress").style.width =
+    (masterCurrentQuestion / masterQuestions.length) * 100 + "%";
+
+  document.getElementById("masterQuestionText").textContent =
+    question.question;
+
+  document.getElementById("masterQuestionHint").textContent =
+    question.hint;
+
+  document.getElementById("masterFeedback").textContent = "";
+
+  document.getElementById("masterNextButton").hidden = true;
+
+  const optionsContainer =
+    document.getElementById("masterAnswerOptions");
+
+  optionsContainer.innerHTML = "";
+
+  masterAnswered = false;
+
+  question.options.forEach(option => {
+    const button = document.createElement("button");
+
+    button.textContent = option;
+    button.className = "answer-option";
+
+    button.onclick = () => checkMasterAnswer(option, button);
+
+    optionsContainer.appendChild(button);
+  });
+}
+
+function checkMasterAnswer(selected, selectedButton) {
+  if (masterAnswered) return;
+
+  masterAnswered = true;
+
+  const question = masterQuestions[masterCurrentQuestion];
+  const buttons = document.querySelectorAll(
+    "#masterAnswerOptions button"
+  );
+
+  buttons.forEach(button => {
+    button.disabled = true;
+
+    if (button.textContent === question.answer) {
+      button.classList.add("correct");
+    }
+  });
+
+  const feedback = document.getElementById("masterFeedback");
+
+  if (selected === question.answer) {
+    masterTotalScore += 10;
+
+    selectedButton.classList.add("correct");
+
+    feedback.textContent =
+      "Correct! +10 points. " + question.explanation;
+  } else {
+    selectedButton.classList.add("incorrect");
+
+    feedback.textContent =
+      "Not quite. Correct answer: " +
+      question.answer + ". " + question.explanation;
+  }
+
+  document.getElementById("masterScore").textContent =
+    masterTotalScore;
+
+  document.getElementById("masterProgress").style.width =
+    ((masterCurrentQuestion + 1) / masterQuestions.length) * 100 + "%";
+
+  const nextButton =
+    document.getElementById("masterNextButton");
+
+  nextButton.textContent =
+    masterCurrentQuestion === masterQuestions.length - 1
+      ? "See Results"
+      : "Next Question";
+
+  nextButton.hidden = false;
+}
+
+function nextMasterQuestion() {
+  masterCurrentQuestion++;
+
+  if (masterCurrentQuestion < masterQuestions.length) {
+    showMasterQuestion();
+  } else {
+    showMasterResults();
+  }
+}
+
+function showMasterResults() {
+  document.getElementById("masterQuestionNumber").textContent = "8";
+  document.getElementById("masterQuestionText").textContent =
+    "Rhythm Master Completed!";
+
+  document.getElementById("masterQuestionHint").textContent =
+    "You have completed the simple and compound time challenge.";
+
+  document.getElementById("masterAnswerOptions").innerHTML = "";
+
+  document.getElementById("masterFeedback").textContent =
+    "Your final score: " + masterTotalScore + " / 80";
+
+  document.getElementById("masterProgress").style.width = "100%";
+
+  const nextButton =
+    document.getElementById("masterNextButton");
+
+  nextButton.textContent = "Play Again";
+  nextButton.hidden = false;
+  nextButton.onclick = startRhythmMaster;
+}
+
+
 function showRhythmQuestion() {
   const question = rhythmQuestions[quizIndex];
 
