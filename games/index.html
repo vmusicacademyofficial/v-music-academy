@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,354 +9,211 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --navy: #173B59;
-      --blue: #75C9F5;
-      --blue-dark: #269BD8;
-      --light: #DCEFFC;
-      --white: #FFFFFF;
-      --text: #38546A;
-      --purple: #A88AE8;
-      --yellow: #FFD66B;
-      --mint: #91E2CE;
-      --pink: #F5A9C5;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Nunito Sans', sans-serif;
-      color: var(--text);
-      background: #F7FBFF;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    header {
-      background: white;
-      padding: 16px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      box-shadow: 0 3px 15px rgba(23, 59, 89, 0.07);
-    }
-
-    .logo {
-      color: var(--navy);
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: 21px;
-    }
-
-    .logo span {
-      color: var(--blue-dark);
-    }
-
-    nav {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    nav a {
-      color: var(--navy);
-      font-weight: 800;
-    }
-
-    nav a:hover {
-      color: var(--blue-dark);
-    }
-
-    .home-link {
-      background: var(--light);
-      padding: 9px 18px;
-      border-radius: 30px;
-    }
-
-    .hero {
-      padding: 75px 7% 65px;
-      text-align: center;
-      background: linear-gradient(135deg, #DCEFFC, #B9E6FC);
-    }
-
-    .hero-label {
-      display: inline-block;
-      background: white;
-      color: var(--blue-dark);
-      font-weight: 900;
-      padding: 7px 17px;
-      border-radius: 30px;
-      margin-bottom: 18px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Poppins', sans-serif;
-      color: var(--navy);
-      line-height: 1.25;
-    }
-
-    h1 {
-      font-size: clamp(36px, 6vw, 58px);
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      font-size: 18px;
-    }
-
-    .hero-note {
-      font-size: 38px;
-      margin-top: 20px;
-    }
-
-    main {
-      max-width: 1150px;
-      margin: auto;
-      padding: 65px 24px 80px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 35px;
-    }
-
-    .section-heading h2 {
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
-
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 24px;
-    }
-
-    .game-card {
-      background: white;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 8px 25px rgba(23, 59, 89, 0.08);
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .game-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 30px rgba(23, 59, 89, 0.13);
-    }
-
-    .game-art {
-      min-height: 155px;
-      display: grid;
-      place-items: center;
-      font-size: 65px;
-    }
-
-    .art-blue { background: #DCEFFC; }
-    .art-purple { background: #EEE6FF; }
-    .art-yellow { background: #FFF1C8; }
-    .art-mint { background: #D9F6ED; }
-
-    .game-content {
-      padding: 23px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .game-content h3 {
-      font-size: 21px;
-      margin-bottom: 9px;
-    }
-
-    .game-content p {
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .tag {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 12px;
-      font-weight: 900;
-      padding: 5px 12px;
-      border-radius: 20px;
-      background: var(--light);
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-
-    .play-button {
-      display: inline-block;
-      text-align: center;
-      background: var(--blue-dark);
-      color: white;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 900;
-      transition: background 0.2s;
-    }
-
-    .play-button:hover {
-      background: var(--navy);
-    }
-
-    .coming-soon {
-      background: #A9B9C5;
-      cursor: not-allowed;
-    }
-
-    .coming-soon:hover {
-      background: #A9B9C5;
-    }
-
-    .info-box {
-      background: white;
-      border: 2px solid var(--light);
-      border-radius: 20px;
-      text-align: center;
-      padding: 30px 20px;
-      margin-top: 55px;
-    }
-
-    .info-box h2 {
-      margin-bottom: 10px;
-    }
-
-    footer {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-      padding: 28px 20px;
-    }
-
-    footer p {
-      margin: 5px 0;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        flex-direction: column;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px 18px;
-      }
-
-      .hero {
-        padding: 55px 20px;
-      }
-
-      main {
-        padding: 45px 18px 60px;
-      }
-    }
-  </style>
-</head>
-
+<style>*{box-sizing:border-box;margin:0}
+body{font:600 16px/1.55 "Nunito Sans",Arial,sans-serif;color:#102e5b}
+h1,h2,h3,.brand{font-family:Poppins,Arial,sans-serif;line-height:1.16;letter-spacing:-.035em}
+a{text-decoration:none;color:inherit}
+button,a{touch-action:manipulation}
+button{font:inherit;border:none;cursor:pointer}
+:focus-visible{outline:3px dashed #ed6900;outline-offset:4px}
+.wrap{width:min(1160px,90%);margin:auto}
+header,.brand,nav,.row,.controls,.pads,.steps,footer .wrap{display:flex;align-items:center}
+header,footer .wrap,.row{justify-content:space-between}
+header{min-height:78px;gap:14px}
+.brand{gap:10px;font-weight:800;font-size:19px}
+.brand small{display:block;color:#116699;font:800 10px/1.6 "Nunito Sans",sans-serif;letter-spacing:1.6px}
+.logo{width:52px;height:52px;border-radius:50%;background:white url("../v-music-academy-logo.webp") 38.5% 53% /154% auto no-repeat}
+nav{gap:28px;font-size:15px;font-weight:800}
+nav a:hover,nav [aria-current]{color:#1065d9}
+.hero{position:relative;background:linear-gradient(115deg,#f0faff,#b5e7ff 78%,#d5f2ff);padding:36px 0 88px}
+.intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.label,.tag{font-weight:900;letter-spacing:2px;font-size:12px;color:#075fab;text-transform:uppercase}
+h1{font-size:clamp(36px,4.65vw,64px);margin:14px 0 22px}
+h1 span{color:#096bdc;position:relative;white-space:nowrap}
+h1 svg{position:absolute;bottom:-6px;width:78%;left:9%}
+.copy p,.game-content p,.section-heading p{color:#395675}
+.copy p{max-width:440px;font-size:18px;margin:0 0 26px}
+.btn,.play-button{display:inline-block;border-radius:14px;font-weight:900;padding:12px 21px;background:#1065d9;color:white;box-shadow:0 4px #114da4}
+a.btn:hover,a.play-button:hover{transform:translateY(-2px)}
+.edge{position:absolute;width:100%;height:54px;bottom:-1px;left:0}
+.stage{position:relative;padding:17% 4% 0}
+.sky{position:absolute;width:100%;top:-3%;left:0}
+.console{position:relative;background:linear-gradient(145deg,#294e92,#0b214c);border-radius:30px;box-shadow:inset 0 4px #ffffff36,0 9px #081c40,0 24px 30px #18569740;padding:5%;color:white;text-align:center}
+.console h2{font-size:clamp(19px,2.2vw,26px)}
+#round{color:#c5e6ff;font-size:14px;font-weight:800}
+.screen{margin:15px 0;background:#091c41;border-radius:15px;padding:12px 4px;color:#baf5ff;font-weight:800}
+.steps{justify-content:center;gap:8px;margin-top:7px}
+.steps span{background:#36537e;width:26px;height:7px;border-radius:20px}
+.steps .hit{background:#61ebbe}
+.pads{gap:4%;padding-bottom:10px}
+.pad{flex:1;background:var(--tone);border-radius:19px;box-shadow:0 7px var(--base),inset 0 3px #ffffff75;color:#102348;font-weight:900;padding:13px 0;position:relative}
+.pad svg{height:36px;display:block;margin:auto auto 3px}
+.pad:disabled{opacity:1;cursor:default;color:#102348;-webkit-text-fill-color:#102348}
+.pad.lit,.pad:enabled:active{transform:translateY(5px);background:#fff;box-shadow:0 2px var(--base),0 0 25px var(--tone)}
+.controls{gap:10px;margin-top:16px}
+#go{background:white;color:#143565;border-radius:12px;padding:11px;flex:1;font-weight:900}
+#go:disabled{background:#c3def8;cursor:default}
+#mute{background:#ffffff18;border:1px solid #ffffff55;color:white;border-radius:12px;padding:10px;font-weight:800}
+#games{padding:40px 0 64px;scroll-margin-top:10px}
+.section-heading{text-align:center;margin-bottom:28px}
+.section-heading h2{font-size:clamp(30px,3vw,40px);margin:6px 0 8px}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.game-card{border-radius:25px;overflow:hidden;box-shadow:0 10px 32px #193f7212;border:1px solid #dceafb;display:flex;flex-direction:column}
+.game-art{position:relative;isolation:isolate;background:linear-gradient(125deg,var(--wash),var(--pop));display:flex;align-items:center;padding:6%;min-height:165px}
+.game-art svg{position:absolute;right:1%;width:44%;height:95%;top:2%;z-index:-1}
+.game-art:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff66 1.7px,transparent 2px) 0 0 / 13px 13px;clip-path:polygon(0 0,19% 0,0 52%,0 100%,100% 100%,100% 58%,80% 100%,0 100%);z-index:-2}
+.game-art>div{width:58%}.game-art h3{font-size:clamp(23px,2.45vw,34px)}
+.tag{display:inline-block;letter-spacing:1px;font-size:11px;color:var(--ink);background:#ffffffd9;border-radius:20px;padding:4px 10px;margin-bottom:10px}
+.game-content{padding:21px 6% 25px;display:flex;gap:18px;flex-direction:column;align-items:start;flex:1}
+.game-content p{flex:1}
+.play-button{font-size:15px;background:var(--ink);box-shadow:none}
+.coming-soon{background:#edf3f8;color:#4d627b}
+.info-box{background:#edf8ff;border-radius:22px;text-align:center;padding:30px 18px;margin-bottom:56px}
+.info-box h2{margin-bottom:10px}
+footer{background:#102d45;color:white;padding:30px 0}
+footer p{font-size:14px;color:#dceffc}
+footer small{color:#bceaff!important}
+@media(max-width:850px){
+.intro{grid-template-columns:1fr;gap:0;text-align:center}
+.copy p{margin:0 auto 20px;font-size:16px}
+.stage{width:min(490px,100%);margin:auto;padding: min(18%,90px) 0 0}
+.hero{padding:32px 0 70px}
+h1{font-size:clamp(34px,8vw,52px);margin:8px 0 18px}
+header,footer .wrap{flex-direction:column;padding:12px 0;gap:12px}
+nav{gap:18px;font-size:14px}
+.logo{width:42px;height:42px}
+.game-grid{gap:16px}
+.game-art{min-height:143px}
+}
+@media(max-width:740px){.game-grid{grid-template-columns:1fr}.game-art h3{font-size:clamp(22px,6vw,32px)}.game-art{min-height:155px}}
+@media(max-width:420px){.console{font-size:14px}.pad svg{height:29px}nav{gap:12px;font-size:13px}.tag{letter-spacing:.4px;font-size:10px}.game-art{min-height:135px}.game-art h3{font-size:21px}.game-art svg{width:40%}.game-art>div{width:65%}.game-art h3{max-width:100%}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.game-art svg,a.btn,a.play-button{transition:transform .22s}.game-card:hover svg{transform:rotate(4deg) scale(1.04)}}
+</style></head>
 <body>
-
-  <header>
-    <a href="../index.html" class="logo">♫ V Music <span>Academy</span></a>
-
-    <nav>
-      <a href="../index.html" class="home-link">Home</a>
-      <a href="#games">Games</a>
-      <a href="../index.html#learning">Learning</a>
-      <a href="../index.html#teachers">Teachers</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <span class="hero-label">🎮 LEARN THROUGH PLAY</span>
-    <h1>Welcome to the Game Zone!</h1>
-    <p>
-      Discover the wonderful world of music through fun challenges,
-      interactive activities and exciting musical games.
-    </p>
-    <div class="hero-note">🎹 🎵 🎼</div>
-  </section>
-
-  <main>
-    <section id="games">
-      <div class="section-heading">
-        <h2>Explore Our Games</h2>
-        <p>Choose a game and start your musical adventure!</p>
-      </div>
-
-      <div class="game-grid">
-
-        <article class="game-card">
-          <div class="game-art art-blue">🎼</div>
-          <div class="game-content">
-            <span class="tag">NOTATION</span>
-            <h3>Musical Note Hunter</h3>
-            <p>Test your knowledge of musical notes and discover their positions on the staff.</p>
-            <a href="note-hunter/" class="play-button">Play Game →</a>
-          </div>
-        </article>
-
-        <article class="game-card">
-          <div class="game-art art-purple">🥁</div>
-          <div class="game-content">
-            <span class="tag">RHYTHM</span>
-            <h3>Rhythm Hero</h3>
-            <p>Explore beats, note values and rhythmic patterns through exciting challenges.</p>
-           <a href="rhythm-hero/" class="play-button">
-            Play Now →
-            </a>
-          </div>
-        </article>
-
-        <article class="game-card">
-          <div class="game-art art-yellow">🎹</div>
-          <div class="game-content">
-            <span class="tag">SCALES & KEYBOARD</span>
-            <h3>Scale Explorer</h3>
-            <p>Discover musical scales, keyboard notes and the fascinating world of melodies.</p>
-            <span class="play-button coming-soon">Coming Soon</span>
-          </div>
-        </article>
-
-        <article class="game-card">
-          <div class="game-art art-mint">🎧</div>
-          <div class="game-content">
-            <span class="tag">EAR TRAINING</span>
-            <h3>Ear Training Challenge</h3>
-            <p>Develop your listening skills by exploring sounds, pitches and musical patterns.</p>
-            <span class="play-button coming-soon">Coming Soon</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="info-box">
-      <h2>🌟 Every Game is a New Discovery!</h2>
-      <p>Learn music, practise your skills and enjoy every step of your musical journey.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>V Music Academy</strong></p>
-    <p>Learn. Play. Discover.</p>
-    <p>© 2026 V Music Academy. All rights reserved.</p>
-  </footer>
-
-</body>
-</html>
+<header class="wrap"><a class="brand" href="../index.html"><span class="logo"></span><span>V Music Academy<small>LEARN. PLAY. DISCOVER.</small></span></a>
+<nav><a href="../index.html">Home</a><a href="#games" aria-current="page">Game Zone</a><a href="../index.html#learning">Learning</a><a href="../index.html#teachers">Teachers</a></nav></header>
+<main>
+<section class="hero">
+<div class="wrap intro">
+<div class="copy">
+<span class="label">♫ &nbsp; Learn through play</span>
+<h1>Welcome to the<br><span>Game Zone!<svg viewBox="0 0 310 19" aria-hidden="true"><path d="M6 14 Q134 -3 304 11" stroke="#ffbd26" stroke-width="9" stroke-linecap="round" fill="none"/></svg></span></h1>
+<p>Warm up with Pitch Echo. Watch the pads light up, listen to the notes, then tap them back in order.</p>
+<a class="btn" href="#games">Explore all games ↓</a>
+</div>
+<div class="stage"><svg class="sky" viewBox="0 0 600 440" aria-hidden="true">
+        <g fill="none" stroke="white" stroke-width="3" opacity=".85">
+          <path id="wave" d="M0 110 C180 -85 310 218 600 17"/>
+          <use href="#wave" y="12"/><use href="#wave" y="24"/><use href="#wave" y="36"/><use href="#wave" y="48"/>
+        </g>
+        <g fill="#1178df" transform="translate(96 75) rotate(-14)"><ellipse rx="13" ry="9"/><path d="M8 0v-47h5q2 11 13 20t1 25q3-16-14-21V0Z"/></g>
+        <path fill="#7755dc" transform="translate(457 44) rotate(9)" d="M0 0l51-15v56a14 10 -22 1 1-6-9V2L6 13v41a14 10 -22 1 1-6-9Z"/>
+        <path fill="#ffb626" d="M278 27q4 22 22 24-18 3-22 24-3-21-22-24 19-2 22-24M553 99l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/>
+      </svg>
+      
+<section class="console" aria-label="Pitch Echo game">
+<div class="row"><h2>Pitch Echo</h2><span id="round">Round 1 / 3</span></div>
+<div class="screen"><div id="message" role="status">Can you copy three notes?</div><div class="steps" id="steps" aria-hidden="true"><span></span><span></span><span></span></div></div>
+<div class="pads"><button class="pad" style="--tone:#60dcff;--base:#188ecc" disabled><svg viewBox="0 0 50 40" aria-hidden="true"><rect x="21" y="23" width="8" height="13" rx="4" fill="#102e5b"/></svg>Low C</button><button class="pad" style="--tone:#ffda63;--base:#de9225" disabled><svg viewBox="0 0 50 40" aria-hidden="true"><rect x="15" y="23" width="8" height="13" rx="4" fill="#102e5b"/><rect x="27" y="13" width="8" height="23" rx="4" fill="#102e5b"/></svg>Middle E</button><button class="pad" style="--tone:#ffa1cb;--base:#ce5699" disabled><svg viewBox="0 0 50 40" aria-hidden="true"><rect x="9" y="23" width="8" height="13" rx="4" fill="#102e5b"/><rect x="21" y="13" width="8" height="23" rx="4" fill="#102e5b"/><rect x="33" y="3" width="8" height="33" rx="4" fill="#102e5b"/></svg>High G</button></div>
+<div class="controls"><button id="go">▶ Start game</button><button id="mute" aria-label="Mute game" aria-pressed="false">Sound on</button></div>
+</section></div></div><svg class="edge" viewBox="0 0 1440 68" preserveAspectRatio="none" aria-hidden="true"><path fill="white" d="M0 33 Q270 90 660 36 T1440 30V68H0Z"/></svg>
+</section>
+<section id="games" class="wrap">
+<div class="section-heading"><span class="label">Your musical playground</span><h2>Explore our games</h2><p>Choose a skill to practise at your own pace.</p></div>
+<div class="game-grid"><article class="game-card" style="--wash:#e5f6ff;--pop:#87ccff;--ink:#105bbb">
+<div class="game-art"><div><span class="tag">Notation</span><h3>Musical Note Hunter</h3></div>
+<svg viewBox="0 0 230 180" aria-hidden="true"><circle cx="115" cy="90" r="84" fill="white" opacity=".35"/><path d="M24 22l5 13 12 4-12 5-5 13-5-13-12-5 12-4ZM207 117l5 13 12 4-12 5-5 13-5-13-12-5 12-4Z" fill="white"/><g transform="rotate(-12 119 90)"><rect x="41" y="26" width="139" height="133" rx="14" fill="#2962c4"/><rect x="41" y="19" width="139" height="133" rx="14" fill="white"/>
+<path d="M52 57H169M52 71H169M52 85H169M52 99H169M52 113H169" stroke="#7797c8" stroke-width="2"/>
+<path d="M114 96V46" stroke="#142a65" stroke-width="6"/><ellipse cx="104" cy="99" rx="14" ry="9" transform="rotate(-15 104 99)" fill="#142a65"/></g>
+<path d="M145 115L188 151" stroke="#103875" stroke-width="21" stroke-linecap="round"/><circle cx="116" cy="82" r="46" fill="none" stroke="#104687" stroke-width="14"/><circle cx="116" cy="82" r="46" fill="none" stroke="#ffcc44" stroke-width="8"/></svg></div>
+<div class="game-content"><p>Find the note on the treble staff and learn how to remember its position.</p><a class="play-button" href="note-hunter/">Play now →</a></div></article><article class="game-card" style="--wash:#f1eaff;--pop:#c1a0ff;--ink:#6035bf">
+<div class="game-art"><div><span class="tag">Rhythm</span><h3>Rhythm Hero</h3></div>
+<svg viewBox="0 0 230 180" aria-hidden="true"><circle cx="115" cy="90" r="84" fill="white" opacity=".35"/><path d="M24 22l5 13 12 4-12 5-5 13-5-13-12-5 12-4ZM207 117l5 13 12 4-12 5-5 13-5-13-12-5 12-4Z" fill="white"/><g transform="rotate(10 115 100)"><path d="M48 71v60c0 31 135 31 135 0V71" fill="#8234bf" stroke="#451682" stroke-width="6"/><path d="M50 77l21 65 19-48 25 59 23-58 21 50 21-68" stroke="#ffd05b" stroke-width="7" fill="none"/><ellipse cx="115" cy="71" rx="69" ry="24" fill="#fff" stroke="#55269d" stroke-width="8"/></g>
+<path d="M50 13L127 79M189 19L92 76" stroke="#be6020" stroke-width="12" stroke-linecap="round"/><path d="M50 10L127 76M189 16L92 73" stroke="#ffd273" stroke-width="10" stroke-linecap="round"/></svg></div>
+<div class="game-content"><p>Tap a steady beat, explore note values and listen for time signatures.</p><a class="play-button" href="rhythm-hero/">Play now →</a></div></article><article class="game-card" style="--wash:#fffae0;--pop:#ffda72;--ink:#88470c">
+<div class="game-art"><div><span class="tag">Scales & keyboard</span><h3>Scale Explorer</h3></div>
+<svg viewBox="0 0 230 180" aria-hidden="true"><circle cx="115" cy="90" r="84" fill="white" opacity=".35"/><path d="M24 22l5 13 12 4-12 5-5 13-5-13-12-5 12-4ZM207 117l5 13 12 4-12 5-5 13-5-13-12-5 12-4Z" fill="white"/><g transform="rotate(-13 115 90)"><rect x="24" y="31" width="182" height="122" rx="15" fill="#132c62"/><rect x="24" y="24" width="182" height="118" rx="15" fill="#3064c8"/><rect x="36" y="56" width="158" height="76" rx="6" fill="white"/><circle cx="46" cy="40" r="6" fill="#ffd15c"/><circle cx="65" cy="40" r="6" fill="#fc85ac"/><path d="M59 56V132" stroke="#11285c" stroke-width="3"/><rect x="52" y="56" width="14" height="46" rx="3" fill="#10214e"/><path d="M81 56V132" stroke="#11285c" stroke-width="3"/><rect x="74" y="56" width="14" height="46" rx="3" fill="#10214e"/><path d="M104 56V132" stroke="#11285c" stroke-width="3"/><path d="M126 56V132" stroke="#11285c" stroke-width="3"/><rect x="119" y="56" width="14" height="46" rx="3" fill="#10214e"/><path d="M149 56V132" stroke="#11285c" stroke-width="3"/><rect x="142" y="56" width="14" height="46" rx="3" fill="#10214e"/><path d="M171 56V132" stroke="#11285c" stroke-width="3"/><rect x="164" y="56" width="14" height="46" rx="3" fill="#10214e"/></g></svg></div>
+<div class="game-content"><p>Discover how notes on the keyboard fit together to form scales.</p><span class="play-button coming-soon">Coming soon</span></div></article><article class="game-card" style="--wash:#e0fff6;--pop:#78e5d2;--ink:#006355">
+<div class="game-art"><div><span class="tag">Ear training</span><h3>Ear Training Challenge</h3></div>
+<svg viewBox="0 0 230 180" aria-hidden="true"><circle cx="115" cy="90" r="84" fill="white" opacity=".35"/><path d="M24 22l5 13 12 4-12 5-5 13-5-13-12-5 12-4ZM207 117l5 13 12 4-12 5-5 13-5-13-12-5 12-4Z" fill="white"/><g transform="rotate(10 115 92)"><path d="M50 110V89a65 65 0 1 1 130 0V110" fill="none" stroke="#09495c" stroke-width="20"/><path d="M50 104V84a65 65 0 1 1 130 0V104" fill="none" stroke="#158a96" stroke-width="11"/><g fill="#ffcb49" stroke="#113952" stroke-width="8"><rect x="35" y="82" width="43" height="67" rx="17"/><rect x="152" y="82" width="43" height="67" rx="17"/></g><path d="M95 96v18m13-32v47m14-57v66m13-44v24" stroke="#00685c" stroke-width="7" stroke-linecap="round"/></g></svg></div>
+<div class="game-content"><p>Train your ear to recognise differences in pitch and musical patterns.</p><span class="play-button coming-soon">Coming soon</span></div></article></div></section><section class="wrap info-box"><h2>Try it with a friend</h2><p>Take turns copying a pattern in Pitch Echo. Can you both finish all three rounds?</p></section>
+</main><footer><div class="wrap"><a class="brand" href="../index.html"><span class="logo"></span><span>V Music Academy<small>LEARN. PLAY. DISCOVER.</small></span></a><p>© 2026 V Music Academy. All rights reserved.</p></div></footer>
+<script>const pads = [...document.querySelectorAll('.pad')];
+const get = id => document.getElementById(id);
+const go = get('go'), message = get('message'), mute = get('mute');
+let mode = 'ready', sequence = [], round = 1, position = 0, audio, muted = false;
+const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+function enableSound(){
+  if(muted) return;
+  try {
+    if(!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if(audio.state === 'suspended') audio.resume().catch(()=>{});
+  } catch {mute.textContent = 'Visual only'; mute.disabled=true;}
+}
+function flash(n){
+  const pad=pads[n];
+  pad.classList.add('lit');
+  setTimeout(()=>pad.classList.remove('lit'),360);
+  if(!audio || muted) return;
+  const t=audio.currentTime, tone=audio.createOscillator(), envelope=audio.createGain();
+  tone.frequency.value=[261.625565,329.627557,391.995436][n];
+  envelope.gain.setValueAtTime(0,t);
+  envelope.gain.linearRampToValueAtTime(.22,t+.012);
+  envelope.gain.exponentialRampToValueAtTime(.0001,t+.39);
+  tone.connect(envelope); envelope.connect(audio.destination);
+  tone.start(t);tone.stop(t+.4);
+}
+function state(next, text, action){
+  mode=next;
+  message.textContent=text;
+  pads.forEach(p=>p.disabled=next!=='input');
+  go.disabled=next==='playing';
+  go.textContent=action;
+}
+function progress(){
+  get('steps').replaceChildren(...sequence.map((_,i)=>{
+    const step=document.createElement('span');
+    if(i<position) step.className='hit';
+    return step;
+  }));
+}
+async function play(){
+  if(mode==='playing') return;
+  enableSound();
+  if(mode==='done'){ round=1;sequence=[]; }
+  if(mode==='passed'){ round++;sequence=[]; }
+  if(!sequence.length){
+    for(let i=0;i<round+2;i++){
+      const prev=sequence[i-1];
+      sequence.push(i===0? Math.floor(Math.random()*3):(prev+1+Math.floor(Math.random()*2))%3);
+    }
+  }
+  position=0;
+  get('round').textContent='Round '+round+' / 3';
+  progress();
+  state('playing','Watch the pads…','Playing…');
+  await wait(480);
+  for(const note of sequence){flash(note); await wait(670);}
+  state('input','Your turn! Tap the pattern.','↻ Replay pattern');
+}
+go.onclick=play;
+mute.onclick=()=>{
+  muted=!muted;
+  mute.textContent=muted?'Sound off':'Sound on';
+  mute.setAttribute('aria-pressed',String(muted));
+  enableSound();
+};
+pads.forEach((pad,n)=>pad.onclick=()=>{
+  if(mode!=='input') return;
+  enableSound();flash(n);
+  if(n!==sequence[position]){
+    state('retry','Almost! Try the same pattern.','↻ Try again');
+    return;
+  }
+  position++;progress();
+  if(position===sequence.length){
+    if(round===3) state('done','Perfect echo! All 3 rounds complete.','↻ Play again');
+    else state('passed','You got it! One more note next time.','Next round →');
+  }else message.textContent=position+' of '+sequence.length+' correct. Keep going!';
+});
+</script></body></html>
