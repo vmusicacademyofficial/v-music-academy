@@ -634,6 +634,43 @@ footer {
 
 </section>
 
+  <section id="rhythmMaster" hidden>
+
+  <div class="quiz-header">
+    <h2>Rhythm Master</h2>
+    <p>Challenge yourself with simple and compound time signatures!</p>
+  </div>
+
+  <div class="quiz-progress">
+    <p>Question <span id="masterQuestionNumber">1</span> of 8</p>
+    <p>Score: <span id="masterScore">0</span></p>
+  </div>
+
+  <div class="progress-bar">
+    <div id="masterProgress" class="progress-fill"></div>
+  </div>
+
+  <div class="question-card">
+    <h3 id="masterQuestionText">
+      Which time signature represents simple duple time?
+    </h3>
+
+    <p id="masterQuestionHint"></p>
+
+    <div id="masterAnswerOptions" class="answer-options"></div>
+
+    <div id="masterFeedback"></div>
+
+    <button
+      id="masterNextButton"
+      onclick="nextMasterQuestion()"
+      hidden
+    >
+      Next Question
+    </button>
+  </div>
+
+</section>
 
 </main>
 
@@ -675,6 +712,7 @@ const levelDetails = {
 };
 
 
+
 function startLevel(level) {
   stopBeat();
 
@@ -688,14 +726,20 @@ function startLevel(level) {
 
   document.getElementById("gameArea").classList.add("active");
 
-  if (level === 2) {
-    document.getElementById("beatGame").hidden = true;
-    document.getElementById("rhythmQuiz").hidden = false;
+  document.getElementById("beatGame").hidden = true;
+  document.getElementById("rhythmQuiz").hidden = true;
+  document.getElementById("rhythmMaster").hidden = true;
 
+  if (level === 2) {
+    document.getElementById("rhythmQuiz").hidden = false;
     startRhythmQuiz();
+
+  } else if (level === 3) {
+    document.getElementById("rhythmMaster").hidden = false;
+    startRhythmMaster();
+
   } else {
     document.getElementById("beatGame").hidden = false;
-    document.getElementById("rhythmQuiz").hidden = true;
 
     resetScore();
 
