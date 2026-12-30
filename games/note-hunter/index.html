@@ -251,6 +251,46 @@
       display: block;
     }
 
+    
+.learning-box {
+  background: #F0F8FE;
+  border: 2px solid #DCEFFC;
+  border-radius: 14px;
+  padding: 17px;
+  margin-top: 12px;
+  animation: learningAppear 0.3s ease;
+}
+
+.learning-box h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+  color: #173B59;
+}
+
+.learning-box p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+.learning-box .learning-tip {
+  background: white;
+  padding: 10px;
+  border-radius: 9px;
+  margin-top: 12px;
+}
+
+@keyframes learningAppear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
     .feedback.good {
       background: #E0F8ED;
       color: #16845F;
@@ -473,7 +513,16 @@
         <button class="answer-btn" data-note="B">B</button>
       </div>
 
-      <div id="feedback" class="feedback" aria-live="polite"></div>
+     
+<div id="feedback" class="feedback" aria-live="polite"></div>
+
+<div id="learningBox" class="learning-box hidden"
+     aria-live="polite">
+  <h3 id="learningTitle"></h3>
+  <p id="learningPosition"></p>
+  <p id="learningTip"></p>
+</div>
+
 
       <button id="nextButton" class="next-btn" disabled>
         Next Question →
@@ -523,6 +572,51 @@ const noteData = {
   B: { y: 125, ledger: false }  // B4
 };
 
+  
+// Learning explanations for each musical note.
+const noteLearning = {
+  C: {
+    name: "C4 - Middle C",
+    position: "C4 is on the ledger line just below the treble clef staff.",
+    tip: "Remember: Middle C has its own small ledger line below the five staff lines."
+  },
+
+  D: {
+    name: "D4",
+    position: "D4 is in the space immediately below the bottom staff line.",
+    tip: "D is just one step above Middle C."
+  },
+
+  E: {
+    name: "E4",
+    position: "E4 is on the bottom line of the treble clef staff.",
+    tip: "The five treble clef lines from bottom to top are E, G, B, D and F."
+  },
+
+  F: {
+    name: "F4",
+    position: "F4 is in the first space above the bottom line.",
+    tip: "Remember the spaces from bottom to top: F, A, C and E."
+  },
+
+  G: {
+    name: "G4",
+    position: "G4 is on the second line from the bottom.",
+    tip: "G is the second line of the treble clef staff."
+  },
+
+  A: {
+    name: "A4",
+    position: "A4 is in the second space from the bottom.",
+    tip: "A sits between the G and B staff lines."
+  },
+
+  B: {
+    name: "B4",
+    position: "B4 is on the middle line of the treble clef staff.",
+    tip: "B is the third line from the bottom."
+  }
+};
 
   // Each level introduces more notes.
   const levels = [
@@ -636,6 +730,7 @@ function updateStaff(note) {
     feedback.textContent = "";
     feedback.className = "feedback";
     nextButton.disabled = true;
+    document.getElementById("learningBox").classList.add("hidden");
 
     const optionButtons = answers.querySelectorAll("button");
 
@@ -645,15 +740,69 @@ function updateStaff(note) {
     });
   }
 
-  function selectAnswer(selectedNote, button) {
-    if (answered) return;
+  
+function selectAnswer(selectedNote, button) {
+  if (answered) return;
 
-    answered = true;
+  answered = true;
 
-    const optionButtons = answers.querySelectorAll("button");
-    optionButtons.forEach(item => {
-      item.disabled = true;
-    });
+  const optionButtons = answers.querySelectorAll("button");
+
+  optionButtons.forEach(item => {
+    item.disabled = true;
+  });
+
+  const learning = noteLearning[currentNote];
+
+  if (selectedNote === currentNote) {
+    score += POINTS_PER_CORRECT_ANSWER;
+    correctAnswers++;
+
+    button.classList.add("correct");
+
+    feedback.textContent =
+      "✓ Excellent! That's correct. +10 points!";
+
+    feedback.className = "feedback show good";
+
+  } else {
+    button.classList.add("wrong");
+
+    const correctButton = [...optionButtons].find(
+      item => item.dataset.note === currentNote
+    );
+
+    if (correctButton) {
+      correctButton.classList.add("correct");
+    }
+
+    feedback.textContent =
+      "Not quite! Let's learn why this is the correct answer.";
+
+    feedback.className = "feedback show bad";
+  }
+
+  // Display the learning explanation.
+  document.getElementById("learningTitle").textContent =
+    learning.name;
+
+  document.getElementById("learningPosition").textContent =
+    learning.position;
+
+  document.getElementById("learningTip").textContent =
+    "💡 Remember: " + learning.tip;
+
+  document.getElementById("learningBox").classList.remove("hidden");
+
+  scoreDisplay.textContent = score;
+  nextButton.disabled = false;
+
+  if (questionIndex === TOTAL_QUESTIONS - 1) {
+    nextButton.textContent = "See My Results →";
+  } else {
+    nextButton.textContent = "Next Question →";
+  }
+}
 
     if (selectedNote === currentNote) {
       score += POINTS_PER_CORRECT_ANSWER;
