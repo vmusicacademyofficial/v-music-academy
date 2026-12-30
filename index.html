@@ -493,6 +493,91 @@ output{background:#081f40;border-radius:8px;color:#7ff3ec;font:bold clamp(.8rem,
 #games svg{width:55%;max-width:230px;margin-bottom:20px}
 }
 .youtube-button{color:white;background:#cb201a}.brand small{color:#14699e}@media(max-width:480px){.brand small{letter-spacing:1px;font-size:.54rem}}
+
+/* Homepage refresh — shared visual language and responsive resource hub */
+:root { --navy:#142f50; --blue-dark:#0769c5; --text:#486079; }
+body { background:#fff; color:var(--navy); }
+a:focus-visible,button:focus-visible { outline:3px solid #0b76da; outline-offset:4px; }
+.section {padding:76px 0}
+.section-heading {margin-bottom:30px}
+.section-heading h2,.teacher-copy h2,.youtube-content h2,.about-box h2 {font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(1.75rem,3.25vw,2.6rem);line-height:1.2;letter-spacing:-.045em;margin:0 0 12px}
+.hero {background:linear-gradient(115deg,#f1faff,#c3eaff);padding-top:62px}
+#games {margin-block:25px 55px;padding:30px 6%;border:1px solid #d7e8f6;border-radius:24px;background:linear-gradient(120deg,#f3faff,#fff);gap:6%}
+#games svg {max-width:250px}
+#games p {color:var(--text)}
+.learning-section {background:#f5f9fd;border-block:1px solid #e7eff7}
+.learning-heading {max-width:none;display:flex;justify-content:space-between;align-items:flex-end;text-align:left;gap:24px}
+.learning-heading p {max-width:650px;line-height:1.6}
+.coming {display:inline-flex;align-items:center;gap:8px;flex:none;background:#fff;border:1px solid #d7e5f0;color:#32536e;padding:8px 13px;border-radius:999px;font-size:.82rem;font-weight:800}
+.coming span {width:8px;height:8px;border-radius:50%;background:#e0a11b;flex:none}
+.learning-grid {gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.learning-card {--accent:#075fab;--tint:#e7f2ff;position:relative;scroll-margin-top:100px;padding:25px 24px 23px;min-width:0;border:1px solid #dce7f2;border-radius:20px;display:flex;flex-direction:column;box-shadow:0 4px 20px #173b5906}
+.learning-card.mint {--accent:#087455;--tint:#e0f7ed}
+.learning-card.amber {--accent:#895500;--tint:#fff2d6}
+.learning-card.purple {--accent:#6240a8;--tint:#f0eaff}
+.learning-card.rose {--accent:#a53c5c;--tint:#ffe8ee}
+.learning-card.teal {--accent:#0c6f78;--tint:#e0f5f7}
+.learning-card:target {outline:3px solid var(--accent);outline-offset:4px}
+.learning-icon {display:grid;place-items:center;width:56px;height:56px;background:var(--tint);color:var(--accent);border-radius:15px;font-size:1.95rem;line-height:1;margin-bottom:20px;font-weight:800}
+.learning-card h3 {font-size:1.13rem;line-height:1.35;letter-spacing:-.025em;margin:0 0 8px}
+.learning-card p {margin-bottom:19px;line-height:1.55;font-size:.94rem}
+.topic-list {display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-top:auto;padding:0}
+.topic-list li {padding:4px 8px;background:var(--tint);color:var(--accent);font-size:.75rem;font-weight:800;border-radius:6px}
+.keys-icon {height:28px;width:36px;display:flex;gap:3px;border:2px solid currentColor;border-radius:4px;padding:2px;position:relative}
+.keys-icon i {flex:1;background:currentColor;opacity:.8;border-radius:1px}
+.keys-icon:after {content:"";position:absolute;height:15px;top:0;left:9px;width:5px;background:var(--tint);box-shadow:9px 0 var(--tint)}
+.paper-icon {height:34px;width:26px;border:2px solid currentColor;border-radius:4px;display:grid;align-content:center;gap:5px;padding:4px}
+.paper-icon i {height:2px;background:currentColor;border-radius:2px}
+.headphone-icon {width:32px;height:29px;border:3px solid currentColor;border-bottom:0;border-radius:50% 50% 0 0;position:relative}
+.headphone-icon:before,.headphone-icon:after {content:"";position:absolute;bottom:0;width:7px;height:13px;background:currentColor;border-radius:3px}
+.headphone-icon:before {left:-4px}.headphone-icon:after {right:-4px}
+.board-icon {border:2px solid currentColor;border-radius:4px;font-size:1.05rem;padding:5px 6px}
+.teacher-box {grid-template-columns:1.05fr 1fr;gap:44px;padding:46px;background:linear-gradient(125deg,#123253,#235b8a);border-radius:26px;text-align:left}
+.teacher-copy h2 {color:#fff}
+.teacher-copy p {max-width:460px;line-height:1.65;margin:12px 0 24px}
+.teacher-box .btn-white {background:white;color:#153957}
+.btn {align-items:center;gap:10px;line-height:1.35}
+.teacher-options {display:grid;gap:12px}
+.teacher-options a,.channel-link {display:flex;align-items:center;gap:13px;min-width:0;border-radius:15px;transition:background .18s}
+.teacher-options a {color:white;padding:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.21)}
+.teacher-options a:hover {background:rgba(255,255,255,.19)}
+.teacher-options strong,.channel-link strong {display:block;font-size:.97rem;line-height:1.3}
+.teacher-options small,.channel-link small {display:block;font-size:.81rem;line-height:1.4;margin-top:3px}
+.teacher-options small {color:#dbe9f5}
+.teacher-symbol,.channel-icon {width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#fff;color:#14649e;font-size:1.35rem;font-weight:900}
+.option-arrow {font-weight:800;margin-left:auto;flex:none}
+.youtube-section {padding-top:0;background:#fff}
+.youtube-box {max-width:none;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;text-align:left;gap:48px;padding:46px;background:radial-gradient(ellipse at top left,#fff8f9,#fff 65%);border:1px solid #f1dde0;border-radius:26px;box-shadow:0 10px 34px #50233409}
+.yt-brand {display:inline-flex;align-items:center;gap:8px;font-size:1.2rem;font-weight:900;letter-spacing:-.06em;color:#0f0f0f;margin-bottom:20px}
+.yt-mark {width:36px;height:26px;display:block;flex:none}
+.youtube-content h2 {font-size:clamp(1.75rem,3.25vw,2.6rem);color:#172d46;margin-bottom:12px}
+.youtube-content p {margin:0 0 24px;max-width:460px;color:var(--text)}
+.youtube-actions {display:flex;gap:10px;flex-wrap:wrap}
+.youtube-button {color:#fff;background:#d6002e;box-shadow:none}
+.youtube-button:hover {background:#b90028}
+.yt-secondary {background:white;border:1px solid #dce5ed;color:#243c54;box-shadow:none}
+.yt-secondary:hover {background:#f2f6fa}
+.channel-panel {padding:18px;background:#fff;border:1px solid #e9e9ee;border-radius:20px;box-shadow:0 12px 30px #173b5910;display:grid;gap:7px}
+.channel-head {display:flex;align-items:center;gap:12px;padding:8px 6px 16px;border-bottom:1px solid #e9eef3;margin-bottom:5px}
+.channel-head strong {display:block;font-size:1.02rem;line-height:1.3}
+.channel-head small {color:#566b80;font-size:.82rem}
+.channel-link {padding:10px 6px;color:#173b59}
+.channel-link:hover {background:#f6f8fb}
+.channel-link small {color:#536b80}
+.channel-icon {background:#fff0f2;color:#c8002d}
+.about-section {background:#f5f9fd;border-top:1px solid #e7eff7;text-align:left}
+.about-box {display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.about-box p {max-width:580px;color:var(--text)}
+.about-tagline {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;font-family:Poppins,sans-serif;font-weight:700;letter-spacing:-.055em;font-size:clamp(1.4rem,2.5vw,2.2rem)}
+.about-tagline span:nth-child(2) {color:#0769c5}.about-tagline span:nth-child(3){color:#6240a8}
+footer {padding:38px 0 20px}
+.footer-links {column-gap:22px;row-gap:12px}
+.footer-links a:hover {text-decoration:underline}
+@media(max-width:1000px) {.learning-card {padding:20px}.learning-grid {gap:14px}.teacher-box,.youtube-box{gap:28px;padding:35px}}
+@media(max-width:850px) {.learning-heading {align-items:flex-start;flex-direction:column;gap:16px}.learning-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-box,.youtube-box{grid-template-columns:1fr;gap:28px}.teacher-options{grid-template-columns:1fr 1fr}.about-box{grid-template-columns:1fr;gap:22px}.about-tagline{justify-content:flex-start}#games{padding:24px 7%;margin-block:16px 38px}#games svg{margin:0 0 8px;width:min(50%,190px)}}
+@media(max-width:580px) {.section{padding:48px 0}.learning-grid{grid-template-columns:1fr;gap:12px}.learning-card{padding:20px}.learning-icon{width:48px;height:48px;margin-bottom:14px}.learning-heading{margin-bottom:23px}.coming{font-size:.76rem}.teacher-box,.youtube-box{padding:24px 19px;gap:24px;border-radius:20px}.teacher-options{grid-template-columns:1fr}.youtube-section{padding-top:0}.channel-panel{padding:13px}.youtube-actions .btn{font-size:.86rem;padding:12px 14px}.hero{padding-top:38px}.about-tagline{font-size:1.65rem}.teacher-copy .btn{font-size:.88rem}.teacher-options a{padding:12px}}
+@media(prefers-reduced-motion:reduce){.btn,.teacher-options a,.channel-link{transition:none}}
+
 </style>
 </head>
 
@@ -523,7 +608,7 @@ output{background:#081f40;border-radius:8px;color:#7ff3ec;font:bold clamp(.8rem,
       <a href="#learning">Learning</a>
       <a href="#teachers">Teachers</a>
       <a href="#about">About</a>
-      <a href="#youtube" class="nav-cta">YouTube lessons ↓</a>
+      <a href="#youtube" class="nav-cta">YouTube lessons</a>
     </nav>
 
   </div>
@@ -575,155 +660,99 @@ output{background:#081f40;border-radius:8px;color:#7ff3ec;font:bold clamp(.8rem,
   </svg>
   <div><span class="section-label">PLAY AND LEARN</span>
     <h2>Step into the Game Zone</h2>
-    <p>Can you spot middle C or hear the difference between 3/4 and 6/8? Practise reading notes and listening for beats, with feedback after every answer.</p>
+    <p>Practise reading music, build confidence and challenge yourself with interactive music games.</p>
     <a class="btn btn-primary" href="games/">Enter Game Zone →</a>
   </div>
 </section>
-  <section class="section learning-section" id="learning">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="section-label">GROW YOUR KNOWLEDGE</span>
-        <h2>Explore the Learning Zone</h2>
-        <p>
-          Understand music step by step with clear explanations,
-          practical examples and creative activities.
-        </p>
-      </div>
-
-      <div class="learning-grid">
-
-        <article class="learning-card">
-          <div class="learning-icon">📖</div>
-          <h3>Music Theory</h3>
-          <p>Understand notes, scales, intervals, chords and musical language.</p>
-        </article>
-
-        <article class="learning-card">
-          <div class="learning-icon">🎧</div>
-          <h3>Listening Lessons</h3>
-          <p>Explore musical styles, sounds, instruments and listening activities.</p>
-        </article>
-
-        <article class="learning-card">
-          <div class="learning-icon">🎹</div>
-          <h3>Practical Music</h3>
-          <p>Develop musical skills through keyboard demonstrations and activities.</p>
-        </article>
-
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section" id="teachers">
-    <div class="container">
-
-      <div class="teacher-box">
-
-        <div class="teacher-visual" aria-hidden="true">👩‍🏫🎵</div>
-
-        <div>
-          <span class="section-label" style="color:#8DD5F8">
-            FOR MUSIC EDUCATORS
-          </span>
-
-          <h2 style="font-family:Poppins,sans-serif;font-size:2rem">
-            Teaching Music Can Be More Creative!
-          </h2>
-
-          <p>
-            Discover classroom activities, printable learning
-            resources and creative ideas designed to make music
-            lessons more engaging and meaningful.
-          </p>
-
-          <a href="#about" class="btn">
-            Discover Our Mission →
-          </a>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-
-<section class="section youtube-section" id="youtube">
+<section class="section learning-section" id="learning">
   <div class="container">
-
-    <div class="section-heading">
-      <span class="section-label">WATCH AND EXPLORE</span>
-      <h2>Continue Your Musical Journey on YouTube</h2>
-      <p>
-        Explore music lessons, practical demonstrations,
-        educational videos and exciting musical content.
-      </p>
+    <div class="section-heading learning-heading">
+      <div><h2>Explore the Learning Zone</h2><p>From your first note to your next exam, find the right resources for every stage of your musical journey.</p></div>
+      <span class="coming"><span></span> Resource library coming soon</span>
     </div>
-
-    <div class="youtube-box">
-      <div class="youtube-icon">▶️</div>
-
-      <h3>V Music Academy</h3>
-
-      <p>
-        Join our growing musical learning community!
-        Discover educational content and develop your
-        musical knowledge with V Music Academy.
-      </p>
-
-      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-
-        <a
-          href="https://www.youtube.com/@vmusicacademy"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn youtube-button">
-          ▶ Visit Our Channel
-        </a>
-
-        <a
-          href="https://www.youtube.com/@vmusicacademy?sub_confirmation=1"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary">
-          Subscribe ↗
-        </a>
-
-      </div>
-
-      <p style="font-size:0.8rem;margin-top:20px;">
-        Learn. Play. Discover. 🎵
-      </p>
+    <div class="learning-grid">
+      <article class="learning-card blue" id="resource-theory">
+        <div class="learning-icon"><span aria-hidden="true">♬</span></div>
+        <h3>Music Theory & Notes</h3>
+        <p>Clear explanations and study notes for understanding the language of music.</p>
+        <ul class="topic-list" aria-label="Planned topics"><li>Notation</li><li>Scales & intervals</li><li>Chords</li></ul>
+      </article>
+      <article class="learning-card mint" id="resource-practical">
+        <div class="learning-icon"><span class="keys-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+        <h3>Practical Music</h3>
+        <p>Build confidence through guided instrumental and musical activities.</p>
+        <ul class="topic-list" aria-label="Planned topics"><li>Keyboard</li><li>Recorder</li><li>Sight reading</li></ul>
+      </article>
+      <article class="learning-card amber" id="resource-exam">
+        <div class="learning-icon"><span class="paper-icon" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <h3>Exam Materials</h3>
+        <p>Prepare for assessments with structured revision and practice materials.</p>
+        <ul class="topic-list" aria-label="Planned topics"><li>Revision notes</li><li>Practice questions</li><li>Model papers</li></ul>
+      </article>
+      <article class="learning-card purple" id="resource-listening">
+        <div class="learning-icon"><span class="headphone-icon" aria-hidden="true"></span></div>
+        <h3>Listening & Music History</h3>
+        <p>Develop a musical ear and discover instruments, composers and musical styles.</p>
+        <ul class="topic-list" aria-label="Planned topics"><li>Ear training</li><li>Instruments</li><li>Music history</li></ul>
+      </article>
+      <article class="learning-card rose" id="resource-teacher">
+        <div class="learning-icon"><span class="board-icon" aria-hidden="true">Aa</span></div>
+        <h3>Teaching Aids & Resources</h3>
+        <p>Ready-to-use materials to support engaging music lessons.</p>
+        <ul class="topic-list" aria-label="Planned topics"><li>Worksheets</li><li>Lesson plans</li><li>Classroom aids</li></ul>
+      </article>
+      <article class="learning-card teal" id="resource-creative">
+        <div class="learning-icon"><span aria-hidden="true">✦</span></div>
+        <h3>Creative Ideas</h3>
+        <p>Fresh ways to explore music through imaginative activities and projects.</p>
+        <ul class="topic-list" aria-label="Planned topics"><li>Music projects</li><li>Composition</li><li>Classroom games</li></ul>
+      </article>
     </div>
-
   </div>
 </section>
 
-
-  <section class="section about-section" id="about">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="section-label">OUR PURPOSE</span>
-        <h2>Making Music Education Accessible to Everyone</h2>
-      </div>
-
-      <p class="about-text">
-        V Music Academy aims to make music education more accessible,
-        enjoyable and understandable through interactive games,
-        digital lessons and teacher-friendly resources.
-
-        Whether you are beginning your musical journey or developing
-        your teaching skills, there is always something new to discover.
-      </p>
-
-      <div class="tagline">
-        Learn. Play. Discover. 🎵
-      </div>
-
+<section class="section teacher-section" id="teachers">
+  <div class="container teacher-box">
+    <div class="teacher-copy">
+      <h2>Bring music lessons to life.</h2>
+      <p>Whether you teach in a classroom or at home, discover new ways to make learning music active, creative and enjoyable.</p>
+      <a href="#resource-teacher" class="btn btn-white">Explore planned teacher resources <span aria-hidden="true">↗</span></a>
     </div>
-  </section>
+    <div class="teacher-options">
+      <a href="#resource-teacher"><span class="teacher-symbol" aria-hidden="true">▤</span><span><strong>Classroom toolkit</strong><small>Lesson plans, worksheets and teaching aids</small></span><span class="option-arrow" aria-hidden="true">↗</span></a>
+      <a href="#resource-creative"><span class="teacher-symbol" aria-hidden="true">✦</span><span><strong>Creative teaching</strong><small>Activities and ideas for memorable lessons</small></span><span class="option-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section youtube-section" id="youtube">
+  <div class="container">
+    <div class="youtube-box">
+      <div class="youtube-content">
+        <div class="yt-brand"><svg class="yt-mark" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M27.42 3.12A3.51 3.51 0 0 0 24.95.64C22.76 0 14 0 14 0S5.24 0 3.05.64A3.51 3.51 0 0 0 .58 3.12C0 5.32 0 10 0 10s0 4.68.58 6.88a3.51 3.51 0 0 0 2.47 2.48C5.24 20 14 20 14 20s8.76 0 10.95-.64a3.51 3.51 0 0 0 2.47-2.48C28 14.68 28 10 28 10s0-4.68-.58-6.88Z"/><path fill="#fff" d="m11.2 14.3 7.3-4.3-7.3-4.3z"/></svg><span>YouTube</span></div>
+        <h2>Music lessons.<br>Beyond the classroom.</h2>
+        <p>Watch music theory explanations, practical demonstrations and bite-sized lessons on the V Music Academy channel.</p>
+        <div class="youtube-actions">
+          <a href="https://www.youtube.com/@vmusicacademy" target="_blank" rel="noopener noreferrer" class="btn youtube-button">Visit our channel <span aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/@vmusicacademy?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn yt-secondary">Subscribe <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="channel-panel">
+        <div class="channel-head"><span class="academy-logo" aria-hidden="true"></span><div><strong>V Music Academy</strong><small>@vmusicacademy</small></div></div>
+        <a href="https://www.youtube.com/@vmusicacademy/videos" target="_blank" rel="noopener noreferrer" class="channel-link"><span class="channel-icon" aria-hidden="true">▶</span><span><strong>Video lessons</strong><small>Learn at your own pace</small></span><span class="option-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.youtube.com/@vmusicacademy/shorts" target="_blank" rel="noopener noreferrer" class="channel-link"><span class="channel-icon" aria-hidden="true">ϟ</span><span><strong>Shorts</strong><small>Quick music tips and ideas</small></span><span class="option-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.youtube.com/@vmusicacademy/playlists" target="_blank" rel="noopener noreferrer" class="channel-link"><span class="channel-icon" aria-hidden="true">≡</span><span><strong>Playlists</strong><small>Explore lessons by topic</small></span><span class="option-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section about-section" id="about">
+  <div class="container about-box">
+    <div><h2>Music education for everyone.</h2><p>V Music Academy aims to make learning music accessible, enjoyable and meaningful for students, beginners and educators everywhere.</p></div>
+    <div class="about-tagline"><span>Learn.</span><span>Play.</span><span>Discover.</span></div>
+  </div>
+</section>
 
 </main>
 
@@ -746,6 +775,7 @@ output{background:#081f40;border-radius:8px;color:#7ff3ec;font:bold clamp(.8rem,
         <a href="#learning">Learning</a>
         <a href="#teachers">Teachers</a>
         <a href="#about">About</a>
+        <a href="#youtube">YouTube</a>
       </div>
 
     </div>
