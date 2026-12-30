@@ -1,893 +1,325 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Music&display=swap" rel="stylesheet">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Musical Note Hunter | V Music Academy</title>
-  <meta name="description" content="Learn to identify musical notes with Musical Note Hunter at V Music Academy.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --navy: #173B59;
-      --blue: #75C9F5;
-      --blue-dark: #269BD8;
-      --light: #DCEFFC;
-      --white: #FFFFFF;
-      --text: #38546A;
-      --green: #35B98B;
-      --red: #E76D75;
-      --purple: #A88AE8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Nunito Sans', sans-serif;
-      color: var(--text);
-      background: #F4FAFF;
-      min-height: 100vh;
-    }
-
-    header {
-      background: white;
-      padding: 16px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      box-shadow: 0 3px 15px rgba(23,59,89,0.07);
-    }
-
-    .logo {
-      color: var(--navy);
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: 20px;
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: var(--blue-dark);
-    }
-
-    .back-link {
-      color: var(--navy);
-      background: var(--light);
-      padding: 9px 16px;
-      border-radius: 25px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 38px 20px 20px;
-    }
-
-    .hero .tag {
-      display: inline-block;
-      background: #EDE5FF;
-      color: #7053AE;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      margin-bottom: 12px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Poppins', sans-serif;
-      color: var(--navy);
-    }
-
-    h1 {
-      font-size: clamp(28px, 5vw, 42px);
-    }
-
-    .hero p {
-      margin-top: 8px;
-    }
-
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 15px 18px 60px;
-    }
-
-    .game-card {
-      background: white;
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 10px 35px rgba(23,59,89,0.09);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 25px;
-    }
-
-    .stat {
-      background: #F0F8FE;
-      border-radius: 14px;
-      padding: 12px 5px;
-      text-align: center;
-    }
-
-    .stat small {
-      display: block;
-      color: #6A879C;
-      font-weight: 800;
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-
-    .stat strong {
-      display: block;
-      color: var(--navy);
-      font-family: 'Poppins', sans-serif;
-      font-size: 23px;
-    }
-
-    .progress-area {
-      margin-bottom: 25px;
-    }
-
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .progress-track {
-      height: 10px;
-      background: #E9F1F7;
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--blue-dark);
-      border-radius: 20px;
-      transition: width 0.3s;
-    }
-
-    .question {
-      text-align: center;
-    }
-
-    .question h2 {
-      font-size: 21px;
-      margin-bottom: 5px;
-    }
-
-    .question p {
-      font-size: 14px;
-      color: #71899A;
-    }
-
-    .staff-box {
-      margin: 20px auto;
-      max-width: 420px;
-      background: #FBFDFF;
-      border: 1px solid #E5F0F8;
-      border-radius: 18px;
-      padding: 10px;
-    }
-
-    #staff {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .answers {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .answer-btn {
-      background: white;
-      border: 2px solid #D9EAF6;
-      color: var(--navy);
-      border-radius: 14px;
-      padding: 14px 5px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .answer-btn:hover:not(:disabled) {
-      background: var(--light);
-      border-color: var(--blue-dark);
-      transform: translateY(-2px);
-    }
-
-    .answer-btn:disabled {
-      cursor: default;
-    }
-
-    .answer-btn.correct {
-      background: #DDF8ED;
-      border-color: var(--green);
-      color: #16845F;
-    }
-
-    .answer-btn.wrong {
-      background: #FFE5E5;
-      border-color: var(--red);
-      color: #B83E49;
-    }
-
-    .feedback {
-      min-height: 54px;
-      margin-top: 18px;
-      padding: 13px;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: 800;
-      display: none;
-    }
-
-    .feedback.show {
-      display: block;
-    }
-
-    
-.learning-box {
-  background: #F0F8FE;
-  border: 2px solid #DCEFFC;
-  border-radius: 14px;
-  padding: 17px;
-  margin-top: 12px;
-  animation: learningAppear 0.3s ease;
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musical Note Hunter 2.0 | V Music Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edfbff;color:#112f58;font:600 16px/1.5 Nunito,"Trebuchet MS","DejaVu Sans",sans-serif}
+h1,h2,p{margin:0}h1,h2,.brand,.big{font-family:Poppins,Arial,sans-serif;letter-spacing:-.04em;line-height:1.2;font-weight:800}
+header,.row,.brand,.buttons,.switch,.pager,.answer,.steps{display:flex;align-items:center}
+header,.row,.pager{justify-content:space-between}header{background:white;padding:10px max(4%,calc((100% - 1120px)/2));gap:8px}
+a,button{color:inherit;text-decoration:none;font:inherit;font-weight:800}button{border:0;cursor:pointer;background:white;border-radius:13px;padding:11px 16px;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #cb5300;outline-offset:3px}
+button:disabled{cursor:default}button:not(:disabled):hover,a.back:hover{filter:brightness(.96)}
+[hidden]{display:none!important}
+.brand{font-size:19px;gap:10px}.logo{width:50px;height:50px;border-radius:50%;background:white url(../../v-music-academy-logo.webp) 38.5% 53% /154% auto no-repeat}
+.brand small{display:block;font:900 10px/1.65 Nunito,sans-serif;letter-spacing:1.65px;color:#146299}
+.back{border-radius:12px;padding:10px 17px;background:#edf7ff;color:#175595;font-size:14px;white-space:nowrap}
+main{min-height:calc(100vh - 70px);padding:32px 0;background:radial-gradient(ellipse at top,#f1fcff,transparent 60%),linear-gradient(#b1e5ff,#eaf8ff 78%)}
+.wrap{width:min(94%,1000px);margin:auto}
+.title{text-align:center;position:relative;padding:0 0 22px}
+h1{font-size:clamp(30px,4.2vw,52px);margin-top:5px}h1 span{color:#1067da;position:relative}
+h1 span:after{content:"";position:absolute;bottom:-3px;left:3%;width:95%;height:7px;border-top:5px solid #ffbd2d;border-radius:50%;transform:rotate(-3deg)}
+.label{text-transform:uppercase;letter-spacing:1.7px;font-size:12px;font-weight:900;color:#1765a8}
+.title svg{position:absolute;height:110px;top:-10px;left:2%;width:19%}
+.title svg+svg{left:auto;right:2%;transform:rotate(12deg)}
+.switch{gap:6px;background:#eaf3fc;border-radius:16px;padding:5px}
+.switch button{flex:1;background:none;color:#416283;padding:10px 18px;white-space:nowrap}
+.switch button[aria-pressed=true]{color:#fff;background:#1065d9;box-shadow:0 3px 8px #183f7933}
+.toolbar{border-radius:23px;background:white;padding:12px;box-shadow:0 7px 28px #22559712;gap:12px}
+#clefs button[aria-pressed=true]{background:#16375f}
+.switch svg{height:26px;width:19px;vertical-align:middle;margin:-3px 6px -3px 0}
+#board{margin:18px auto;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.sheet,.side,.results{background:white;border-radius:26px;box-shadow:0 10px 28px #194a8114;padding:24px;min-width:0}
+.sheet{display:flex;flex-direction:column;text-align:center}
+#status{background:#edf7ff;padding:6px 12px;border-radius:10px;font-size:14px;color:#1160ad}
+#staff{width:100%;max-width:460px;margin:auto;display:block}
+#caption{font-size:15px;color:#406583;min-height:24px}
+.side{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.big{font-size:38px;color:#1366d3}
+#learnText{background:#ecf7ff;padding:17px;border-radius:17px}
+#learnText p{margin:6px 0}
+.tip{font-size:14px;color:#335878}
+#picks{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:7px}
+#picks button,.answer button{border:2px solid #d8e9fa;padding:10px 0;box-shadow:0 3px #d8e9fa}
+#picks button[aria-pressed=true]{background:#1467da;border-color:#1467da;color:white;box-shadow:0 3px #094595}
+.primary{background:#1166dc;color:white;box-shadow:0 4px #0a469b}
+.alt{background:#edf5ff;color:#14528f}
+.pager button{width:47px;font-size:20px;line-height:24px}
+.pager strong{font-size:14px}
+.side h2{font-size:23px}
+.answer{gap:6px}
+.answer button{flex:1;font-size:21px}
+.answer .yes{color:#00613e;background:#bdf7df;border-color:#30aa81;box-shadow:none}
+.answer .no{color:#9c2136;background:#ffe2e8;border-color:#ec6275;box-shadow:none}
+.steps{gap:4px;margin-top:10px}
+.steps i{height:8px;flex:1;border-radius:5px;background:#e2edf9}
+.steps i:nth-child(4n+1):not(:first-child){margin-left:6px}
+.steps .right{background:#1dba86}.steps .miss{background:#f27587}
+.feedback{padding:14px 16px;background:#edf7ff;border-radius:14px;font-size:15px}
+.feedback.good{background:#dff9ed}.feedback.bad{background:#fff0da}
+#next:disabled{background:#edf3fa;box-shadow:none;color:#597394}
+.results{max-width:640px;margin:18px auto;text-align:center;padding:32px}
+.results .big{font-size:54px;margin:14px 0}
+.buttons{justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{text-align:center;color:#426686;font-size:13px;margin:20px auto 0}
+#review{margin-top:15px}
+#review button{margin:4px}
+@media(max-width:800px){
+.wrap{max-width:550px}
+.toolbar{display:grid;grid-template-columns:1fr;gap:7px;padding:8px}
+.switch button{padding:8px 10px}
+#board{grid-template-columns:1fr;gap:12px;margin-top:12px}
+.title svg{display:none}
+main{padding-top:18px}.title{padding-bottom:15px}
+.sheet,.side{padding:16px;border-radius:19px}
+#staff{max-width:355px}
+.side{gap:13px}
 }
+@media(max-width:520px){
+header{padding:9px 3%}.brand{font-size:15px;gap:6px}.logo{width:37px;height:37px}
+.brand small{font-size:8px;letter-spacing:.8px}.back{font-size:12px;padding:9px}
+h1{font-size:clamp(24px,7.4vw,34px)}.label{font-size:10px}
+.switch button{font-size:14px}.sheet{padding:12px}
+#staff{max-width:310px}
+#caption,#status{font-size:13px}
 
-.learning-box h3 {
-  font-size: 19px;
-  margin-bottom: 8px;
-  color: #173B59;
+#picks button{font-size:14px}
+#picks{grid-template-columns:repeat(6,1fr);gap:5px}
+.side h2{font-size:20px}.answer button{font-size:18px}
+.big{font-size:30px}
 }
-
-.learning-box p {
-  font-size: 14px;
-  line-height: 1.6;
-  margin-top: 6px;
+@media(prefers-reduced-motion:no-preference){
+button{transition:transform .15s,background .2s}
+button:active:not(:disabled){transform:translateY(2px)}
+.results{animation:pop .32s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.5}}
 }
-
-.learning-box .learning-tip {
-  background: white;
-  padding: 10px;
-  border-radius: 9px;
-  margin-top: 12px;
-}
-
-@keyframes learningAppear {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-    .feedback.good {
-      background: #E0F8ED;
-      color: #16845F;
-    }
-
-    .feedback.bad {
-      background: #FFE9E9;
-      color: #B83E49;
-    }
-
-    .next-btn, .restart-btn {
-      display: block;
-      width: 100%;
-      border: none;
-      background: var(--blue-dark);
-      color: white;
-      padding: 14px;
-      border-radius: 13px;
-      margin-top: 17px;
-      font-family: 'Nunito Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .next-btn:hover, .restart-btn:hover {
-      background: var(--navy);
-    }
-
-    .next-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .result {
-      display: none;
-      text-align: center;
-      padding: 25px 5px;
-    }
-
-    .result.show {
-      display: block;
-    }
-
-    .result-icon {
-      font-size: 65px;
-      margin-bottom: 10px;
-    }
-
-    .result h2 {
-      font-size: 30px;
-      margin-bottom: 10px;
-    }
-
-    .result-score {
-      font-size: 45px;
-      color: var(--blue-dark);
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      margin: 10px 0;
-    }
-
-    .result p {
-      margin-bottom: 10px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: var(--navy);
-      color: white;
-    }
-
-    footer a {
-      color: #A9E1FF;
-      text-decoration: none;
-      font-weight: 800;
-    }
-
-    button:focus-visible, a:focus-visible {
-      outline: 3px solid #F0B83E;
-      outline-offset: 3px;
-    }
-
-    @media (max-width: 480px) {
-      .game-card {
-        padding: 18px 14px;
-      }
-
-      .answers {
-        gap: 8px;
-      }
-
-      .answer-btn {
-        padding: 12px 3px;
-        font-size: 19px;
-      }
-
-      .stats {
-        gap: 7px;
-      }
-
-      .stat strong {
-        font-size: 19px;
-      }
-    }
-  </style>
+.side>*+*{margin-top:14px}.side{gap:0}.answer{gap:0}.answer button+button{margin-left:5px}.brand .logo{margin-right:7px}.brand{gap:0}.steps{gap:0}.steps i+i{margin-left:4px}.buttons{gap:0}.buttons button{margin:5px}.switch{gap:0}.switch button+button{margin-left:5px}
+@media(min-width:801px) and (max-height:850px){main{padding-top:16px}.title{padding-bottom:15px}.title svg{height:85px;top:-4px}h1{font-size:37px}.sheet,.side{padding:18px}.side>*+*{margin-top:10px}.toolbar{padding:8px}#board{margin:12px auto}#learnText{padding:12px}.big{font-size:32px}#picks button{padding:7px 0}}
+@media(max-width:800px){#staff{max-width:286px}.side>*+*{margin-top:11px}.feedback{padding:10px 12px}.title{padding-bottom:12px}main{padding-top:10px}#board{margin-top:10px}.side{padding:13px}}
+</style>
 </head>
-
 <body>
-
-<header>
-  <a href="../../index.html" class="logo">♫ V Music <span>Academy</span></a>
-  <a href="../" class="back-link">← Game Zone</a>
-</header>
-
-<section class="hero">
-  <span class="tag">🎼 NOTATION CHALLENGE</span>
-  <h1>Musical Note Hunter</h1>
-  <p>Look at the staff, identify the note and collect your points!</p>
-</section>
-
-<main>
-  <div class="game-card">
-
-    <div id="gameArea">
-
-      <div class="stats">
-        <div class="stat">
-          <small>Score</small>
-          <strong id="score">0</strong>
-        </div>
-        <div class="stat">
-          <small>Question</small>
-          <strong id="questionNumber">1/12</strong>
-        </div>
-        <div class="stat">
-          <small>Level</small>
-          <strong id="level">1</strong>
-        </div>
-      </div>
-
-      <div class="progress-area">
-        <div class="progress-label">
-          <span>Game Progress</span>
-          <span id="progressText">0%</span>
-        </div>
-        <div
-          class="progress-track"
-          role="progressbar"
-          aria-label="Game progress"
-          aria-valuemin="0"
-          aria-valuemax="12"
-          aria-valuenow="0"
-          id="progressBar"
-        >
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-      </div>
-
-      <div class="question">
-        <h2>Which note is shown?</h2>
-        <p>Choose the correct note name below.</p>
-      </div>
-
-      <div class="staff-box">
-      
-<svg id="staff" viewBox="0 0 340 245"
-     role="img" aria-label="Treble clef staff with a musical note">
-
-  <!-- Five lines of the musical staff -->
-  <g stroke="#38546A" stroke-width="2">
-    <line x1="35" y1="75" x2="310" y2="75"/>
-    <line x1="35" y1="100" x2="310" y2="100"/>
-    <line x1="35" y1="125" x2="310" y2="125"/>
-    <line x1="35" y1="150" x2="310" y2="150"/>
-    <line x1="35" y1="175" x2="310" y2="175"/>
-  </g>
-
- <!-- Traditional treble clef -->
-<text x="35" y="181"
-      font-size="130"
-      fill="#173B59"
-      font-family="'Noto Music', serif">𝄞</text>
-
-  <!-- Ledger lines -->
-  <g id="ledgerLines" stroke="#38546A" stroke-width="2"></g>
-
-  <!-- Semibreve notehead: no stem -->
- <ellipse id="noteHead"
-         cx="220"
-         cy="175"
-         rx="13"
-         ry="9"
-         fill="white"
-         stroke="#173B59"
-         stroke-width="2"
-         transform="rotate(-20 220 175)"/>
-  
-<line id="noteLineOverlay"
-      x1="195" y1="175"
-      x2="245" y2="175"
-      stroke="#38546A"
-      stroke-width="2"
-      visibility="hidden"/>
-</svg>
-      </div>
-
-      <div class="answers" id="answers">
-        <button class="answer-btn" data-note="C">C</button>
-        <button class="answer-btn" data-note="D">D</button>
-        <button class="answer-btn" data-note="E">E</button>
-        <button class="answer-btn" data-note="F">F</button>
-        <button class="answer-btn" data-note="G">G</button>
-        <button class="answer-btn" data-note="A">A</button>
-        <button class="answer-btn" data-note="B">B</button>
-      </div>
-
-     
-<div id="feedback" class="feedback" aria-live="polite"></div>
-
-<div id="learningBox" class="learning-box hidden"
-     aria-live="polite">
-  <h3 id="learningTitle"></h3>
-  <p id="learningPosition"></p>
-  <p id="learningTip"></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><!-- Noto Music, Google, SIL Open Font License 1.1. --><path id="g" d="M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493 -91Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91 530Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383Z"/><path id="f" d="M50 123Q216 231 288 301Q336 348 373.0 408.5Q410 469 431.5 536.0Q453 603 453 669Q453 728 435.0 773.5Q417 819 383.0 845.0Q349 871 302 871Q284 871 264.5 867.0Q245 863 224 855Q181 839 158.0 813.5Q135 788 135 765Q135 756 143.0 752.0Q151 748 158 748Q168 748 183 752Q190 754 196.5 755.0Q203 756 210 756Q248 756 272.0 733.5Q296 711 296 674Q296 638 266.0 612.0Q236 586 195 586Q146 586 111.0 617.0Q76 648 76 697Q76 756 109.0 802.0Q142 848 198.5 874.0Q255 900 324 900Q400 900 460.0 867.0Q520 834 555.5 776.5Q591 719 591 646Q591 551 538 464Q511 419 476.5 379.0Q442 339 389.0 297.5Q336 256 256.0 208.0Q176 160 57 101ZM687 809Q710 809 726.0 793.0Q742 777 742 754Q742 731 726.0 715.5Q710 700 687 700Q664 700 648.0 715.5Q632 731 632 754Q632 777 648.0 793.0Q664 809 687 809ZM687 589Q710 589 726.0 573.0Q742 557 742 534Q742 511 726.0 495.5Q710 480 687 480Q664 480 648.0 495.5Q632 511 632 534Q632 557 648.0 573.0Q664 589 687 589Z"/><path id="whole" d="M50 135Q50 172 77.0 200.0Q104 228 150.5 244.0Q197 260 253 260Q310 260 358.0 244.5Q406 229 435.0 201.0Q464 173 464 135Q464 96 436.0 67.5Q408 39 361.5 23.5Q315 8 259 8Q203 8 155.5 23.0Q108 38 79.0 66.5Q50 95 50 135ZM280 28Q314 28 326.5 53.0Q339 78 339 112Q339 147 324.5 176.0Q310 205 286.0 222.5Q262 240 232 240Q198 240 186.5 215.0Q175 190 175 156Q175 122 189.0 93.0Q203 64 226.5 46.0Q250 28 280 28Z"/></defs></svg>
+<header><a class="brand" href="../../"><span class="logo"></span><span>V Music Academy<small>LEARN. PLAY. DISCOVER.</small></span></a>
+<a class="back" href="../">← Game Zone</a></header>
+<main><div class="wrap">
+<div class="title">
+<svg viewBox="0 0 190 105" aria-hidden="true"><g transform="rotate(-14 90 50)"><path d="M8 32H152M8 44H152M8 56H152M8 68H152M8 80H152" stroke="white" stroke-width="4"/><g fill="#176bdb"><ellipse cx="57" cy="66" rx="12" ry="9"/><path d="M63 66V18h52v36h-6V31H69V66Z"/><ellipse cx="103" cy="54" rx="12" ry="9"/></g><path fill="#ffb900" d="M146 4q3 17 16 18-13 4-16 18-4-14-16-18 12-1 16-18"/></g></svg>
+<svg viewBox="0 0 230 180" aria-hidden="true"><circle cx="115" cy="90" r="84" fill="white" opacity=".35"/><path d="M24 22l5 13 12 4-12 5-5 13-5-13-12-5 12-4ZM207 117l5 13 12 4-12 5-5 13-5-13-12-5 12-4Z" fill="white"/><g transform="rotate(-12 119 90)"><rect x="41" y="26" width="139" height="133" rx="14" fill="#2962c4"/><rect x="41" y="19" width="139" height="133" rx="14" fill="white"/>
+<path d="M52 57H169M52 71H169M52 85H169M52 99H169M52 113H169" stroke="#7797c8" stroke-width="2"/>
+<path d="M114 96V46" stroke="#142a65" stroke-width="6"/><ellipse cx="104" cy="99" rx="14" ry="9" transform="rotate(-15 104 99)" fill="#142a65"/></g>
+<path d="M145 115L188 151" stroke="#103875" stroke-width="21" stroke-linecap="round"/><circle cx="116" cy="82" r="46" fill="none" stroke="#104687" stroke-width="14"/><circle cx="116" cy="82" r="46" fill="none" stroke="#ffcc44" stroke-width="8"/></svg>
+<div class="label">Notation challenge &nbsp; · &nbsp; 2.0</div>
+<h1>Musical <span>Note Hunter</span></h1></div>
+<div class="row toolbar">
+<div class="switch" id="modes" role="group" aria-label="Game mode"><button id="learn">Learn the notes</button><button id="practice">Practice</button></div>
+<div class="switch" id="clefs" role="group" aria-label="Choose a clef"><button id="treble"><svg viewBox="0 0 74 180" aria-hidden="true"><use href="#g" transform="translate(1 137) scale(.1 -.1)" fill="currentColor"/></svg>Treble clef</button><button id="bass"><svg viewBox="0 0 85 110" aria-hidden="true"><use href="#f" transform="translate(2 106) scale(.1 -.1)" fill="currentColor"/></svg>Bass clef</button></div>
 </div>
-
-
-      <button id="nextButton" class="next-btn" disabled>
-        Next Question →
-      </button>
-
-    </div>
-
-    <div id="result" class="result" aria-live="polite">
-      <div class="result-icon">🏆</div>
-      <h2>Challenge Completed!</h2>
-      <p>You have finished Musical Note Hunter.</p>
-      <div class="result-score" id="finalScore">0/120</div>
-      <p id="resultMessage"></p>
-      <button class="restart-btn" id="restartButton">
-        Play Again ↻
-      </button>
-      <a href="../" class="back-link" style="display:inline-block;margin-top:15px;">
-        Return to Game Zone
-      </a>
-    </div>
-
-  </div>
-</main>
-
-<footer>
-  <p><strong>V Music Academy</strong></p>
-  <p>Learn. Play. Discover.</p>
-  <p><a href="../../index.html">Back to Homepage</a></p>
-</footer>
-
+<div id="board">
+<section class="sheet">
+<div class="row"><span class="label" id="current"></span><span id="status"></span></div>
+<svg id="staff" viewBox="0 0 420 216" role="img" aria-label="Musical staff">
+<g stroke="#254568" stroke-width="1.8" fill="none">
+<path d="M22 60H398M22 84H398M22 108H398M22 132H398M22 156H398"/>
+<path id="ledger" d="M213 180H275"/>
+</g>
+<use id="clef" fill="#112a4c"/>
+<g id="pitch"><circle id="halo" r="31" fill="#38bdfa" fill-opacity=".14"/><use href="#whole" transform="scale(.098 -.098) translate(-257 -134)" fill="#0d2650" fill-rule="evenodd"/></g>
+</svg>
+<p id="caption"></p>
+</section>
+<section id="lesson" class="side">
+<div id="learnText" aria-live="polite"><div class="big" id="name"></div><p id="position"></p><p class="tip" id="tip"></p></div>
+<div><div class="label">Explore from low to high</div><div id="picks"></div></div>
+<div class="pager"><button class="alt" id="prev" aria-label="Previous note">←</button><strong id="count"></strong><button class="alt" id="forward" aria-label="Next note">→</button></div>
+<button class="primary" id="start">Start practice →</button>
+</section>
+<section id="quiz" class="side" hidden>
+<div><div class="row"><strong id="question"></strong><strong id="score"></strong></div><div class="steps" id="progress"></div></div>
+<h2>Which note is shown?</h2>
+<div class="answer" id="answers"></div>
+<div class="feedback" id="feedback" role="status"></div>
+<button id="next" class="primary">Next question →</button>
+</section></div>
+<section class="results" id="results" hidden>
+<div class="label" id="summary"></div><h2 id="outcome" tabindex="-1"></h2>
+<div class="big" id="points"></div><p id="accuracy"></p><div id="review"></div>
+<div class="buttons"><button class="alt" id="study">Learn the notes</button><button class="primary" id="again">Play again ↻</button></div></section>
+<footer>V Music Academy &nbsp; · &nbsp; Learn. Play. Discover.</footer></div></main>
 <script>
-  // Musical Note Hunter - Version 1.0
-
-  const TOTAL_QUESTIONS = 12;
-  const POINTS_PER_CORRECT_ANSWER = 10;
-
-  // Notes are positioned using treble-clef staff positions.
-  // E4 is the bottom staff line.
-  
-const noteData = {
-  C: { y: 200, ledger: true },  // C4 - Middle C
-  D: { y: 187.5, ledger: false }, // D4
-  E: { y: 175, ledger: false }, // E4 - Bottom line
-  F: { y: 162.5, ledger: false }, // F4
-  G: { y: 150, ledger: false }, // G4
-  A: { y: 137.5, ledger: false }, // A4
-  B: { y: 125, ledger: false }  // B4
-};
-
-  
-// Learning explanations for each musical note.
-const noteLearning = {
-  C: {
-    name: "C4 - Middle C",
-    position: "C4 is on the ledger line just below the treble clef staff.",
-    tip: "Remember: Middle C has its own small ledger line below the five staff lines."
-  },
-
-  D: {
-    name: "D4",
-    position: "D4 is in the space immediately below the bottom staff line.",
-    tip: "D is just one step above Middle C."
-  },
-
-  E: {
-    name: "E4",
-    position: "E4 is on the bottom line of the treble clef staff.",
-    tip: "The five treble clef lines from bottom to top are E, G, B, D and F."
-  },
-
-  F: {
-    name: "F4",
-    position: "F4 is in the first space above the bottom line.",
-    tip: "Remember the spaces from bottom to top: F, A, C and E."
-  },
-
-  G: {
-    name: "G4",
-    position: "G4 is on the second line from the bottom.",
-    tip: "G is the second line of the treble clef staff."
-  },
-
-  A: {
-    name: "A4",
-    position: "A4 is in the second space from the bottom.",
-    tip: "A sits between the G and B staff lines."
-  },
-
-  B: {
-    name: "B4",
-    position: "B4 is on the middle line of the treble clef staff.",
-    tip: "B is the third line from the bottom."
+"use strict";
+const $=id=>document.getElementById(id);
+const letters="CDEFGAB";
+const low={treble:28,bass:18}; // C4 and G2, seven steps per octave
+const ord=["first","second","third","fourth","fifth"];
+let clef="treble", mode="learn";
+const selected={treble:4,bass:6};
+const games={treble:null,bass:null};
+function describe(c,index){
+  const step=index-(c==="treble"?2:0);
+  const number=low[c]+index;
+  const letter=letters[number%7];
+  const name=letter+Math.floor(number/7);
+  const treble=c==="treble";
+  let where,tip;
+  if(step===-2 || step===10){
+    where="on the first ledger line "+(treble?"below":"above")+" the staff";
+    tip="Middle C is the same pitch in both clefs.";
+  }else if(step===-1 || step===9){
+    where=treble?"just below the bottom line":"just above the top line";
+    tip=treble?"D4 is one step above middle C.":"B3 is one step below middle C.";
+  }else if(step%2===0){
+    where="on the "+ord[step/2]+" line from the bottom";
+    tip=treble?"Lines from bottom to top → E G B D F":"Lines from bottom to top → G B D F A";
+    if(treble && step===2) tip="The treble clef curls around the G line.";
+    if(!treble && step===6) tip="The bass clef dots sit on either side of the F line.";
+  }else{
+    where="in the "+ord[(step-1)/2]+" space from the bottom";
+    tip=treble?"The spaces spell FACE from bottom to top.":"Spaces from bottom to top → A C E G";
   }
-};
-
-  // Each level introduces more notes.
-  const levels = [
-    ["E", "G", "B"],
-    ["D", "F", "A"],
-    ["C", "D", "E", "F", "G", "A", "B"]
-  ];
-
-  let score = 0;
-  let questionIndex = 0;
-  let correctAnswers = 0;
-  let currentNote = "";
-  let answered = false;
-  let questionSequence = createQuestionSequence();
-
-  const scoreDisplay = document.getElementById("score");
-  const questionDisplay = document.getElementById("questionNumber");
-  const levelDisplay = document.getElementById("level");
-  const progressFill = document.getElementById("progressFill");
-  const progressText = document.getElementById("progressText");
-  const progressBar = document.getElementById("progressBar");
-  const feedback = document.getElementById("feedback");
-  const nextButton = document.getElementById("nextButton");
-  const answers = document.getElementById("answers");
-  const gameArea = document.getElementById("gameArea");
-  const result = document.getElementById("result");
-
-  function getCurrentLevel() {
-    return Math.floor(questionIndex / 4);
-  }
-
-  function shuffle(array) {
-    const copy = [...array];
-
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-
-    return copy;
-  }
-
-  function createQuestionSequence() {
-  const sequence = [];
-
-  levels.forEach(notes => {
-    let bag = [];
-    let previousNote = "";
-
-    for (let i = 0; i < 4; i++) {
-
-      if (bag.length === 0) {
-        bag = shuffle(notes);
-
-        // Avoid repeating the previous question.
-        if (
-          bag.length > 1 &&
-          bag[bag.length - 1] === previousNote
-        ) {
-          [bag[0], bag[bag.length - 1]] =
-            [bag[bag.length - 1], bag[0]];
-        }
-      }
-
-      const nextNote = bag.pop();
-
-      sequence.push(nextNote);
-      previousNote = nextNote;
-    }
-  });
-
-  return sequence;
+  return {letter,name,step,where,tip,y:156-step*12};
 }
-  
-function updateStaff(note) {
-  const position = noteData[note];
-
-  const head = document.getElementById("noteHead");
-  const ledger = document.getElementById("ledgerLines");
-  const overlay = document.getElementById("noteLineOverlay");
-
-  const noteX = 220;
-
-  head.setAttribute("cx", noteX);
-  head.setAttribute("cy", position.y);
-
-  ledger.innerHTML = "";
-
-  // Reset the overlay.
-  overlay.setAttribute("visibility", "hidden");
-
-  // C4 ledger line.
-  if (position.ledger) {
-    ledger.innerHTML =
-      '<line x1="195" y1="200" x2="245" y2="200"/>';
-
-    overlay.setAttribute("y1", position.y);
-    overlay.setAttribute("y2", position.y);
-    overlay.setAttribute("visibility", "visible");
+function shuffle(items){
+  const a=items.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];
   }
-
-  // Show the staff line through notes placed on staff lines.
-  else if (["E", "G", "B"].includes(note)) {
-    overlay.setAttribute("y1", position.y);
-    overlay.setAttribute("y2", position.y);
-    overlay.setAttribute("visibility", "visible");
-  }
+  return a;
 }
-
-  function updateProgress() {
-    const percentage = Math.round(
-      (questionIndex / TOTAL_QUESTIONS) * 100
-    );
-
-    progressFill.style.width = percentage + "%";
-    progressText.textContent = percentage + "%";
-    progressBar.setAttribute("aria-valuenow", questionIndex);
-  }
-
-  function loadQuestion() {
-    if (questionIndex >= TOTAL_QUESTIONS) {
-      finishGame();
-      return;
+function build(c){
+  const offset=c==="treble"?2:0;
+  const lines=shuffle([0,2,4,6,8].map(n=>n+offset));
+  const spaces=shuffle([1,3,5,7].map(n=>n+offset));
+  const extra=c==="treble"?[0,1]:[9,10];
+  const first=lines.slice(0,4).concat(spaces);
+  const last=shuffle([lines[4],...extra,first[0]]);
+  // Avoid the same answer letter twice at level boundaries and in the mixed set.
+  const valid=(a,b)=>Math.abs(a-b)%7!==0;
+  function order(prev,rest){
+    if(!rest.length)return [];
+    for(const n of rest){
+      if(!valid(prev,n)) continue;
+      const tail=order(n,rest.filter(x=>x!==n));
+      if(tail)return [n,...tail];
     }
-
-    answered = false;
-
-    const levelIndex = getCurrentLevel();
-
-currentNote = questionSequence[questionIndex];
-
-    scoreDisplay.textContent = score;
-    questionDisplay.textContent =
-      (questionIndex + 1) + "/" + TOTAL_QUESTIONS;
-    levelDisplay.textContent = levelIndex + 1;
-
-    updateStaff(currentNote);
-    updateProgress();
-
-    feedback.textContent = "";
-    feedback.className = "feedback";
-    nextButton.disabled = true;
-    document.getElementById("learningBox").classList.add("hidden");
-
-    const optionButtons = answers.querySelectorAll("button");
-
-    optionButtons.forEach(button => {
-      button.disabled = false;
-      button.classList.remove("correct", "wrong");
+    return null;
+  }
+  if(!valid(first[3],first[4])) [first[4],first[5]]=[first[5],first[4]];
+  const ending=order(first[7],last);
+  if(!ending){last[last.indexOf(first[0])]=first[1];}
+  return {deck:first.concat(ending||order(first[7],last)),answers:[],index:0};
+}
+function draw(note,revealed){
+  const t=clef==="treble";
+  $('clef').setAttribute('href',t?'#g':'#f');
+  $('clef').setAttribute('transform',t?'translate(37 157.6) scale(.109 -.109)':'translate(37 154.3) scale(.109 -.109)');
+  $('pitch').setAttribute('transform','translate(244 '+note.y+')');
+  const ledger=note.step===-2||note.step===10;
+  $('ledger').setAttribute('visibility',ledger?'visible':'hidden');
+  $('ledger').setAttribute('d','M213 '+note.y+'H275');
+  $('staff').setAttribute('aria-label',clef+' clef, '+(revealed?note.name+' ':'a semibreve ')+note.where);
+  $('current').textContent=clef+' clef';
+  $('caption').textContent=revealed?note.name+' · '+note.where:'Count lines and spaces from the bottom.';
+}
+function button(text,fn){
+  const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b;
+}
+function choose(i){
+  selected[clef]=i;
+  const n=describe(clef,i);
+  draw(n,true);
+  $('status').textContent='Learn';
+  $('name').textContent=n.name+(n.name==='C4'?' · Middle C':'');
+  $('position').textContent=n.name+' sits '+n.where+'.';
+  $('tip').textContent=n.tip;
+  $('count').textContent='Note '+(i+1)+' of 11';
+  Array.from($('picks').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+}
+function mark(g){
+  const correct=g.answers.filter(a=>a.correct).length;
+  $('score').textContent=correct*10+' pts';
+  $('progress').textContent='';
+  for(let i=0;i<12;i++){
+    const bar=document.createElement('i');
+    if(g.answers[i])bar.className=g.answers[i].correct?'right':'miss';
+    $('progress').appendChild(bar);
+  }
+  return correct;
+}
+function question(g){
+  const n=describe(clef,g.deck[g.index]),a=g.answers[g.index];
+  const level=Math.floor(g.index/4);
+  draw(n,!!a);
+  mark(g);
+  $('question').textContent='Question '+(g.index+1)+' / 12';
+  $('status').textContent='Level '+(level+1)+' · '+['Lines','Spaces','Mixed'][level];
+  $('answers').textContent='';
+  for(const l of letters){
+    const b=button(l,()=>{
+      if(g.answers[g.index]) return;
+      g.answers.push({letter:l,correct:l===n.letter});
+      question(g);
+      $('next').focus({preventScroll:true});
     });
-  }
-
-  
-function selectAnswer(selectedNote, button) {
-  if (answered) return;
-
-  answered = true;
-
-  const optionButtons = answers.querySelectorAll("button");
-
-  optionButtons.forEach(item => {
-    item.disabled = true;
-  });
-
-  const learning = noteLearning[currentNote];
-
-    if (selectedNote === currentNote) {
-      score += POINTS_PER_CORRECT_ANSWER;
-      correctAnswers++;
-
-      button.classList.add("correct");
-      feedback.textContent = "✓ Excellent! That's correct. +10 points!";
-      feedback.className = "feedback show good";
-    } else {
-      button.classList.add("wrong");
-
-      const correctButton = [...optionButtons].find(
-        item => item.dataset.note === currentNote
-      );
-
-      if (correctButton) {
-        correctButton.classList.add("correct");
-      }
-
-      feedback.textContent =
-        "Not quite! The correct answer is " + currentNote + ". Keep practising!";
-      feedback.className = "feedback show bad";
+    if(a){
+      b.disabled=true;
+      if(l===n.letter)b.className='yes';
+      else if(l===a.letter)b.className='no';
     }
-
-    scoreDisplay.textContent = score;
-    nextButton.disabled = false;
-
-    if (questionIndex === TOTAL_QUESTIONS - 1) {
-      nextButton.textContent = "See My Results →";
-    } else {
-      nextButton.textContent = "Next Question →";
-    }
+    $('answers').appendChild(b);
   }
-
-  function finishGame() {
-    gameArea.classList.add("hidden");
-    result.classList.add("show");
-
-    document.getElementById("finalScore").textContent =
-      score + "/" + (TOTAL_QUESTIONS * POINTS_PER_CORRECT_ANSWER);
-
-    const percentage = Math.round(
-      (correctAnswers / TOTAL_QUESTIONS) * 100
-    );
-
-    let message;
-
-    if (percentage === 100) {
-      message = "Perfect score! You are a Musical Note Master! 🌟";
-    } else if (percentage >= 75) {
-      message = "Fantastic work! You have a strong understanding of musical notes!";
-    } else if (percentage >= 50) {
-      message = "Good effort! Keep practising and you will improve!";
-    } else {
-      message = "Every great musician starts somewhere. Practise and try again!";
-    }
-
-    document.getElementById("resultMessage").textContent =
-      message + " You answered " + correctAnswers +
-      " out of " + TOTAL_QUESTIONS + " questions correctly.";
-
-    progressFill.style.width = "100%";
-    progressText.textContent = "100%";
-    progressBar.setAttribute("aria-valuenow", TOTAL_QUESTIONS);
+  $('next').disabled=!a;
+  $('next').textContent=g.index===11?'See results →':'Next question →';
+  $('feedback').className='feedback'+(a?(a.correct?' good':' bad'):'');
+  $('feedback').textContent=a?((a.correct?'Correct! +10 points. ':'You chose '+a.letter+'. ')+n.name+' is '+n.where+'. '+n.tip):'Choose a letter from C to B. Each correct answer earns 10 points.';
+}
+function finish(g){
+  const correct=mark(g);
+  $('board').hidden=true;$('results').hidden=false;
+  $('summary').textContent=clef+' clef · Practice complete';
+  $('outcome').textContent=correct===12?'Perfect round!':correct>=8?'Great work!':'Keep practising!';
+  $('points').textContent=correct*10+' / 120';
+  $('accuracy').textContent=correct+' of 12 correct · '+Math.round(correct/12*100)+'% accuracy';
+  const missed=new Set(g.deck.filter((_,i)=>!g.answers[i].correct));
+  $('review').textContent=missed.size?'Select a missed note to review it.':'';
+  for(const i of missed){
+    const b=button(describe(clef,i).name,()=>{selected[clef]=i;show('learn');});
+    b.className='alt';$('review').appendChild(b);
   }
-
-  answers.addEventListener("click", function(event) {
-    const button = event.target.closest("button[data-note]");
-
-    if (!button || !answers.contains(button)) return;
-
-    selectAnswer(button.dataset.note, button);
-  });
-
-  nextButton.addEventListener("click", function() {
-    if (!answered) return;
-
-    questionIndex++;
-    loadQuestion();
-  });
-
-  function restartGame() {
-    score = 0;
-    questionIndex = 0;
-    correctAnswers = 0;
-    currentNote = "";
-    answered = false;
-    questionSequence = createQuestionSequence();
-
-    result.classList.remove("show");
-    gameArea.classList.remove("hidden");
-
-    nextButton.textContent = "Next Question →";
-
-    loadQuestion();
+  $('outcome').focus({preventScroll:true});
+}
+function show(next){
+  mode=next;
+  for(const id of ['learn','practice','treble','bass'])$(id).setAttribute('aria-pressed',id===clef||id===mode);
+  $('results').hidden=true;$('board').hidden=false;
+  const learn=mode==='learn';
+  $('lesson').hidden=!learn;$('quiz').hidden=learn;
+  $('start').textContent=games[clef]&&games[clef].index<12?'Resume practice →':'Start practice →';
+  if(learn){
+    $('picks').textContent='';
+    for(let i=0;i<11;i++)$('picks').appendChild(button(describe(clef,i).name,()=>choose(i)));
+    choose(selected[clef]);
+  }else{
+    if(!games[clef])games[clef]=build(clef);
+    const g=games[clef];
+    if(g.index===12)finish(g);else question(g);
   }
+}
+$('next').onclick=()=>{
+  const g=games[clef];if(!g.answers[g.index])return;
+  g.index++;show('practice');
+  if(g.index<12)$('answers').firstChild.focus({preventScroll:true});
+};
+$('prev').onclick=()=>choose((selected[clef]+10)%11);
+$('forward').onclick=()=>choose((selected[clef]+1)%11);
+$('learn').onclick=$('study').onclick=()=>show('learn');
+$('practice').onclick=$('start').onclick=()=>{
+  if(games[clef]&&games[clef].index===12)games[clef]=null;
+  show('practice');
+};
+$('again').onclick=()=>{games[clef]=null;show('practice');};
+for(const c of ['bass','treble'])$(c).onclick=()=>{clef=c;show(mode);};
+show('learn');
 
-  document.getElementById("restartButton").addEventListener(
-    "click",
-    restartGame
-  );
-
-  // Start the game.
-  loadQuestion();
 </script>
-
-</body>
-</html>
+</body></html>
