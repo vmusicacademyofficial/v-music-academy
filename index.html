@@ -90,15 +90,26 @@
       white-space: nowrap;
     }
 
-    .brand-icon {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: var(--navy);
-      color: white;
-      font-size: 1.4rem;
+    .academy-logo {
+      display: block;
+      flex: none;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: white url("v-music-academy-logo.webp") 38.5% 53% / 154% auto no-repeat;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    @media (max-width: 480px) {
+      .academy-logo { width: 42px; height: 42px; }
+      .navbar { gap: 6px; }
+      .brand { font-size: clamp(.88rem, 4vw, 1.1rem); gap: 7px; }
+      .brand small { font-size: .55rem; letter-spacing: 1px; }
     }
 
     .brand small {
@@ -647,7 +658,7 @@
       }
     }
 
-    @media (max-width: 650px) {
+    @media (max-width: 1000px) {
       .navbar {
         min-height: 70px;
       }
@@ -683,6 +694,9 @@
         text-align: center;
       }
 
+    }
+
+    @media (max-width: 650px) {
       .hero {
         padding: 65px 0 55px;
       }
@@ -763,7 +777,7 @@
   <div class="container navbar">
 
     <a href="#home" class="brand" aria-label="V Music Academy home">
-      <span class="brand-icon">♫</span>
+      <span class="academy-logo" aria-hidden="true"></span>
       <span>
         V Music Academy
         <small>LEARN. PLAY. DISCOVER.</small>
@@ -1081,7 +1095,7 @@
     <div class="footer-content">
 
       <div>
-        <div class="footer-brand">♫ V Music Academy</div>
+        <div class="footer-brand"><span class="academy-logo" aria-hidden="true"></span>V Music Academy</div>
         <p>
           Making music learning enjoyable,
           accessible and meaningful.
