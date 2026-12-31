@@ -3,6 +3,15 @@
 const one=(s,root=document)=>root.querySelector(s), all=(s,root=document)=>[...root.querySelectorAll(s)];
 const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!=null)el.textContent=txt;return el;};
 const feedback=(el,msg,ok)=>{el.textContent=msg;el.classList.remove('good','retry');el.classList.add('feedback');el.className=el.className.replace(/\s+(good|retry)\b/g,'')+(ok===true?' good':ok===false?' retry':'');};
+
+function drawOrnament(node,kind){
+ node.replaceChildren();
+ const glyphs={trill:'tr',turn:String.fromCodePoint(0x1D197),inverted:String.fromCodePoint(0x1D198),slash:String.fromCodePoint(0x1D194),grace:String.fromCodePoint(0x1D195)};
+ if(kind==='upper'||kind==='lower'){
+   const zig=make('span','mordent-zig');for(let i=0;i<6;i++){const seg=make('i','');seg.style.setProperty('--seg',i);zig.append(seg);}if(kind==='lower')zig.append(make('i','mordent-stroke'));node.append(zig);
+ }else node.append(make('span',kind==='trill'?'trill-glyph':'ornament-glyph',glyphs[kind]||''));
+}
+all('[data-ornament-symbol]').forEach(el=>drawOrnament(el,el.dataset.ornamentSymbol));
 function notation(node,clef,positions=[],labels=[]){
  node.replaceChildren(make('div','staff-lines'));
  if(clef){const c=make('span','clef-symbol',clef==='treble'?'𝄞':'𝄢');c.setAttribute('aria-hidden','true');node.append(c);}
@@ -150,6 +159,68 @@ function render(){
   ['Major','Minor','Diminished','Augmented'].forEach(n=>{const b=btn(n,()=>{all('button',qualityGroup).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selectedQuality=n;judge();});b.setAttribute('aria-pressed','false');qualityGroup.append(b);});
   ['Root position','First inversion','Second inversion'].forEach(n=>{const b=btn(n,()=>{all('button',inversionGroup).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selectedInversion=n;judge();});b.setAttribute('aria-pressed','false');inversionGroup.append(b);});
   body.append(make('p','choice-title','Chord quality'),qualityGroup,make('p','choice-title','Inversion'),inversionGroup);
+
+ }else if(mode==='cadence'){
+  const cases=[
+    ['C major','V','I','G major','C major',[-17,-1,2,7],[-12,4,7,12],'Perfect','The dominant resolves to the tonic.'],
+    ['C major','I','V','C major','G major',[-12,4,7,12],[-5,-1,2,7],'Imperfect','The phrase ends on the dominant.'],
+    ['C major','IV','I','F major','C major',[-7,0,5,9],[-12,4,7,12],'Plagal','The subdominant moves to the tonic.'],
+    ['C major','V','vi','G major','A minor',[-5,-1,2,7],[-3,0,4,9],'Interrupted','The dominant moves to the submediant instead of tonic.'],
+    ['G major','IV','I','C major','G major',[-12,0,4,7],[-5,-1,2,7],'Plagal','IV moves to I.'],
+    ['D major','V','I','A major','D major',[-3,1,4,9],[-10,6,9,14],'Perfect','V resolves to I.'],
+    ['A minor','V','i','E major','A minor',[-8,-1,4,8],[-3,0,4,9],'Perfect','The major dominant resolves to minor tonic.'],
+    ['A minor','V','VI','E major','F major',[-8,-1,4,8],[-7,0,5,9],'Interrupted','V moves to VI instead of i.']
+  ];
+  const [key,a,b,an,bn,ap,bp,correct,why]=sequence(cases);prompt.textContent='Identify this cadence in '+key+'.';
+  const row=make('div','cadence-path practice-cadence');[[a,an],[b,bn]].forEach(([r,n],i)=>{if(i)row.append(make('b','','→'));const box=make('span','',r);box.append(make('small','',n));row.append(box);});body.append(row,btn('Listen to the cadence',()=>soundEvents([...ap.map(pitch=>({pitch,when:0,dur:.7,vol:.043})),...bp.map(pitch=>({pitch,when:.8,dur:.95,vol:.043}))])));
+  const choices=make('div','activity-controls');['Perfect','Imperfect','Plagal','Interrupted'].forEach(n=>choices.append(btn(n,()=>feedback(result,n===correct?'Correct! '+why:'Not quite. Consider the chord that ends the phrase and the chord before it.',n===correct))));body.append(choices);
+ }else if(mode==='transpose'){
+  const cases=[
+    ['Up a major second','C4 E4 D4 G4','D4 F♯4 E4 A4',[0,4,2,7],[2,6,4,9]],
+    ['Down a major second','F4 A4 G4 C5','E♭4 G4 F4 B♭4',[5,9,7,12],[3,7,5,10]],
+    ['Up a perfect fourth','G4 B4 A4 D5','C5 E5 D5 G5',[7,11,9,14],[12,16,14,19]],
+    ['Down a major third','D4 F♯4 E4 A4','B♭3 D4 C4 F4',[2,6,4,9],[-2,2,0,5]],
+    ['Down an octave','C5 B4 G4 E4','C4 B3 G3 E3',[12,11,7,4],[0,-1,-5,-8]],
+    ['Up a major second','C4 C♯4 E4 F4','D4 D♯4 F♯4 G4',[0,1,4,5],[2,3,6,7]]
+  ];
+  const [direction,src,dst,original,pitches]=sequence(cases),srcNotes=src.split(' '),dstNotes=dst.split(' ');let step=0;
+  prompt.textContent='Transpose '+direction.toLowerCase()+'.';
+  const graphic=make('div','transpose-example'),srcStrip=make('div','scale-strip four'),dstStrip=make('div','scale-strip four');
+  srcNotes.forEach(n=>{const c=make('div','scale-cell');c.append(make('b','',n));srcStrip.append(c);});
+  graphic.append(make('b','','Original'),srcStrip,make('div','transpose-direction',direction),make('b','','Your transposition'),dstStrip);body.append(graphic);
+  const choices=make('div','activity-controls'),audioButtons=make('div','activity-controls'),hearNew=btn('Hear transposed pattern',()=>soundEvents(pitches.map((pitch,i)=>({pitch,when:i*.4,dur:.34,vol:.08}))));hearNew.disabled=true;
+  audioButtons.append(btn('Hear original pattern',()=>soundEvents(original.map((pitch,i)=>({pitch,when:i*.4,dur:.34,vol:.08})))),hearNew);body.append(choices,audioButtons);
+  function redraw(){dstStrip.replaceChildren();dstNotes.forEach((n,i)=>{const cell=make('div','scale-cell'+(i===step?' current-step':''));cell.append(make('b','',i<step?n:'?'));dstStrip.append(cell);});choices.replaceChildren();if(step===dstNotes.length){hearNew.disabled=false;feedback(result,'Excellent! All four notes are correctly transposed.',true);return;}
+   const correct=dstNotes[step],parts=correct.match(/^([A-G])([♯♭]?)(\d+)$/);const [,letter,,octave]=parts;
+   choices.append(make('span','choice-title','Transpose '+srcNotes[step]+':'));
+   [letter+'♭'+octave,letter+octave,letter+'♯'+octave].forEach(n=>choices.append(btn(n,()=>{if(n===correct){soundEvents([{pitch:pitches[step],when:0,dur:.35,vol:.085}]);step++;feedback(result,'Correct! Apply the same interval to the next note.',true);redraw();}else feedback(result,'Try again. Check the number of semitones and correct letter name.',false);})));
+  }redraw();
+ }else if(mode==='texture'){
+  const cases=[
+   ['Monophonic',[[[0,2],[5,2],[2,1],[4,3]]],'One unaccompanied melodic line.'],
+   ['Homophonic',[[[7,2],[4,2],[9,1],[5,3]],[[[-12,-8,-5],4],[[-7,-3,0],4]]],'One prominent melody over supporting chords.'],
+   ['Polyphonic',[[[4,2],[9,1],[5,2],[7,3]],[[[-5],3],[-1,1],[-3,2],[-8,2]]],'Two independent melodic lines with different motion and rhythm.'],
+   ['Heterophonic',[[[0,4],[5,2],[2,2]],[[0,2],[2,1],[0,1],[5,1],[4,1],[2,2]]],'Two performers vary the same basic melody at the same time.']
+  ];
+  const [correct,voices,why]=sequence(cases);prompt.textContent='Which texture does this example illustrate?';
+  const timeline=make('div','texture-listen');const pitchNames=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+  const name=p=>pitchNames[((p%12)+12)%12]+(4+Math.floor(p/12));
+  voices.forEach((notes,i)=>{const group=make('div','texture-track');group.append(make('b','','Part '+(i+1)));const line=make('div','texture-line');notes.forEach(([p,d])=>{const label=Array.isArray(p)?p.map(name).join(' + '):name(p);const n=make('span','voice-'+(i%2),label);n.style.setProperty('--dur',d);line.append(n);});group.append(line);timeline.append(group);});body.append(timeline);
+  body.append(btn('Listen to the example',()=>{const events=[];voices.forEach((notes,v)=>{let when=0;notes.forEach(([p,d])=>{const list=Array.isArray(p)?p:[p];list.forEach(pitch=>events.push({pitch,when:when*.29,dur:d*.29-.035,vol:list.length>1?.027:v===0?.085:.058}));when+=d;});});soundEvents(events);}));
+  const choices=make('div','activity-controls');['Monophonic','Homophonic','Polyphonic','Heterophonic'].forEach(n=>choices.append(btn(n,()=>feedback(result,n===correct?'Correct! '+why:'Try again. Consider whether there is one tune, accompaniment, independent lines or simultaneous variants.',n===correct))));body.append(choices);
+ }else if(mode==='ornament'){
+  const cases=[
+   ['trill','Trill',[{pitch:0,when:0,dur:.13},{pitch:2,when:.14,dur:.13},{pitch:0,when:.28,dur:.13},{pitch:2,when:.42,dur:.13},{pitch:0,when:.56,dur:.4}],'C–D–C–D–C: alternating principal and upper neighbour.'],
+   ['upper','Upper mordent',[{pitch:0,when:0,dur:.13},{pitch:2,when:.14,dur:.13},{pitch:0,when:.28,dur:.55}],'C–D–C: principal, upper, principal.'],
+   ['lower','Lower mordent',[{pitch:0,when:0,dur:.13},{pitch:-1,when:.14,dur:.13},{pitch:0,when:.28,dur:.55}],'C–B–C: principal, lower, principal.'],
+   ['turn','Turn',[{pitch:2,when:0,dur:.15},{pitch:0,when:.16,dur:.15},{pitch:-1,when:.32,dur:.15},{pitch:0,when:.48,dur:.52}],'D–C–B–C: upper, principal, lower, principal.'],
+   ['inverted','Inverted turn',[{pitch:-1,when:0,dur:.15},{pitch:0,when:.16,dur:.15},{pitch:2,when:.32,dur:.15},{pitch:0,when:.48,dur:.52}],'B–C–D–C: lower, principal, upper, principal.'],
+   ['slash','Acciaccatura',[{pitch:-1,when:0,dur:.055},{pitch:0,when:.07,dur:.72}],'The slashed grace note is very short before the principal note.'],
+   ['grace','Appoggiatura',[{pitch:2,when:0,dur:.38},{pitch:0,when:.4,dur:.4}],'The unslashed leaning note takes an appreciable part of the duration.']
+  ];
+  const [symbol,correct,events,why]=sequence(cases);prompt.textContent='Identify the ornament on the principal note C.';
+  const display=make('div','ornament-practice'),mark=make('span','ornament-mark');mark.setAttribute('role','img');mark.setAttribute('aria-label',symbol==='slash'?'A small grace note with slash':symbol==='grace'?'A small grace note without slash':symbol==='trill'?'Letters tr':symbol==='upper'?'Short zigzag':symbol==='lower'?'Short zigzag with vertical stroke':symbol==='turn'?'Horizontal S-shaped ornament':'Inverted horizontal S-shaped ornament');drawOrnament(mark,symbol);display.append(mark,make('span','principal-note','C4'));body.append(display,btn('Listen to ornament',()=>soundEvents(events.map(e=>({...e,vol:.085})))));
+  const choices=make('div','activity-controls');cases.forEach(c=>choices.append(btn(c[1],()=>feedback(result,c[1]===correct?'Correct! '+why:'Not quite. Compare the ornament symbol and listen to the order of neighbouring notes.',c[1]===correct))));body.append(choices);
  }else if(mode==='distance'){
   next.hidden=true;toneFirst=null;prompt.textContent='Choose two keys.';
   const label=make('p','beat-total','No keys selected');body.append(label);
