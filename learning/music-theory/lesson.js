@@ -2,7 +2,7 @@
 'use strict';
 const one=(s,root=document)=>root.querySelector(s), all=(s,root=document)=>[...root.querySelectorAll(s)];
 const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!=null)el.textContent=txt;return el;};
-const feedback=(el,msg,ok)=>{el.textContent=msg;el.className='feedback'+(ok===true?' good':ok===false?' retry':'');};
+const feedback=(el,msg,ok)=>{el.textContent=msg;el.classList.remove('good','retry');el.classList.add('feedback');el.className=el.className.replace(/\s+(good|retry)\b/g,'')+(ok===true?' good':ok===false?' retry':'');};
 function notation(node,clef,positions=[],labels=[]){
  node.replaceChildren(make('div','staff-lines'));
  if(clef){const c=make('span','clef-symbol',clef==='treble'?'𝄞':'𝄢');c.setAttribute('aria-hidden','true');node.append(c);}
@@ -39,6 +39,17 @@ function play(midi){
  try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audioCtx||=new Audio();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),t=audioCtx.currentTime;osc.type='sine';osc.frequency.value=261.625565*Math.pow(2,midi/12);gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.11,t+.015);gain.gain.exponentialRampToValueAtTime(.0001,t+.55);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.58);}
  catch{/* Pitch selection remains usable even without audio. */}
 }
+
+let scheduled=[];
+function soundEvents(events){
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+    audioCtx||=new Audio();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+    scheduled.forEach(o=>{try{o.stop();}catch{}});scheduled=[];
+    const start=audioCtx.currentTime+.025;
+    events.forEach(e=>{const osc=audioCtx.createOscillator(),g=audioCtx.createGain(),t=start+e.when,end=t+e.dur;osc.type='sine';osc.frequency.value=261.625565*2**(e.pitch/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(e.vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,end);osc.connect(g);g.connect(audioCtx.destination);osc.start(t);osc.stop(end+.015);scheduled.push(osc);osc.onended=()=>{scheduled=scheduled.filter(o=>o!==osc);osc.disconnect();g.disconnect();};});
+  }catch{/* Activities still work without audio. */}
+}
 function keyboard(onChoose){
  const k=make('div','keyboard');k.setAttribute('role','group');k.setAttribute('aria-label','Piano keys from C4 to C5');let whites=0;
  keys.forEach(([name,n])=>{const black=[1,3,6,8,10].includes(n);const b=btn(black?name.replaceAll(/[45]/g,'').replace(' / ',' / '):name,(e)=>{play(n);onChoose(n,b,k);},'');b.dataset.pitch=n;b.setAttribute('aria-label',name);
@@ -72,6 +83,73 @@ function render(){
   const targets=[['D♭4',1],['G♭4',6],['E♯4',5],['A♯4',10],['D♯4',3],['B♯4',12],['A♭4',8],['C♮4',0],['B double-flat (B♭♭), octave 4',9]];const [spelling,key]=sequence(targets);
   prompt.textContent='Find '+spelling+' on the keyboard.';
   body.append(keyboard((n,b,k)=>{all('button',k).forEach(x=>x.classList.remove('selected'));b.classList.add('selected');feedback(result,n===key?'Correct! '+spelling+' uses '+keys[key][0]+' on this keyboard.':'Try again. Consider how the accidental changes the natural note.',n===key);}));
+
+ }else if(mode==='meter'){
+  const cases=[['2/4',2,2,'Simple duple'],['3/4',3,2,'Simple triple'],['4/4',4,2,'Simple quadruple'],['6/8',2,3,'Compound duple'],['9/8',3,3,'Compound triple'],['12/8',4,3,'Compound quadruple']];
+  const [sig,beats,division,correct]=sequence(cases);prompt.textContent='Classify '+sig+' time.';
+  const display=make('div','meter-activity'),symbol=make('div','time-symbol');symbol.setAttribute('aria-label',sig+' time');sig.split('/').forEach(n=>symbol.append(make('b','',n)));display.append(symbol);
+  const groups=make('div','meter-groups');groups.setAttribute('aria-label',beats+' groups of '+division+' subdivisions');
+  for(let i=0;i<beats;i++){const g=make('div','meter-group');for(let j=0;j<division;j++)g.append(make('span','pulse-dot'+(j===0?' strong':''),j===0?String(i+1):'+'));groups.append(g);}display.append(groups);body.append(display);
+  body.append(btn('Listen to the grouping',()=>{const tones=[];for(let i=0;i<beats*division;i++)tones.push({pitch:i===0?19:i%division===0?12:5,when:i*.23,dur:.075,vol:i%division===0?.12:.055});soundEvents(tones);}));
+  const choices=make('div','activity-controls');cases.forEach(c=>choices.append(btn(c[3],()=>feedback(result,c[3]===correct?'Correct! '+sig+' has '+beats+' main beats, each subdivided into '+division+'.':'Not quite. Count the main beats (highlighted) and subdivisions in each group.',c[3]===correct))));body.append(choices);
+ }else if(mode==='scale'){
+  const scales=[
+   ['C major','C D E F G A B C',[0,2,4,5,7,9,11,12],'T T S T T T S'],
+   ['G major','G A B C D E F♯ G',[7,9,11,12,14,16,18,19],'T T S T T T S'],
+   ['F major','F G A B♭ C D E F',[5,7,9,10,12,14,16,17],'T T S T T T S'],
+   ['D major','D E F♯ G A B C♯ D',[2,4,6,7,9,11,13,14],'T T S T T T S'],
+   ['A natural minor','A B C D E F G A',[9,11,12,14,16,17,19,21],'T S T T S T T'],
+   ['A harmonic minor','A B C D E F G♯ A',[9,11,12,14,16,17,20,21],'T S T T S 3S S'],
+   ['A melodic minor ascending','A B C D E F♯ G♯ A',[9,11,12,14,16,18,20,21],'T S T T T T S'],
+   ['A melodic minor descending (classical)','A G F E D C B A',[21,19,17,16,14,12,11,9],'T T S T T S T'],
+   ['B♭ major','B♭ C D E♭ F G A B♭',[10,12,14,15,17,19,21,22],'T T S T T T S'],
+   ['E natural minor','E F♯ G A B C D E',[4,6,7,9,11,12,14,16],'T S T T S T T']
+  ];
+  const [name,spelling,pitches,pattern]=sequence(scales),notes=spelling.split(' ');let progress=1;
+  prompt.textContent='Build '+name+'.';const hint=make('p','small-copy','Step pattern: '+pattern+' (T = tone, S = semitone, 3S = three semitones)');const strip=make('div','scale-strip');const options=make('div','activity-controls');const done=btn('Listen to completed scale',()=>soundEvents(pitches.map((pitch,i)=>({pitch,when:i*.33,dur:.29,vol:.085}))));done.disabled=true;
+  const hear=btn('Hear tonic',()=>soundEvents([{pitch:pitches[0],when:0,dur:.4,vol:.085}]));body.append(hint,strip,options,hear,done);
+  function redraw(){
+   strip.replaceChildren();notes.forEach((n,i)=>{const cell=make('div','scale-cell'+(i===progress?' current-step':''));cell.append(make('b','',i<progress?n:'?'),make('small','',String(i+1)));strip.append(cell);});
+   options.replaceChildren();
+   if(progress===notes.length){done.disabled=false;feedback(result,'Excellent! You completed '+name+'.',true);return;}
+   const correct=notes[progress],letter=correct[0],step=pattern.split(' ')[progress-1];
+   [letter+'♭',letter,letter+'♯'].forEach(n=>options.append(btn(n,()=>{if(n===correct){soundEvents([{pitch:pitches[progress],when:0,dur:.35,vol:.085}]);progress++;feedback(result,'Correct! Continue with the next scale degree.',true);redraw();}else{feedback(result,'Try again. The next note is '+step+' from the previous note; keep the correct letter name.',false);}})));
+  }redraw();
+ }else if(mode==='interval'){
+  const cases=[
+   ['C4','E4',0,4,'Major third',['Minor third','Major third','Perfect fourth'],'C–E spans three letters and four semitones.'],
+   ['C4','E♭4',0,3,'Minor third',['Major third','Minor third','Augmented second'],'C–E♭ spans three letters and three semitones.'],
+   ['D4','A4',2,9,'Perfect fifth',['Perfect fourth','Perfect fifth','Minor sixth'],'D–A spans five letters and seven semitones.'],
+   ['C4','F♯4',0,6,'Augmented fourth',['Perfect fourth','Diminished fifth','Augmented fourth'],'C–F♯ spans four letters and six semitones.'],
+   ['C4','G♭4',0,6,'Diminished fifth',['Augmented fourth','Diminished fifth','Perfect fifth'],'C–G♭ spans five letters and six semitones.'],
+   ['E4','C5',4,12,'Minor sixth',['Major sixth','Minor sixth','Perfect fifth'],'E–C spans six letters and eight semitones.'],
+   ['F4','E5',5,16,'Major seventh',['Minor seventh','Major seventh','Perfect octave'],'F–E spans seven letters and eleven semitones.'],
+   ['G4','G5',7,19,'Perfect octave',['Perfect fifth','Perfect octave','Major seventh'],'Same letter name one octave higher: eight letters, twelve semitones.'],
+   ['C4','D♭4',0,1,'Minor second',['Major second','Minor second','Augmented unison'],'C–D♭ has two letter names and one semitone.']
+  ];
+  const [a,b,low,high,correct,options,why]=sequence(cases);prompt.textContent='Identify the ascending interval.';const pair=make('div','pitch-pair');pair.append(make('span','',a),make('span','pitch-arrow','→'),make('span','',b));body.append(pair);
+  const sounds=make('div','activity-controls');sounds.append(btn('Hear melodic interval',()=>soundEvents([{pitch:low,when:0,dur:.4,vol:.09},{pitch:high,when:.48,dur:.4,vol:.09}])),btn('Hear harmonic interval',()=>soundEvents([{pitch:low,when:0,dur:.6,vol:.065},{pitch:high,when:0,dur:.6,vol:.065}])));body.append(sounds);
+  const choices=make('div','activity-controls');options.forEach(n=>choices.append(btn(n,()=>feedback(result,n===correct?'Correct! '+why:'Not quite. Count both letter names first, then count semitones.',n===correct))));body.append(choices);
+ }else if(mode==='triad'){
+  const cases=[
+   ['C','C4 E4 G4',[0,4,7],'Major','Root position'],
+   ['C','E♭4 G4 C5',[3,7,12],'Minor','First inversion'],
+   ['G','D4 G4 B4',[2,7,11],'Major','Second inversion'],
+   ['C','C4 E♭4 G♭4',[0,3,6],'Diminished','Root position'],
+   ['C','E4 G♯4 C5',[4,8,12],'Augmented','First inversion'],
+   ['D','A3 D4 F4',[-3,2,5],'Minor','Second inversion'],
+   ['F','A4 C5 F5',[9,12,17],'Major','First inversion'],
+   ['B','F4 B4 D5',[5,11,14],'Diminished','Second inversion'],
+   ['C','G♯4 C5 E5',[8,12,16],'Augmented','Second inversion']
+  ];
+  const [root,spelling,pitches,quality,inversion]=sequence(cases);prompt.textContent='Identify the '+root+'-root triad.';let selectedQuality=null,selectedInversion=null;
+  const display=make('div','chord-practice');const notes=spelling.split(' ');[...notes].reverse().forEach((n,i)=>display.append(make('span',i===2?'bass-note':'',n+(i===2?' · bass':''))));body.append(display);
+  const sounds=make('div','activity-controls');sounds.append(btn('Hear chord',()=>soundEvents(pitches.map(pitch=>({pitch,when:0,dur:.65,vol:.055})))),btn('Hear notes from bass',()=>soundEvents(pitches.map((pitch,i)=>({pitch,when:i*.38,dur:.34,vol:.085})))));body.append(sounds);
+  const qualityGroup=make('div','activity-controls'),inversionGroup=make('div','activity-controls');
+  function judge(){if(selectedQuality===null||selectedInversion===null){feedback(result,'Choose both quality and inversion.');return;}const q=selectedQuality===quality,v=selectedInversion===inversion;feedback(result,q&&v?'Correct! This is '+root+' '+quality.toLowerCase()+' in '+inversion.toLowerCase()+'.':(q?'Quality is correct.':'Check the chord’s third and fifth above the root.')+' '+(v?'Inversion is correct.':'Check which chord member is lowest.'),q&&v);}
+  ['Major','Minor','Diminished','Augmented'].forEach(n=>{const b=btn(n,()=>{all('button',qualityGroup).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selectedQuality=n;judge();});b.setAttribute('aria-pressed','false');qualityGroup.append(b);});
+  ['Root position','First inversion','Second inversion'].forEach(n=>{const b=btn(n,()=>{all('button',inversionGroup).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selectedInversion=n;judge();});b.setAttribute('aria-pressed','false');inversionGroup.append(b);});
+  body.append(make('p','choice-title','Chord quality'),qualityGroup,make('p','choice-title','Inversion'),inversionGroup);
  }else if(mode==='distance'){
   next.hidden=true;toneFirst=null;prompt.textContent='Choose two keys.';
   const label=make('p','beat-total','No keys selected');body.append(label);
