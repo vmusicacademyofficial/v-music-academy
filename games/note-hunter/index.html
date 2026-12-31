@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Musical Note Hunter 2.2 | V Music Academy</title>
+<title>Musical Note Hunter 2.3 | V Music Academy</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edfbff;color:#112f58;font:600 16px/1.5 Nunito,"Trebuchet MS","DejaVu Sans",sans-serif}
 h1,h2,p{margin:0}h1,h2,.brand,.big{font-family:Poppins,Arial,sans-serif;letter-spacing:-.04em;line-height:1.2;font-weight:800}
@@ -163,12 +163,40 @@ button:active:not(:disabled){transform:translateY(2px)}
  #meter{padding:9px 12px}
 }
 @media(max-width:380px){#badge{width:165px}#challenge{padding:12px}#modes button{font-size:11px}}
+#progressBtn{margin-left:auto;background:#fff3c8;color:#774800;padding:9px 14px;font-size:14px}
+#earnedCount{font-size:12px;padding-left:5px}
+#book{width:min(94%,740px);max-height:90vh;overflow:auto;border:none;border-radius:25px;padding:25px;color:#122e56;background:#fff;box-shadow:0 22px 90px #0d376566}
+#book::backdrop{background:#09275499}
+#book h2{font-size:26px}
+#book h3{margin:15px 0 4px}
+#collection,.summaryStats{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin:14px 0}
+.medal,.summaryStats div{border-radius:15px;background:#eef6fd;padding:12px 5px;text-align:center}
+.medal{--gold:#e7effa;--edge:#8aa3be;--ribbon:#adc8e2;color:#496581;display:flex;align-items:center;flex-direction:column}
+.medal.earned{--gold:#ffdc58;--edge:#b7680c;--ribbon:#1367cf;color:#14335c;background:linear-gradient(#fff4c9,#fff9eb)}
+.medal svg{width:48px;margin-bottom:4px}
+.medal small{font-size:12px;line-height:1.35;margin:5px 0 10px}
+.medal b{margin-top:auto;letter-spacing:1px;text-transform:uppercase;font-size:10px}
+.earned b{color:#845500}
+.summaryStats{grid-template-columns:repeat(3,1fr)}
+.summaryStats strong{display:block;font:800 21px Poppins,Arial,sans-serif;color:#155abe}
+.summaryStats span,#detailNote,#whereSaved{font-size:13px;color:#405876}
+#earned,#clearBox{background:#fff3c8;color:#744407;border-radius:14px;padding:12px;margin:14px 0}
+#history{margin:14px 0}summary{color:#1357ad;cursor:pointer}
+table{font-size:14px;border-collapse:collapse;text-align:center;width:100%;margin:9px 0}
+td,th{padding:7px 3px;border-bottom:1px solid #e4eff9}
+th{background:#eaf5ff}tr.retry{background:#fff1ef;color:#953a3a}tr.pass td:last-child{color:#006849}
+#resetBtn,#okReset{color:#a12c40;font-size:14px}
+#book .row{flex-wrap:wrap}
+#results{max-width:700px}
+#results .big{font-size:42px;margin:7px 0}
+#closeBook{position:sticky;top:0}
+@media(max-width:670px){#collection{grid-template-columns:repeat(2,1fr)}#book,.results{padding:16px}#book h2{font-size:21px}#earnedCount{display:none}#progressBtn{padding:8px;font-size:12px}.summaryStats{gap:5px}.summaryStats strong{font-size:17px}.summaryStats span,table{font-size:12px}.brand small{display:none}.brand{font-size:14px}.brand .logo{width:33px;height:33px}.brand span:last-child{max-width:80px}.back{padding:8px;font-size:12px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><!-- Noto Music, Google, SIL Open Font License 1.1. --><path id="g" d="M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493 -91Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91 530Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383Z"/><path id="f" d="M50 123Q216 231 288 301Q336 348 373.0 408.5Q410 469 431.5 536.0Q453 603 453 669Q453 728 435.0 773.5Q417 819 383.0 845.0Q349 871 302 871Q284 871 264.5 867.0Q245 863 224 855Q181 839 158.0 813.5Q135 788 135 765Q135 756 143.0 752.0Q151 748 158 748Q168 748 183 752Q190 754 196.5 755.0Q203 756 210 756Q248 756 272.0 733.5Q296 711 296 674Q296 638 266.0 612.0Q236 586 195 586Q146 586 111.0 617.0Q76 648 76 697Q76 756 109.0 802.0Q142 848 198.5 874.0Q255 900 324 900Q400 900 460.0 867.0Q520 834 555.5 776.5Q591 719 591 646Q591 551 538 464Q511 419 476.5 379.0Q442 339 389.0 297.5Q336 256 256.0 208.0Q176 160 57 101ZM687 809Q710 809 726.0 793.0Q742 777 742 754Q742 731 726.0 715.5Q710 700 687 700Q664 700 648.0 715.5Q632 731 632 754Q632 777 648.0 793.0Q664 809 687 809ZM687 589Q710 589 726.0 573.0Q742 557 742 534Q742 511 726.0 495.5Q710 480 687 480Q664 480 648.0 495.5Q632 511 632 534Q632 557 648.0 573.0Q664 589 687 589Z"/><path id="whole" d="M50 135Q50 172 77.0 200.0Q104 228 150.5 244.0Q197 260 253 260Q310 260 358.0 244.5Q406 229 435.0 201.0Q464 173 464 135Q464 96 436.0 67.5Q408 39 361.5 23.5Q315 8 259 8Q203 8 155.5 23.0Q108 38 79.0 66.5Q50 95 50 135ZM280 28Q314 28 326.5 53.0Q339 78 339 112Q339 147 324.5 176.0Q310 205 286.0 222.5Q262 240 232 240Q198 240 186.5 215.0Q175 190 175 156Q175 122 189.0 93.0Q203 64 226.5 46.0Q250 28 280 28Z"/></defs></svg>
 <header><a class="brand" href="../../"><span class="logo"></span><span>V Music Academy<small>LEARN. PLAY. DISCOVER.</small></span></a>
-<a class="back" href="../">← Game Zone</a></header>
+<button id="progressBtn">★ Badges <span id="earnedCount"></span></button><a class="back" href="../">← Game Zone</a></header>
 <main><div class="wrap">
 <div class="title">
 <svg viewBox="0 0 190 105" aria-hidden="true"><g transform="rotate(-14 90 50)"><path d="M8 32H152M8 44H152M8 56H152M8 68H152M8 80H152" stroke="white" stroke-width="4"/><g fill="#176bdb"><ellipse cx="57" cy="66" rx="12" ry="9"/><path d="M63 66V18h52v36h-6V31H69V66Z"/><ellipse cx="103" cy="54" rx="12" ry="9"/></g><path fill="#ffb900" d="M146 4q3 17 16 18-13 4-16 18-4-14-16-18 12-1 16-18"/></g></svg>
@@ -176,7 +204,7 @@ button:active:not(:disabled){transform:translateY(2px)}
 <path d="M52 57H169M52 71H169M52 85H169M52 99H169M52 113H169" stroke="#7797c8" stroke-width="2"/>
 <path d="M114 96V46" stroke="#142a65" stroke-width="6"/><ellipse cx="104" cy="99" rx="14" ry="9" transform="rotate(-15 104 99)" fill="#142a65"/></g>
 <path d="M145 115L188 151" stroke="#103875" stroke-width="21" stroke-linecap="round"/><circle cx="116" cy="82" r="46" fill="none" stroke="#104687" stroke-width="14"/><circle cx="116" cy="82" r="46" fill="none" stroke="#ffcc44" stroke-width="8"/></svg>
-<div class="label">Notation challenge &nbsp; · &nbsp; 2.2</div>
+<div class="label">Notation challenge &nbsp; · &nbsp; 2.3</div>
 <h1>Musical <span>Note Hunter</span></h1></div>
 <div class="row toolbar">
 <div class="switch" id="modes" role="group" aria-label="Game mode"><button id="learn">Learn</button><button id="practice">Practice</button><button id="piano">Piano</button><button id="time">Time</button><button id="survival">Survival</button></div>
@@ -245,8 +273,26 @@ button:active:not(:disabled){transform:translateY(2px)}
 </section></div>
 <section class="results" id="results" hidden>
 <div class="label" id="summary"></div><h2 id="outcome" tabindex="-1"></h2>
-<div class="big" id="points"></div><p id="accuracy"></p><div id="review"></div>
-<div class="buttons"><button class="alt" id="study">Learn the notes</button><button class="primary" id="again">Play again ↻</button></div></section>
+<div class="big" id="points"></div><p id="accuracy"></p><div id="earned" hidden></div>
+<div class="summaryStats">
+<div><span>Best streak</span><strong id="longest"></strong></div>
+<div><span>Avg. answer</span><strong id="average"></strong></div>
+<div><span>Best score</span><strong id="bestScore"></strong></div>
+</div>
+<p id="detailNote"></p>
+<details id="history"><summary>Review every answer</summary>
+<table><thead><tr><th>#</th><th>Note</th><th>You chose</th><th>Time</th><th>Result</th></tr></thead><tbody id="historyRows"></tbody></table></details>
+<div id="review"></div>
+<div class="buttons"><button class="alt" id="seeBook">My badges</button><button class="alt" id="study">Learn the notes</button><button class="primary" id="again">Play again ↻</button></div></section>
+<dialog id="book" aria-labelledby="bookTitle">
+<div class="row"><h2 id="bookTitle">My achievements</h2><button class="alt" id="closeBook">Close</button></div>
+<p id="totals"></p>
+<div id="collection"></div>
+<h3>Personal bests in points</h3>
+<table><thead><tr><th>Mode</th><th>Treble clef</th><th>Bass clef</th></tr></thead><tbody id="records"></tbody></table>
+<p id="whereSaved"></p><button id="resetBtn">Reset achievements</button>
+<div id="clearBox" hidden>Clear all badges, completed round counts and personal bests on this browser? This cannot be undone.<div class="buttons"><button id="cancelReset">Cancel</button><button id="okReset">Clear records</button></div></div>
+</dialog>
 <footer>V Music Academy &nbsp; · &nbsp; Learn. Play. Discover.</footer></div></main>
 <script>
 "use strict";
@@ -334,6 +380,7 @@ function keys(index,answer){
       if(answer||g.answers[g.index])return;
       const hit=i===index;
       ring(i);
+      logAnswer(g,index,pitchName,hit);
       g.answers.push({letter:pitchName,correct:hit,key:i});
       question(g);
       $('next').focus({preventScroll:true});
@@ -453,6 +500,7 @@ function mark(g){
   return correct;
 }
 function question(g){
+  if(!g.answers[g.index])startWatch(g);
   const n=describe(clef,g.deck[g.index]),a=g.answers[g.index];
   const level=Math.floor(g.index/4);
   draw(n,!!a);
@@ -466,6 +514,7 @@ function question(g){
   if(mode!=='piano')for(const l of letters){
     const b=button(l,()=>{
       if(g.answers[g.index]) return;
+      logAnswer(g,g.deck[g.index],l,l===n.letter);
       g.answers.push({letter:l,correct:l===n.letter});
       question(g);
       $('next').focus({preventScroll:true});
@@ -484,7 +533,135 @@ function question(g){
   const octave=a&&!a.correct&&mode==='piano'&&a.letter[0]===n.letter;
   $('feedback').textContent=a?((a.correct?'Correct! +10 points. ':'You chose '+a.letter+'. '+(octave?'Right letter, different octave. ':''))+n.name+' is '+n.where+'. '+n.tip):mode==='piano'?'Match the pitch and octave for 10 points. Hide labels for an extra challenge.':'Choose a letter from C to B. Each correct answer earns 10 points.';
 }
+const modeNames={practice:'Practice',piano:'Piano',time:'Time',survival:'Survival'};
+const awards=[
+  ['First Steps','Finish a round'],
+  ['On Fire','Get 5 in a row'],
+  ['Treble Star','Score 12/12 in treble Practice'],
+  ['Bass Star','Score 12/12 in bass Practice'],
+  ['Piano Pro','Score 12/12 in Piano'],
+  ['Speed Star','Get 15 right in 60 seconds'],
+  ['Survivor','Get 10 right in Survival'],
+  ['Champion','Earn the other 7 badges']
+];
+const storageKey='vma.notehunter.v23';
+const emptyBook=()=>({badges:[],best:{},rounds:0,streak:0});
+function readBook(){
+  try{
+    const data=JSON.parse(localStorage.getItem(storageKey));
+    if(data&&Array.isArray(data.badges)&&data.best&&Number.isInteger(data.rounds)&&Number.isInteger(data.streak))return data;
+  }catch(e){}
+  return emptyBook();
+}
+let book=readBook(),persistent=true;
+function writeBook(){
+  try{localStorage.setItem(storageKey,JSON.stringify(book));persistent=true;}
+  catch(e){persistent=false;}
+}
+function fillBook(){
+  $('earnedCount').textContent=book.badges.length+' / 8';
+  $('totals').textContent=book.rounds+(book.rounds===1?' completed round':' completed rounds')+' · Longest streak '+book.streak;
+  $('whereSaved').textContent=persistent?'Badges and best scores stay in this browser. Anyone using this browser profile shares them.':'Storage unavailable. Progress lasts only while this page stays open.';
+  $('collection').textContent='';
+  awards.forEach(([title,desc],id)=>{
+    const got=book.badges.includes(id);
+    const d=document.createElement('div');
+    d.className='medal'+(got?' earned':'');
+    d.innerHTML='<svg viewBox="0 0 62 66" aria-hidden="true"><path d="M13 36L6 64l13-6 7 7 7-27 6 27 7-8 11 6-9-30" fill="var(--ribbon)"/><circle cx="31" cy="26" r="24" fill="var(--gold)" stroke="var(--edge)" stroke-width="3"/><path fill="var(--edge)" d="M31 9l5 11 12 2-9 8 2 12-10-6-11 6 2-12-9-8 12-2Z"/></svg><strong>'+title+'</strong><small>'+desc+'</small><b>'+(got?'Earned':'Locked')+'</b>';
+    $('collection').appendChild(d);
+  });
+  $('records').textContent='';
+  for(const key of Object.keys(modeNames)){
+    const tr=document.createElement('tr');
+    for(const v of [modeNames[key],book.best[key+'-treble'],book.best[key+'-bass']]){
+      const td=document.createElement('td');td.textContent=v===undefined?'—':v;tr.appendChild(td);
+    }
+    $('records').appendChild(tr);
+  }
+}
+function openBook(){
+  if(active&&active.phase==='playing')pauseRound();
+  pauseWatch();
+  fillBook();$('clearBox').hidden=true;
+  $('book').showModal();
+}
+$('book').addEventListener('close',()=>{if(!document.hidden)resumeWatch();});
+$('progressBtn').onclick=$('seeBook').onclick=openBook;
+$('closeBook').onclick=()=>$('book').close();
+$('resetBtn').onclick=()=>$('clearBox').hidden=false;
+$('cancelReset').onclick=()=>$('clearBox').hidden=true;
+$('okReset').onclick=()=>{
+  book=emptyBook();writeBook();fillBook();$('clearBox').hidden=true;
+  $('earned').hidden=true;$('bestScore').textContent='—';
+};
+// Count active thinking time only. Feedback and time away are excluded.
+let watch=null;
+function pauseWatch(){
+  if(watch&&watch.start!=null){watch.elapsed+=performance.now()-watch.start;watch.start=null;}
+}
+function resumeWatch(){
+  if(watch&&watch.start==null&&!document.hidden&&!$('book').open)watch.start=performance.now();
+}
+function startWatch(g){
+  if(watch!==g){pauseWatch();watch=g;}
+  if(g.elapsed==null)g.elapsed=0;
+  resumeWatch();
+}
+function logAnswer(g,i,choice,ok){
+  pauseWatch();
+  if(!g.log)g.log=[];
+  g.log.push({i,choice,ok,ms:g.elapsed||0});
+  g.elapsed=0;watch=null;
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)pauseWatch();else if(watch!==null&&(!active||active.phase==='playing'))resumeWatch();
+});
+function detailed(g){
+  pauseWatch();watch=null;
+  const log=g.log||[],n=log.length;
+  const right=log.filter(x=>x.ok).length;
+  let streak=0,best=0,sum=0;
+  for(const item of log){streak=item.ok?streak+1:0;best=Math.max(best,streak);sum+=item.ms;}
+  const key=roundKey();
+  const complete=!isChallenge(mode)||(mode==='time'?g.left===0:g.remainingLives===0);
+  if(!g.recorded){
+    g.recorded=true;g.earned=[];
+    if(n&&complete){
+      book=readBookIfAvailable();
+      book.rounds++;book.best[key]=Math.max(book.best[key]||0,right*10);
+      book.streak=Math.max(book.streak,best);
+      const wins=[true,best>=5,mode==='practice'&&clef==='treble'&&right===12,mode==='practice'&&clef==='bass'&&right===12,mode==='piano'&&right===12,mode==='time'&&right>=15,mode==='survival'&&right>=10];
+      for(let i=0;i<8;i++){
+        if((i===7?book.badges.length===7:wins[i])&&!book.badges.includes(i)){
+          book.badges.push(i);g.earned.push(awards[i][0]);
+        }
+      }
+      writeBook();fillBook();
+    }
+  }
+  $('earned').hidden=!g.earned.length||!book.badges.length;
+  $('earned').textContent=(g.earned.length===1?'★ New badge · ':'★ New badges · ')+g.earned.join(' · ');
+  $('bestScore').textContent=book.best[key]===undefined?'—':book.best[key]+' pts';
+  $('longest').textContent=best;
+  $('average').textContent=n?(sum/n/1000).toFixed(1)+' s':'—';
+  $('detailNote').textContent=!complete?'Ended early. This round won’t count towards badges or records.':!n?'Answer at least one note to set a record.':'Best score for '+modeNames[mode]+' in '+clef+' clef.';
+  $('history').hidden=!n;$('history').open=false;
+  $('historyRows').textContent='';
+  log.forEach((entry,j)=>{
+    const row=document.createElement('tr');
+    const note=describe(clef,entry.i);
+    for(const val of [j+1,note.name,entry.choice,(entry.ms/1000).toFixed(1)+' s',entry.ok?'Correct':'Missed']){
+      const cell=document.createElement('td');cell.textContent=val;row.appendChild(cell);
+    }
+    row.className=entry.ok?'pass':'retry';$('historyRows').appendChild(row);
+  });
+}
+function readBookIfAvailable(){return persistent?readBook():book;}
+try{localStorage.getItem(storageKey);}catch(e){persistent=false;}
+fillBook();
+
 function finish(g){
+  detailed(g);
   const correct=mark(g);
   $('board').hidden=true;$('results').hidden=false;
   $('summary').textContent=clef+' clef · '+(mode==='piano'?'Piano challenge':'Practice')+' complete';
@@ -522,6 +699,7 @@ function stopClock(){
   clearInterval(ticker);ticker=null;
 }
 function leaveRound(){
+  pauseWatch();watch=null;
   if(!active)return;
   stopClock();
   if(active.phase==='playing'){
@@ -571,6 +749,7 @@ function renderRound(){
     return;
   }
   const n=describe(clef,r.note);
+  if(!r.answer)startWatch(r);
   draw(n,!!r.answer);
   $('status').textContent='Note '+(r.total+(r.answer?0:1));
   $('task').textContent='Which note is shown?';
@@ -613,8 +792,9 @@ function launchRound(){
 function answerRound(letter){
   const r=active;
   if(!r||r.phase!=='playing'||r.answer)return;
-  if(r.timed&&performance.now()>=r.until){reportRound();return;}
+  if(r.timed&&performance.now()>=r.until){r.left=0;reportRound();return;}
   const note=describe(clef,r.note);
+  logAnswer(r,r.note,letter,note.letter===letter);
   r.total++;r.answer=letter;
   if(note.letter===letter){
     r.correct++;r.streak++;r.best=Math.max(r.best,r.streak);
@@ -635,12 +815,12 @@ function pauseRound(){
 function reportRound(){
   stopClock();silence();
   const r=active;
-  r.phase='finished';
+  r.phase='finished';detailed(r);
   $('board').hidden=true;$('results').hidden=false;
   $('summary').textContent=clef+' clef · '+(r.timed?'Time Challenge':'Survival Mode');
   $('outcome').textContent=r.timed&&r.left===0?'Time’s up!':r.remainingLives===0?'All hearts used':'Round complete';
   $('points').textContent=r.correct*10+' pts';
-  $('accuracy').textContent=r.total?r.correct+' of '+r.total+' correct · '+Math.round(100*r.correct/r.total)+'% accuracy · Best streak '+r.best:'No answers yet. Try another round when you’re ready.';
+  $('accuracy').textContent=r.total?r.correct+' of '+r.total+' correct · '+Math.round(100*r.correct/r.total)+'% accuracy':'No answers yet. Try another round when you’re ready.';
   $('review').textContent='';
   if(r.remainingLives===0){
     const p=document.createElement('p');
@@ -663,7 +843,7 @@ for(const m of ['time','survival'])$(m).onclick=()=>{if(mode!==m)show(m);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseRound();});
 window.addEventListener('pagehide',pauseRound);
 document.addEventListener('keydown',e=>{
-  if(!active||active.phase!=='playing'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if($('book').open||!active||active.phase!=='playing'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
   if(/^[a-g]$/i.test(e.key)){e.preventDefault();answerRound(e.key.toUpperCase());}
 });
 
