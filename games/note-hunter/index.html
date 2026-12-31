@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Musical Note Hunter 2.3 | V Music Academy</title>
+<title>Musical Note Hunter 2.4 | V Music Academy</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edfbff;color:#112f58;font:600 16px/1.5 Nunito,"Trebuchet MS","DejaVu Sans",sans-serif}
 h1,h2,p{margin:0}h1,h2,.brand,.big{font-family:Poppins,Arial,sans-serif;letter-spacing:-.04em;line-height:1.2;font-weight:800}
@@ -191,20 +191,92 @@ th{background:#eaf5ff}tr.retry{background:#fff1ef;color:#953a3a}tr.pass td:last-
 #results .big{font-size:42px;margin:7px 0}
 #closeBook{position:sticky;top:0}
 @media(max-width:670px){#collection{grid-template-columns:repeat(2,1fr)}#book,.results{padding:16px}#book h2{font-size:21px}#earnedCount{display:none}#progressBtn{padding:8px;font-size:12px}.summaryStats{gap:5px}.summaryStats strong{font-size:17px}.summaryStats span,table{font-size:12px}.brand small{display:none}.brand{font-size:14px}.brand .logo{width:33px;height:33px}.brand span:last-child{max-width:80px}.back{padding:8px;font-size:12px}}
+#classBtn{background:#163966;color:white;margin-left:10px;font-size:14px;padding:10px 14px}
+.roomNav{margin-bottom:14px}
+.roomNav button{background:#ffffffde}
+body.teaching header,body.teaching footer{display:none}
+body.teaching main{min-height:100vh;padding:16px 0}
+body.teaching .wrap{width:min(94%,1210px)}
+#setup,.arena,#confirmAbandon{background:white;box-shadow:0 10px 28px #123c6817;padding:24px;border-radius:24px}
+#setup{max-width:910px;margin:auto;padding:0 0 24px;overflow:hidden}
+.banner{display:flex;align-items:center;color:white;background:linear-gradient(120deg,#12366a,#2363cf);padding:22px 5%}
+.banner .label{color:#a6eaff}.banner svg{width:110px;flex:none;margin-right:4%}
+.banner h2,#winner{font-size:clamp(28px,4vw,43px);margin:4px 0 8px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:20px 5%}
+.settings h3{font:800 20px Poppins,Arial,sans-serif;letter-spacing:-.5px;margin:0 0 12px}
+.settings label{display:block;color:#36587a;font-size:14px;font-weight:800}
+.settings input,.settings select{background:#f3f9ff;color:#112f58;border:1px solid #bedaf1;border-radius:11px;font:700 16px Nunito,Arial,sans-serif;width:100%;min-width:0;padding:10px 12px;margin:4px 0 10px;height:44px}
+.settings #names input{border-left:7px solid var(--team)}
+#setup .primary{display:block;margin:auto;width:90%;font-size:18px}
+#teamError,#roomNotice{text-align:center;color:#982141}
+#scores{display:grid;grid-template-columns:repeat(var(--count),1fr);gap:12px;margin-bottom:16px}
+.club{--team:#1464ce;--tint:#eaf5ff;min-width:0;overflow-wrap:anywhere}
+.club:not([data-team]):nth-child(2),.club[data-team="2"]{--team:#7a43c6;--tint:#f3ebff}
+.club:not([data-team]):nth-child(3),.club[data-team="3"]{--team:#008262;--tint:#e0faf1}
+.club:not([data-team]):nth-child(4),.club[data-team="4"]{--team:#ba4312;--tint:#fff1df}
+#scores button{border-radius:18px;background:white;border:3px solid var(--team);color:var(--team);padding:10px 6px;opacity:1}
+#scores button[aria-pressed=true]{background:var(--team);color:white}
+#scores button:enabled{box-shadow:0 4px 0 #16396633}
+#scores strong,#scores span,#scores small{display:block}
+#scores strong{font-size:clamp(17px,2vw,25px)}
+#scores span{font:800 clamp(22px,3vw,38px)/1.2 Poppins,Arial,sans-serif}
+#scores small{font-size:13px}
+#roomMeter{background:#e0effe;height:10px;border-radius:10px;flex:1;margin:0 22px;overflow:hidden}
+#roomMeter:before{content:"";display:block;height:100%;width:var(--width);background:#1776eb;border-radius:10px}
+#roomClock{font-size:22px;font-variant-numeric:tabular-nums;color:#104eaa}
+#roomClock.red{color:#b71c48}
+.arenaBody{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:3%;margin-top:12px}
+#classStaff svg{display:block;width:100%;max-height:48vh}
+.teacher{background:#edf7ff;border-radius:20px;padding:22px}
+.teacher h2{font-size:clamp(23px,3vw,40px);margin:6px 0;color:#103666}
+.teacher p{font-size:clamp(16px,1.5vw,21px);color:#335474}
+.teacher button{margin-top:13px;background:white}
+.teacher .primary{display:block;background:#1064d5;width:100%;font-size:19px}
+#teacherTools{margin:15px 0}#teacherTools button{background:#ffffffde}
+#teacherTools button:disabled{opacity:.55}
+#abandon,#discard{color:#a52b43}
+#podium{text-align:center}#winner{overflow-wrap:anywhere}
+#rankings{max-width:570px;margin:auto}
+#rankings .club{display:flex;justify-content:space-between;background:var(--tint);color:var(--team);margin:8px 0;border-radius:14px;padding:12px 20px;font-size:20px}
+#rankings strong{white-space:nowrap}
+#podium details{margin-top:24px}
+#breakdown{overflow:auto}
+#breakdown th{overflow-wrap:anywhere;min-width:50px}
+#confirmAbandon{text-align:center}
+@media(max-width:800px){
+ .settings,.arenaBody{grid-template-columns:1fr;gap:14px}
+ .arena{padding:16px}.teacher{padding:15px}
+ #classStaff svg{max-height:29vh}
+ .banner svg{width:68px}
+ #scores{gap:7px}
+ .roomNav .label{display:none}
+ #scores[data-count="4"]{grid-template-columns:1fr 1fr}
+}
+@media(max-width:670px){
+ header{flex-wrap:wrap}
+ #classBtn{order:5;width:100%;margin:2px 0 0;padding:8px}
+ #scores strong{font-size:15px}#scores small{font-size:11px}
+ #scores button{padding:6px 2px}
+ .banner svg{display:none}.banner p{font-size:14px}
+ #roomNumber,#roomClock{font-size:16px}#roomMeter{margin:0 10px}
+ .roomNav button,#teacherTools button{font-size:13px;padding:10px}
+}
+@media(prefers-reduced-motion:no-preference){#podium{animation:pop .35s ease-out}}
+@media(min-width:760px) and (max-height:760px){#setup .banner{padding:12px 24px}#setup .settings{padding:12px 24px;gap:20px}#setup label{margin-top:5px}#setup .banner svg{width:78px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><!-- Noto Music, Google, SIL Open Font License 1.1. --><path id="g" d="M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493 -91Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91 530Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383Z"/><path id="f" d="M50 123Q216 231 288 301Q336 348 373.0 408.5Q410 469 431.5 536.0Q453 603 453 669Q453 728 435.0 773.5Q417 819 383.0 845.0Q349 871 302 871Q284 871 264.5 867.0Q245 863 224 855Q181 839 158.0 813.5Q135 788 135 765Q135 756 143.0 752.0Q151 748 158 748Q168 748 183 752Q190 754 196.5 755.0Q203 756 210 756Q248 756 272.0 733.5Q296 711 296 674Q296 638 266.0 612.0Q236 586 195 586Q146 586 111.0 617.0Q76 648 76 697Q76 756 109.0 802.0Q142 848 198.5 874.0Q255 900 324 900Q400 900 460.0 867.0Q520 834 555.5 776.5Q591 719 591 646Q591 551 538 464Q511 419 476.5 379.0Q442 339 389.0 297.5Q336 256 256.0 208.0Q176 160 57 101ZM687 809Q710 809 726.0 793.0Q742 777 742 754Q742 731 726.0 715.5Q710 700 687 700Q664 700 648.0 715.5Q632 731 632 754Q632 777 648.0 793.0Q664 809 687 809ZM687 589Q710 589 726.0 573.0Q742 557 742 534Q742 511 726.0 495.5Q710 480 687 480Q664 480 648.0 495.5Q632 511 632 534Q632 557 648.0 573.0Q664 589 687 589Z"/><path id="whole" d="M50 135Q50 172 77.0 200.0Q104 228 150.5 244.0Q197 260 253 260Q310 260 358.0 244.5Q406 229 435.0 201.0Q464 173 464 135Q464 96 436.0 67.5Q408 39 361.5 23.5Q315 8 259 8Q203 8 155.5 23.0Q108 38 79.0 66.5Q50 95 50 135ZM280 28Q314 28 326.5 53.0Q339 78 339 112Q339 147 324.5 176.0Q310 205 286.0 222.5Q262 240 232 240Q198 240 186.5 215.0Q175 190 175 156Q175 122 189.0 93.0Q203 64 226.5 46.0Q250 28 280 28Z"/></defs></svg>
 <header><a class="brand" href="../../"><span class="logo"></span><span>V Music Academy<small>LEARN. PLAY. DISCOVER.</small></span></a>
-<button id="progressBtn">★ Badges <span id="earnedCount"></span></button><a class="back" href="../">← Game Zone</a></header>
+<button id="progressBtn">★ Badges <span id="earnedCount"></span></button><button id="classBtn">Classroom Cup →</button><a class="back" href="../">← Game Zone</a></header>
 <main><div class="wrap">
-<div class="title">
+<div id="solo"><div class="title">
 <svg viewBox="0 0 190 105" aria-hidden="true"><g transform="rotate(-14 90 50)"><path d="M8 32H152M8 44H152M8 56H152M8 68H152M8 80H152" stroke="white" stroke-width="4"/><g fill="#176bdb"><ellipse cx="57" cy="66" rx="12" ry="9"/><path d="M63 66V18h52v36h-6V31H69V66Z"/><ellipse cx="103" cy="54" rx="12" ry="9"/></g><path fill="#ffb900" d="M146 4q3 17 16 18-13 4-16 18-4-14-16-18 12-1 16-18"/></g></svg>
 <svg viewBox="0 0 230 180" aria-hidden="true"><circle cx="115" cy="90" r="84" fill="white" opacity=".35"/><path d="M24 22l5 13 12 4-12 5-5 13-5-13-12-5 12-4ZM207 117l5 13 12 4-12 5-5 13-5-13-12-5 12-4Z" fill="white"/><g transform="rotate(-12 119 90)"><rect x="41" y="26" width="139" height="133" rx="14" fill="#2962c4"/><rect x="41" y="19" width="139" height="133" rx="14" fill="white"/>
 <path d="M52 57H169M52 71H169M52 85H169M52 99H169M52 113H169" stroke="#7797c8" stroke-width="2"/>
 <path d="M114 96V46" stroke="#142a65" stroke-width="6"/><ellipse cx="104" cy="99" rx="14" ry="9" transform="rotate(-15 104 99)" fill="#142a65"/></g>
 <path d="M145 115L188 151" stroke="#103875" stroke-width="21" stroke-linecap="round"/><circle cx="116" cy="82" r="46" fill="none" stroke="#104687" stroke-width="14"/><circle cx="116" cy="82" r="46" fill="none" stroke="#ffcc44" stroke-width="8"/></svg>
-<div class="label">Notation challenge &nbsp; · &nbsp; 2.3</div>
+<div class="label">Notation challenge &nbsp; · &nbsp; 2.4</div>
 <h1>Musical <span>Note Hunter</span></h1></div>
 <div class="row toolbar">
 <div class="switch" id="modes" role="group" aria-label="Game mode"><button id="learn">Learn</button><button id="practice">Practice</button><button id="piano">Piano</button><button id="time">Time</button><button id="survival">Survival</button></div>
@@ -293,6 +365,67 @@ th{background:#eaf5ff}tr.retry{background:#fff1ef;color:#953a3a}tr.pass td:last-
 <p id="whereSaved"></p><button id="resetBtn">Reset achievements</button>
 <div id="clearBox" hidden>Clear all badges, completed round counts and personal bests on this browser? This cannot be undone.<div class="buttons"><button id="cancelReset">Cancel</button><button id="okReset">Clear records</button></div></div>
 </dialog>
+</div><section id="room" hidden>
+  <div class="row roomNav">
+    <button class="alt" id="soloBtn">← Solo play</button>
+    <span class="label">Musical Note Hunter · 2.4</span>
+    <button class="alt" id="expand">Full screen</button>
+  </div>
+  <p id="roomNotice" role="status"></p>
+  <form id="setup">
+    <div class="banner">
+      <svg viewBox="0 0 130 120" aria-hidden="true"><path d="M40 25H13Q13 65 52 67M90 25H117Q117 65 78 67" fill="none" stroke="#ffb528" stroke-width="9"/>
+      <path d="M59 62H71V97H59Z" fill="#ffa31a"/><path d="M32 13H98Q98 81 65 81T32 13" fill="#ffda50"/>
+      <path d="M65 22L71 36 87 38 75 49 78 64 65 56 52 64 55 49 43 38 59 36Z" fill="#f7951b"/>
+      <path d="M48 90H82L90 103H40Z" fill="#ffca38"/><rect x="34" y="102" width="62" height="10" rx="4" fill="#fff"/></svg>
+      <div><div class="label">Teacher mode</div><h2>Classroom Cup</h2>
+      <p>Show one note to everyone. Teams write their answers on mini whiteboards. Reveal the note and give each correct team 10 points.</p></div>
+    </div>
+    <div class="settings">
+      <div><h3>Choose your teams</h3>
+        <label>Number of teams<select id="teamCount"><option>2</option><option selected>3</option><option>4</option></select></label>
+        <div id="names"></div>
+        <p class="tip">Use team names only. Scores stay in this tab and don’t affect individual badges.</p>
+      </div>
+      <div><h3>Set the challenge</h3>
+        <label>Clef<select id="roomClef"><option value="treble">Treble</option><option value="bass">Bass</option><option value="both">Mixed clefs</option></select></label>
+        <label>Note range<select id="roomRange"><option value="all">All notes, including middle C</option><option value="lines">Five staff lines</option><option value="spaces">Four staff spaces</option><option value="staff">Lines and spaces</option></select></label>
+        <label>Questions<select id="roomLength"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+        <label>Time per note<select id="roomTime"><option value="0">No timer</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option></select></label>
+      </div>
+    </div>
+    <p id="teamError" role="alert"></p>
+    <button class="primary" type="submit">Start competition →</button>
+  </form>
+  <div id="match" hidden>
+    <div id="scores" aria-label="Team scores"></div>
+    <section id="liveQuestion" class="arena">
+      <div class="row"><strong id="roomNumber"></strong><span id="roomMeter"></span><strong id="roomClock" role="timer"></strong></div>
+      <div class="arenaBody"><div id="classStaff"></div>
+        <div class="teacher">
+          <span id="turnTag" class="label"></span>
+          <h2 id="solution" aria-live="polite"></h2>
+          <p id="roomHint"></p>
+          <button id="sayPitch" class="alt">Hear note</button>
+          <button id="markAll" class="alt">All correct</button>
+          <button id="reveal" class="primary">Reveal answer</button>
+          <button id="continue" class="primary">Next note →</button>
+          <button id="hold" class="alt">Pause timer</button>
+        </div>
+      </div>
+    </section>
+    <section id="podium" class="arena" hidden>
+      <div class="label">🏆 Classroom Cup · Final scores</div>
+      <h2 id="winner" tabindex="-1"></h2><div id="rankings"></div>
+      <div class="buttons"><button class="primary" id="rematch">Play again</button><button class="alt" id="fixLast">Edit scores</button><button class="alt" id="newTeams">Change settings</button></div>
+      <details><summary>Review scores by question</summary><div id="breakdown"></div></details>
+    </section>
+    <div class="row" id="teacherTools"><button id="previous" class="alt">← Edit previous</button><button id="abandon">New competition</button></div>
+    <div id="confirmAbandon" hidden>Clear this match and return to setup?
+      <button id="keep">Keep playing</button><button id="discard">Clear match</button>
+    </div>
+  </div>
+</section>
 <footer>V Music Academy &nbsp; · &nbsp; Learn. Play. Discover.</footer></div></main>
 <script>
 "use strict";
@@ -315,8 +448,8 @@ function silence(){
   activeTone.gain.setTargetAtTime(0,now,.012);
   activeTone=null;
 }
-function ring(i){
-  if(!soundOn)return;
+function ring(i,pitchClef=clef,manual=false){
+  if(!soundOn&&!manual)return;
   try{
     if(!context)context=new (window.AudioContext||window.webkitAudioContext)();
     if(context.state==='suspended')context.resume().catch(failed);
@@ -325,7 +458,7 @@ function ring(i){
     const bus=context.createGain();
     activeTone=bus;
     bus.connect(context.destination);
-    const hz=440*Math.pow(2,(midiOf(clef,i)-69)/12);
+    const hz=440*Math.pow(2,(midiOf(pitchClef,i)-69)/12);
     // A short hammer attack with faster decay in the upper partials.
     [1,.48,.23,.13,.07,.035].forEach((strength,k)=>{
       const o=context.createOscillator(),v=context.createGain();
@@ -340,6 +473,7 @@ function ring(i){
   }catch(e){failed();}
 }
 function failed(){
+  if(!$('room').hidden)$('roomNotice').textContent='Audio unavailable. You can still reveal notes and award points.';
   $('audioNotice').hidden=false;
   soundOn=false;updateSound();
 }
@@ -600,7 +734,7 @@ function pauseWatch(){
   if(watch&&watch.start!=null){watch.elapsed+=performance.now()-watch.start;watch.start=null;}
 }
 function resumeWatch(){
-  if(watch&&watch.start==null&&!document.hidden&&!$('book').open)watch.start=performance.now();
+  if($('room').hidden&&watch&&watch.start==null&&!document.hidden&&!$('book').open)watch.start=performance.now();
 }
 function startWatch(g){
   if(watch!==g){pauseWatch();watch=g;}
@@ -892,5 +1026,186 @@ $('again').onclick=()=>{
 for(const c of ['bass','treble'])$(c).onclick=()=>{if(c===clef)return;clef=c;show(mode);};
 show('learn');
 
+let cup=null,roomTimer=null;
+const svgCopy=$('staff').cloneNode(true);
+svgCopy.id='cupStaff';
+svgCopy.querySelectorAll('[id]').forEach(node=>node.id='cup_'+node.id);
+$('classStaff').appendChild(svgCopy);
+const nameFields=['Blue Notes','Purple Beats','Green Keys','Orange Brass'].map((name,i)=>{
+  const label=document.createElement('label');label.className='club';label.textContent='Team '+(i+1);
+  const input=document.createElement('input');input.value=name;input.maxLength=20;input.autocomplete='off';
+  label.appendChild(input);$('names').appendChild(label);
+  return input;
+});
+function countTeams(){
+  nameFields.forEach((field,i)=>{field.parentNode.hidden=i>=Number($('teamCount').value);});
+}
+$('teamCount').onchange=countTeams;countTeams();
+$('classBtn').onclick=()=>{
+  pauseRound();pauseWatch();silence();
+  $('solo').hidden=true;$('room').hidden=false;document.body.classList.add('teaching');
+  $('roomNotice').textContent='';window.scrollTo(0,0);
+};
+$('soloBtn').onclick=()=>{
+  holdClock();silence();
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+  $('room').hidden=true;$('solo').hidden=false;document.body.classList.remove('teaching');
+  if(!active)resumeWatch();
+  window.scrollTo(0,0);
+};
+$('expand').onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+    $('roomNotice').textContent='';
+  }catch(e){$('roomNotice').textContent='Full screen is unavailable here. Try opening the file in Chrome.';}
+};
+document.addEventListener('fullscreenchange',()=>{$('expand').textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
+function classDeck(length,kind,range){
+  const clefs=kind==='both'?['treble','bass']:[kind];
+  const pools={},cards=[];
+  const start=Math.floor(Math.random()*clefs.length);
+  for(let j=0;j<length;j++){
+    const c=clefs[(start+j)%clefs.length];
+    const all=Array.from({length:11},(_,i)=>i).filter(i=>{
+      const step=describe(c,i).step;
+      return range==='all'||(step>=0&&step<=8&&(range==='staff'||step%2===(range==='spaces'?1:0)));
+    });
+    if(!pools[c]||!pools[c].length)pools[c]=shuffle(all);
+    const previous=j?cards[j-1].n.letter:'';
+    const different=i=>describe(c,i).letter!==previous;
+    const k=pools[c].findIndex(different);
+    const i=k>=0?pools[c].splice(k,1)[0]:shuffle(all.filter(different))[0];
+    cards.push({c,i,n:describe(c,i),marked:new Set(),seen:false});
+  }
+  return cards;
+}
+function beginCup(){
+  const names=nameFields.slice(0,Number($('teamCount').value)).map(f=>f.value.trim());
+  if(names.some(v=>!v)||new Set(names.map(v=>v.toLowerCase())).size!==names.length){
+    $('teamError').textContent='Give every team a different name.';return;
+  }
+  $('teamError').textContent='';
+  cup={names,deck:classDeck(+$('roomLength').value,$('roomClef').value,$('roomRange').value),at:0,seconds:+$('roomTime').value};
+  $('setup').hidden=true;$('match').hidden=false;
+  $('scores').style.setProperty('--count',names.length);$('scores').dataset.count=names.length;
+  showCard(0);window.scrollTo(0,0);
+}
+$('setup').onsubmit=e=>{e.preventDefault();beginCup();};
+function totals(){return cup.names.map((_,i)=>cup.deck.reduce((sum,q)=>sum+(q.marked.has(i)?10:0),0));}
+function scoreTiles(){
+  const scores=totals(),q=cup.deck[cup.at];
+  $('scores').textContent='';
+  cup.names.forEach((team,i)=>{
+    const marked=q.marked.has(i);
+    const b=button('',()=>{
+      if(!q.seen||cup.final)return;
+      if(marked)q.marked.delete(i);else q.marked.add(i);
+      scoreTiles();$('scores').children[i].focus({preventScroll:true});
+    });
+    b.className='club';b.disabled=!q.seen||cup.final;b.setAttribute('aria-pressed',!cup.final&&marked);
+    for(const [tag,label] of [['strong',team],['span',scores[i]+' pts'],['small',cup.final?'Final score':!q.seen?'Team '+(i+1):marked?'✓ +10 · Undo':'Award +10']]){
+      const node=document.createElement(tag);node.textContent=label;b.appendChild(node);
+    }
+    $('scores').appendChild(b);
+  });
+  $('markAll').textContent=q.marked.size===cup.names.length?'Clear this note':'All correct';
+}
+function stopTimer(){clearInterval(roomTimer);roomTimer=null;}
+function paintClock(){
+  const seconds=Math.max(0,Math.ceil(cup.left/1000));
+  $('roomClock').textContent=cup.deck[cup.at].seen?'Mark answers':!cup.seconds?'Untimed':!seconds?'Time’s up':(cup.paused?'Paused · ':'')+seconds+' s';
+  $('roomClock').classList.toggle('red',!!cup.seconds&&seconds<=3&&!cup.deck[cup.at].seen);
+  $('hold').hidden=!cup.seconds||!seconds||cup.deck[cup.at].seen;
+  $('hold').textContent=cup.paused?'Resume timer':'Pause timer';
+}
+function tickCup(){
+  cup.left=Math.max(0,cup.until-performance.now());
+  if(!cup.left){
+    stopTimer();$('solution').textContent='Boards up!';
+    $('roomHint').textContent='Wait for the teacher to reveal the answer.';
+  }
+  paintClock();
+}
+function startTimer(){
+  stopTimer();cup.paused=false;cup.until=performance.now()+cup.left;
+  roomTimer=setInterval(tickCup,100);tickCup();
+}
+function holdClock(){
+  if(roomTimer===null)return;
+  tickCup();stopTimer();cup.paused=true;paintClock();
+}
+$('hold').onclick=()=>{if(cup.paused)startTimer();else holdClock();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)holdClock();});
+function showCard(index){
+  silence();stopTimer();
+  cup.at=index;cup.final=false;
+  const q=cup.deck[index],t=q.c==='treble';
+  $('podium').hidden=true;$('liveQuestion').hidden=false;
+  $('confirmAbandon').hidden=true;$('teacherTools').hidden=false;
+  $('previous').disabled=index===0;
+  $('roomNumber').textContent='Note '+(index+1)+' of '+cup.deck.length;
+  $('roomMeter').style.setProperty('--width',(100*(index+1)/cup.deck.length)+'%');
+  $('cup_clef').setAttribute('href',t?'#g':'#f');
+  $('cup_clef').setAttribute('transform',t?'translate(37 157.6) scale(.109 -.109)':'translate(37 154.3) scale(.109 -.109)');
+  $('cup_pitch').setAttribute('transform','translate(244 '+q.n.y+')');
+  $('cup_ledger').setAttribute('visibility',q.n.step===-2||q.n.step===10?'visible':'hidden');
+  $('cup_ledger').setAttribute('d','M213 '+q.n.y+'H275');
+  svgCopy.setAttribute('aria-label',q.c+' clef, '+(q.seen?q.n.name:'a semibreve')+' '+q.n.where);
+  $('turnTag').textContent=q.c+' clef';
+  $('solution').textContent=q.seen?q.n.name+(q.n.name==='C4'?' · Middle C':''):'Name this note';
+  $('roomHint').textContent=q.seen?'It sits '+q.n.where+'. Tap each correct team above.':'Write your answer. Hold up your board when your teacher asks.';
+  $('sayPitch').hidden=$('continue').hidden=$('markAll').hidden=!q.seen;
+  $('reveal').hidden=q.seen;
+  $('continue').textContent=index===cup.deck.length-1?'Show results →':'Next note →';
+  scoreTiles();
+  cup.left=cup.seconds*1000;cup.paused=false;
+  if(cup.seconds&&!q.seen)startTimer();else paintClock();
+}
+$('reveal').onclick=()=>{cup.deck[cup.at].seen=true;showCard(cup.at);};
+$('markAll').onclick=()=>{
+  const q=cup.deck[cup.at];
+  if(!q.seen)return;
+  q.marked=q.marked.size===cup.names.length?new Set():new Set(cup.names.map((_,i)=>i));
+  scoreTiles();
+};
+$('sayPitch').onclick=()=>{
+  const q=cup.deck[cup.at];if(q.seen)ring(q.i,q.c,true);
+};
+$('previous').onclick=()=>{if(cup.at>0)showCard(cup.at-1);};
+$('continue').onclick=()=>{
+  if(!cup.deck[cup.at].seen)return;
+  if(cup.at+1<cup.deck.length)showCard(cup.at+1);else finishCup();
+};
+function finishCup(){
+  stopTimer();silence();cup.final=true;scoreTiles();
+  $('liveQuestion').hidden=true;$('teacherTools').hidden=true;$('podium').hidden=false;
+  const scores=totals(),top=Math.max(...scores),winners=cup.names.filter((_,i)=>scores[i]===top);
+  $('winner').textContent=top===0?'Let’s try another round!':winners.length===1?winners[0]+' wins!':'Joint winners · '+winners.join(' & ');
+  $('rankings').textContent='';
+  cup.names.map((name,i)=>({name,value:scores[i],i})).sort((a,b)=>b.value-a.value).forEach(({name,value,i})=>{
+    const div=document.createElement('div'); div.className='club';div.dataset.team=i+1;div.textContent=name;
+    const pts=document.createElement('strong');pts.textContent=value+' pts';div.appendChild(pts);$('rankings').appendChild(div);
+  });
+  $('breakdown').textContent='';
+  const table=document.createElement('table');
+  function row(values,tag){
+    const tr=document.createElement('tr');
+    values.forEach(v=>{const cell=document.createElement(tag);cell.textContent=v;tr.appendChild(cell);});table.appendChild(tr);
+  }
+  row(['Note','Clef',...cup.names],'th');
+  cup.deck.forEach((q,j)=>row([(j+1)+'. '+q.n.name,q.c,...cup.names.map((_,i)=>q.marked.has(i)?'+10':'—')],'td'));
+  $('breakdown').appendChild(table);
+  $('breakdown').parentNode.open=false;
+  $('winner').focus({preventScroll:true});
+}
+$('fixLast').onclick=()=>showCard(cup.deck.length-1);
+$('rematch').onclick=beginCup;
+$('abandon').onclick=()=>{holdClock();$('confirmAbandon').hidden=false;$('keep').focus();};
+$('keep').onclick=()=>{$('confirmAbandon').hidden=true;};
+$('discard').onclick=$('newTeams').onclick=()=>{
+  stopTimer();silence();cup=null;$('match').hidden=true;$('setup').hidden=false;$('confirmAbandon').hidden=true;
+  window.scrollTo(0,0);
+};
 </script>
 </body></html>
