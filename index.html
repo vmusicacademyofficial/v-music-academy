@@ -381,7 +381,7 @@
       }
     }
 
-    @media (max-width: 1000px) {
+    @media (max-width: 1200px) {
       .navbar {
         min-height: 70px;
       }
@@ -509,7 +509,7 @@ a:focus-visible,button:focus-visible { outline:3px solid #0b76da; outline-offset
 .learning-heading {max-width:none;display:flex;justify-content:space-between;align-items:flex-end;text-align:left;gap:24px}
 .learning-heading p {max-width:650px;line-height:1.6}
 .coming {display:inline-flex;align-items:center;gap:8px;flex:none;background:#fff;border:1px solid #d7e5f0;color:#32536e;padding:8px 13px;border-radius:999px;font-size:.82rem;font-weight:800}
-.coming span {width:8px;height:8px;border-radius:50%;background:#e0a11b;flex:none}
+.coming span {width:8px;height:8px;border-radius:50%;background:#087455;flex:none}
 .learning-grid {gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .learning-card {--accent:#075fab;--tint:#e7f2ff;position:relative;scroll-margin-top:100px;padding:25px 24px 23px;min-width:0;border:1px solid #dce7f2;border-radius:20px;display:flex;flex-direction:column;box-shadow:0 4px 20px #173b5906}
 .learning-card.mint {--accent:#087455;--tint:#e0f7ed}
@@ -573,7 +573,7 @@ a:focus-visible,button:focus-visible { outline:3px solid #0b76da; outline-offset
 footer {padding:38px 0 20px}
 .footer-links {column-gap:22px;row-gap:12px}
 .footer-links a:hover {text-decoration:underline}
-@media(max-width:1000px) {.learning-card {padding:20px}.learning-grid {gap:14px}.teacher-box,.youtube-box{gap:28px;padding:35px}}
+@media(max-width:1200px) {.learning-card {padding:20px}.learning-grid {gap:14px}.teacher-box,.youtube-box{gap:28px;padding:35px}}
 @media(max-width:850px) {.learning-heading {align-items:flex-start;flex-direction:column;gap:16px}.learning-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-box,.youtube-box{grid-template-columns:1fr;gap:28px}.teacher-options{grid-template-columns:1fr 1fr}.about-box{grid-template-columns:1fr;gap:22px}.about-tagline{justify-content:flex-start}#games{padding:24px 7%;margin-block:16px 38px}#games svg{margin:0 0 8px;width:min(50%,190px)}}
 @media(max-width:580px) {.section{padding:48px 0}.learning-grid{grid-template-columns:1fr;gap:12px}.learning-card{padding:20px}.learning-icon{width:48px;height:48px;margin-bottom:14px}.learning-heading{margin-bottom:23px}.coming{font-size:.76rem}.teacher-box,.youtube-box{padding:24px 19px;gap:24px;border-radius:20px}.teacher-options{grid-template-columns:1fr}.youtube-section{padding-top:0}.channel-panel{padding:13px}.youtube-actions .btn{font-size:.86rem;padding:12px 14px}.hero{padding-top:38px}.about-tagline{font-size:1.65rem}.teacher-copy .btn{font-size:.88rem}.teacher-options a{padding:12px}}
 @media(prefers-reduced-motion:reduce){.btn,.teacher-options a,.channel-link{transition:none}}
@@ -584,7 +584,7 @@ footer {padding:38px 0 20px}
 
 .academy-logo{width:70px;height:70px;flex:0 0 70px;background-position:38.5% 52%;image-rendering:auto}
 .navbar{min-height:88px}
-@media(max-width:1000px){.navbar{min-height:78px}.nav-links{top:100%}.academy-logo{width:58px;height:58px;flex-basis:58px}}
+@media(max-width:1200px){.navbar{min-height:78px}.nav-links{top:100%}.academy-logo{width:58px;height:58px;flex-basis:58px}}
 @media(max-width:480px){.academy-logo{width:54px;height:54px;flex-basis:54px}.navbar{min-height:70px}}
 
 </style>
@@ -615,6 +615,7 @@ footer {padding:38px 0 20px}
       <a href="#home">Home</a>
       <a href="games/">Game Zone</a>
       <a href="#learning">Learning</a>
+      <a href="learning/music-theory/">Music Theory</a>
       <a href="#teachers">Teachers</a>
       <a href="#about">About</a>
       <a href="#youtube" class="nav-cta">YouTube lessons</a>
@@ -677,14 +678,15 @@ footer {padding:38px 0 20px}
   <div class="container">
     <div class="section-heading learning-heading">
       <div><h2>Explore the Learning Zone</h2><p>From your first note to your next exam, find the right resources for every stage of your musical journey.</p></div>
-      <span class="coming"><span></span> Resource library coming soon</span>
+      <span class="coming"><span></span> Music Theory library now open</span>
     </div>
     <div class="learning-grid">
       <article class="learning-card blue" id="resource-theory">
         <div class="learning-icon"><span aria-hidden="true">♬</span></div>
-        <h3>Music Theory & Notes</h3>
+        <h3>Music Theory &amp; Notes</h3>
         <p>Clear explanations and study notes for understanding the language of music.</p>
-        <ul class="topic-list" aria-label="Planned topics"><li>Notation</li><li>Scales & intervals</li><li>Chords</li></ul>
+        <ul class="topic-list" aria-label="Example topics"><li>Notation</li><li>Scales &amp; intervals</li><li>Chords</li></ul>
+        <a class="btn btn-primary" style="margin-top:18px;align-self:flex-start" href="learning/music-theory/">Explore Music Theory →</a>
       </article>
       <article class="learning-card mint" id="resource-practical">
         <div class="learning-icon"><span class="keys-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
@@ -700,9 +702,9 @@ footer {padding:38px 0 20px}
       </article>
       <article class="learning-card purple" id="resource-listening">
         <div class="learning-icon"><span class="headphone-icon" aria-hidden="true"></span></div>
-        <h3>Listening & Music History</h3>
-        <p>Develop a musical ear and discover instruments, composers and musical styles.</p>
-        <ul class="topic-list" aria-label="Planned topics"><li>Ear training</li><li>Instruments</li><li>Music history</li></ul>
+        <h3>Listening &amp; Ear Training</h3>
+        <p>Develop a musical ear through guided listening and sound recognition.</p>
+        <ul class="topic-list" aria-label="Planned topics"><li>Ear training</li><li>Listening activities</li><li>Sound recognition</li></ul>
       </article>
       <article class="learning-card rose" id="resource-teacher">
         <div class="learning-icon"><span class="board-icon" aria-hidden="true">Aa</span></div>
@@ -782,6 +784,7 @@ footer {padding:38px 0 20px}
         <a href="#home">Home</a>
         <a href="games/">Games</a>
         <a href="#learning">Learning</a>
+        <a href="learning/music-theory/">Music Theory</a>
         <a href="#teachers">Teachers</a>
         <a href="#about">About</a>
         <a href="#youtube">YouTube</a>
