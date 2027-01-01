@@ -130,6 +130,7 @@ header{min-height:88px}
 @media(max-width:600px){#lineup{grid-template-columns:1fr;gap:12px}.bill{position:relative;padding:0 16px}.bill h2{font-size:26px}.bill svg{position:absolute;right:-5px;top:5px;width:39%}.bill p{font-size:14px;margin-top:18px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0}.filters button{font-size:13px;padding:10px 2px}.filters b{font-size:11px;padding:1px 5px}#lineup article{padding:16px}#lineup h3{margin:10px 0 6px}#soon{padding:20px 0}.soon-top span{width:36px;height:36px;line-height:36px;font-size:20px}.peek{font-size:14px}}
 .soon-top span{display:grid;place-items:center}.soon-top svg{max-width:75%}
 </style><script src="../academy.js"></script>
+<script async src="../academy-piano-v1.js"></script>
 <link rel="stylesheet" href="../academy.css?v=74f53e3">
 <link rel="stylesheet" href="../games-dark.css">
 </head>
@@ -230,6 +231,7 @@ function flash(n){
   pad.classList.add('lit');
   setTimeout(()=>pad.classList.remove('lit'),360);
   if(!audio || muted) return;
+  if(window.academyPiano?.play(audio,[60,64,67][n],audio.currentTime,.4))return;
   const t=audio.currentTime, tone=audio.createOscillator(), envelope=audio.createGain();
   tone.frequency.value=[261.625565,329.627557,391.995436][n];
   envelope.gain.setValueAtTime(0,t);
@@ -291,4 +293,5 @@ pads.forEach((pad,n)=>pad.onclick=()=>{
     else state('passed','You got it! One more note next time.','Next round →');
   }else message.textContent=position+' of '+sequence.length+' correct. Keep going!';
 });
-</script></body></html>
+</script><style>@media print{.piano-credit{display:none}}</style><div style="text-align:center;font:12px/1.5 system-ui;color:#47617b;background:#eff7ff;padding:6px 12px" class="piano-credit"><a style="color:inherit;text-decoration:underline" href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Tone.js samples trimmed, levelled and tuned</div>
+</body></html>
