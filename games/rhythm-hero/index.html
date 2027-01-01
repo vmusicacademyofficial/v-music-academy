@@ -400,6 +400,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
 
 -->
 <script src="../../academy.js"></script>
+<script async src="../../academy-piano-v1.js"></script>
 <link rel="stylesheet" href="../../academy.css?v=74f53e3">
 <link rel="stylesheet" href="../../rhythm-hero-dark.css">
 </head>
@@ -594,6 +595,10 @@ function click(t,level){ // distinct bar, beat and subdivision sounds
 }
 function learnTone(start,seconds,voice){
  const piano=voice==='piano';
+ if(piano){
+   const sample=window.academyPiano?.play(ctx,64,start,seconds);
+   if(sample){nodes.push(sample);sample.onended=()=>{nodes=nodes.filter(n=>n!==sample)};return}
+ }
  const partials=piano?[1,.49,.21,.135,.08,.04]:[1,.08,.31,.04,.12,.018,.04];
  partials.forEach((weight,i)=>{
    const o=ctx.createOscillator(),g=ctx.createGain(),peak=weight*.16;
@@ -1187,4 +1192,5 @@ window.addEventListener('pagehide',()=>{if(mode==='studio')clear21();});
  $('restart25').onclick=()=>{at=hits=0;miss=[];$('work25').hidden=false;$('done25').hidden=true;generate()};
  $('progress25').onclick=()=>switchMode('awards');generate();
 })();
-</script></body></html>
+</script><style>@media print{.piano-credit{display:none}}</style><div style="text-align:center;font:12px/1.5 system-ui;color:#47617b;background:#eff7ff;padding:6px 12px" class="piano-credit"><a style="color:inherit;text-decoration:underline" href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Tone.js samples trimmed, levelled and tuned</div>
+</body></html>
