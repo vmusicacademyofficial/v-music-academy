@@ -39,3 +39,112 @@ header .vma-mode:focus-visible,#learn-toggle:focus-visible{outline:3px solid #41
  .vma-game header .back{font-size:11px;padding:6px}
 }
 @media print{html[data-theme]{color-scheme:light}}
+
+/* Learning pages and games share the homepage motion without moving live instruments. */
+@keyframes vma-enter {
+  from { opacity:0; translate:0 12px }
+}
+@keyframes vma-reveal {
+  from { opacity:0; translate:0 -5px }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html:not(.vma-home) :is(.hero,.lesson-menu,.vma-game .title,.vma-game .top > h1) {
+    animation:vma-enter .42s ease-out backwards;
+  }
+  html:not(.vma-home) :is(.hero-aside,.hero-panel,.hero-visual) {
+    animation:vma-enter .36s .08s ease-out backwards;
+  }
+  html:not(.vma-home) header nav a {
+    position:relative;
+    text-decoration:none;
+    transition:color .2s,background-color .2s,scale .16s;
+  }
+  html:not(.vma-home) header nav a::after {
+    content:"";
+    position:absolute;
+    inset:auto 8% 0;
+    height:2px;
+    border-radius:3px;
+    background:currentColor;
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .22s ease-out;
+    pointer-events:none;
+  }
+  html:not(.vma-home) header nav a:is(:focus-visible,:hover)::after { transform:scaleX(1) }
+
+  /* Only lift panels that contain an action. */
+  :is(.vma-hub .card,.vma-hub .path,.vma-teachers .resource,.vma-teachers .category,.vma-theory .category,.vma-games .game-card) {
+    transition:translate .22s,transform .22s,scale .16s,box-shadow .22s,border-color .22s,background-color .2s;
+  }
+  :is(.vma-teachers,.vma-hub,.vma-theory) :is(.symbol,.instrument-icon) {
+    transition:rotate .25s,scale .25s;
+  }
+  :is(.topic-row,.side-links a,.hero-panel a,.theory-result,.lesson-pagination a) {
+    transition:translate .2s,background-color .2s,border-color .2s;
+  }
+  :is(.hero-actions a,.related-links a,.filter-buttons button,.filters button,.text-btn,
+      .lesson-menu a,.lesson-btn,.answer-btn,.theory-more,.history-timeline a,
+      .vma-game .switch button,.vma-game .tab,.vma-game nav button) {
+    transition:translate .2s,scale .15s,box-shadow .2s,background-color .2s,border-color .2s,color .2s;
+  }
+  :is(.hero-actions a,.related-links a,.filter-buttons button,.filters button,.text-btn,
+      .lesson-menu a,.lesson-btn,.answer-btn,.theory-more,.history-timeline a,
+      .vma-game .switch button,.vma-game .tab,.vma-game nav button,
+      .vma-teachers .category,.vma-theory .category,html:not(.vma-home) header nav a):not(:disabled):active {
+    scale:.96;
+    translate:0 1px;
+  }
+  html:not(.vma-home) dialog[open] { animation:vma-enter .23s ease-out }
+  html:not(.vma-home) dialog[open]::backdrop { animation:vma-dim .2s ease-out }
+  @keyframes vma-dim { from { opacity:0 } }
+
+  /* Retain native keyboard controls and the existing card arrows. */
+  .vma-hub .card summary span[aria-hidden] { transition:transform .24s ease }
+  html:not(.vma-home) details:not(.vma-hub .card details) > summary {
+    list-style:none;
+    cursor:pointer;
+  }
+  html:not(.vma-home) details:not(.vma-hub .card details) > summary::-webkit-details-marker { display:none }
+  html:not(.vma-home) details:not(.vma-hub .card details) > summary::before {
+    content:"";
+    display:inline-block;
+    width:.43em;
+    height:.43em;
+    margin:0 .68em .14em .16em;
+    border:solid currentColor;
+    border-width:0 2px 2px 0;
+    rotate:-45deg;
+    transition:rotate .22s;
+  }
+  html:not(.vma-home) details[open]:not(.vma-hub .card details) > summary::before { rotate:45deg }
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    html:not(.vma-home) details::details-content {
+      interpolate-size:allow-keywords;
+      overflow:clip;
+      block-size:0;
+      opacity:0;
+      transition:block-size .25s ease,opacity .2s,content-visibility .25s allow-discrete;
+    }
+    html:not(.vma-home) details[open]::details-content { block-size:auto; opacity:1 }
+  }
+  @supports not ((interpolate-size:allow-keywords) and selector(details::details-content)) {
+    html:not(.vma-home) details[open] > :not(summary) { animation:vma-reveal .2s ease-out }
+  }
+  .vma-theory .theory-results:not([hidden]) { animation:vma-reveal .2s ease-out }
+}
+@media screen and (prefers-reduced-motion:no-preference) and (hover:hover) {
+  :is(.vma-hub .card,.vma-hub .path,.vma-teachers .resource,.vma-teachers .category,.vma-games .game-card):is(:hover,:focus-within) {
+    translate:0 -4px;
+    box-shadow:0 14px 30px #0a254521;
+    border-color:var(--primary,#5da7df);
+  }
+  :is(.vma-hub .card,.vma-teachers .category,.vma-theory .category):is(:hover,:focus-within) :is(.instrument-icon,.symbol) {
+    rotate:-7deg;
+    scale:1.07;
+  }
+  :is(.topic-row,.side-links a,.hero-panel a,.theory-result):is(:hover,:focus-visible) { translate:3px 0 }
+  :is(.hero-actions a,.related-links a,.filter-buttons button,.filters button,.text-btn,
+      .lesson-menu a,.lesson-btn,.answer-btn,.theory-more,.history-timeline a,
+      .vma-game .switch button,.vma-game .tab,.vma-game nav button):hover:not(:disabled,:active) { translate:0 -2px }
+}
