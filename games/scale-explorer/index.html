@@ -254,6 +254,7 @@ nav button{padding:10px 8px}
 @media(max-width:820px){nav #openM{grid-column:auto}}
 @media(max-width:480px){#tabsM button:nth-child(-n+2){font-size:13px}}
 </style><script src="../../academy.js"></script>
+<script async src="../../academy-piano-v1.js"></script>
 <link rel="stylesheet" href="../../academy.css?v=74f53e3">
 <link rel="stylesheet" href="../../scale-explorer-dark.css">
 
@@ -437,7 +438,9 @@ async function ready(){
  if(ctx.state!=='running')await ctx.resume();
  if(ctx.state!=='running')throw Error();
 }
-function sound(m,start,len){
+function sound(m,start,len,velocity=96){
+ const pianoVoice=window.academyPiano?.play(ctx,m,start,len,ctx.destination,velocity);
+ if(pianoVoice){voices.push(pianoVoice);pianoVoice.onended=()=>{voices=voices.filter(v=>v!==pianoVoice)};return}
  [1,.37,.14,.08].forEach((vol,i)=>{
  let o=ctx.createOscillator(),g=ctx.createGain(),a=g.gain;
  o.frequency.value=440*Math.pow(2,(m-69)/12)*(i+1);
@@ -1045,12 +1048,12 @@ function updateM(){
  b.innerHTML='<span>'+(v?v.n:b.classList.contains('black')?'':pitchName(m).slice(0,-1))+'</span>'
  }
 }
-function hit(m,external){
+function hit(m,external,velocity=96){
  if(!active||(tab!==0&&tab!==4)||demo||document.hidden||tab===4&&qIndex===5)return;
  let actual=external?m:m+shift;
  if(external)txt('statusM','Received '+pitchName(m)+' · MIDI '+m);
- if(ctx&&ctx.state==='running')sound(actual,ctx.currentTime,.48);
- else {let id=ticket;ready().then(()=>{if(id===ticket)sound(actual,ctx.currentTime,.48)}).catch(()=>txt('statusM','Audio unavailable. Visual practice is active.'))}
+ if(ctx&&ctx.state==='running')sound(actual,ctx.currentTime,.48,velocity);
+ else {let id=ticket;ready().then(()=>{if(id===ticket)sound(actual,ctx.currentTime,.48,velocity)}).catch(()=>txt('statusM','Audio unavailable. Visual practice is active.'))}
  if(step===seq.length)return;
  if(!step&&external&&(m-seq[0].m)%12===0){let delta=m-seq[0].m;if(seq.some(o=>o.m+delta>127||o.m+delta<0)){txt('msgM','Choose a different octave so the full scale fits.');return}shift=delta}
  if(tab===4)return testHit(actual);
@@ -1092,7 +1095,7 @@ function disconnect(){
 function listenPort(){
  detach();port=access.inputs.get(ports.value);
  if(!port){txt('statusM','Waiting for a MIDI keyboard. Check your USB connection.');return}
- port.onmidimessage=e=>{let [s,m,v]=e.data;if((s&240)===144&&v>0)hit(m,true)};
+ port.onmidimessage=e=>{let [s,m,v]=e.data;if((s&240)===144&&v>0)hit(m,true,v)};
  txt('statusM','Connected · '+(port.name||'MIDI keyboard')+' · Press a key.')
 }
 function refresh(){
@@ -1197,4 +1200,5 @@ function suspend(){if(active){cancelM();if(!tab)updateM()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});window.addEventListener('pagehide',()=>{suspend();disconnect()});
 $('openM').click()
 })();
-</script></html>
+</script><style>@media print{.piano-credit{display:none}}</style><div style="text-align:center;font:12px/1.5 system-ui;color:#47617b;background:#eff7ff;padding:6px 12px" class="piano-credit"><a style="color:inherit;text-decoration:underline" href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Tone.js samples trimmed, levelled and tuned</div>
+</body></html>
