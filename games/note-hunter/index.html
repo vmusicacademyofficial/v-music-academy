@@ -300,6 +300,7 @@ body.teaching .wrap{width:min(94%,1210px)}
 
 </style>
 <script src="../../academy.js"></script>
+<script async src="../../academy-piano-v1.js"></script>
 <link rel="stylesheet" href="../../academy.css?v=74f53e3">
 <link rel="stylesheet" href="../../note-hunter-dark.css">
 </head>
@@ -503,6 +504,7 @@ function ring(i,pitchClef=clef,manual=false){
     const bus=context.createGain();
     activeTone=bus;
     bus.connect(context.destination);
+    if(window.academyPiano?.play(context,midiOf(pitchClef,i),now,2.25,bus))return;
     const hz=440*Math.pow(2,(midiOf(pitchClef,i)-69)/12);
     // A short hammer attack with faster decay in the upper partials.
     [1,.48,.23,.13,.07,.035].forEach((strength,k)=>{
@@ -1326,4 +1328,5 @@ $('saveImage').onclick=()=>{
 };
 $('printPaper').onclick=()=>window.print();
 </script>
+<style>@media print{.piano-credit{display:none}}</style><div style="text-align:center;font:12px/1.5 system-ui;color:#47617b;background:#eff7ff;padding:6px 12px" class="piano-credit"><a style="color:inherit;text-decoration:underline" href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Tone.js samples trimmed, levelled and tuned</div>
 </body></html>
