@@ -693,6 +693,7 @@ html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-vis
 
 </style>
 <script src="academy.js"></script>
+<script async src="academy-piano-v1.js"></script>
 <link rel="stylesheet" href="academy.css">
 <link rel="stylesheet" href="home.css">
 <style>
@@ -1023,17 +1024,22 @@ html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-vis
   function strike(id, button) {
     release(id);
     try {
-      sound ||= new (window.AudioContext || window.webkitAudioContext)();
+      if(!sound)sound = new (window.AudioContext || window.webkitAudioContext)();
       if (sound.state === "suspended") sound.resume().catch(()=>pitch.textContent="Enable audio");
-      const osc = sound.createOscillator(), volume = sound.createGain();
+      const volume = sound.createGain();
       const t = sound.currentTime;
+      volume.connect(sound.destination);
+      let osc=window.academyPiano?.play(sound,60+Number(button.dataset.step),t,3.1,volume);
+      if(!osc){
+      osc = sound.createOscillator();
       osc.type = "triangle";
       osc.frequency.value = 261.625565 * 2 ** (Number(button.dataset.step)/12);
       volume.gain.setValueAtTime(0,t);
       volume.gain.linearRampToValueAtTime(.17,t+.008);
       volume.gain.exponentialRampToValueAtTime(.0001,t+3);
-      osc.connect(volume); volume.connect(sound.destination);
+      osc.connect(volume);
       osc.start(); osc.stop(t+3.2);
+      }
       const voice = {button,osc,volume};
       voices.set(id,voice);
       osc.onended = () => {
@@ -1147,6 +1153,7 @@ html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-vis
   });
 })();
 </script>
+<style>@media print{.piano-credit{display:none}}</style><div style="text-align:center;font:12px/1.5 system-ui;color:#47617b;background:#eff7ff;padding:6px 12px" class="piano-credit"><a style="color:inherit;text-decoration:underline" href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Tone.js samples trimmed, levelled and tuned</div>
 </body>
 </html>
 
