@@ -1,0 +1,41 @@
+:root{color-scheme:light;--mode-bg:#edf6ff;--mode-fg:#165bb0;--mode-border:#cadef3}
+:root[data-theme=dark]{color-scheme:dark;--mode-bg:#223956;--mode-fg:#ffd36b;--mode-border:#405875}
+header button.vma-mode{display:grid;place-items:center;border:1px solid var(--mode-border);background:var(--mode-bg);color:var(--mode-fg);width:42px;height:42px;min-height:0;min-width:0;flex:none;border-radius:50%;padding:0;cursor:pointer;box-shadow:none;transition:background .25s,color .25s,scale .18s}
+header .vma-mode svg{display:block;width:23px;height:23px}
+.vma-mode :is(.sun,.moon){transform-origin:center;transition:transform .44s cubic-bezier(.2,.85,.28,1.25),opacity .24s}
+[data-theme=dark] .vma-mode .moon,[data-theme=light] .vma-mode .sun{transform:rotate(-115deg) scale(.15);opacity:0}
+header .vma-mode:focus-visible,#learn-toggle:focus-visible{outline:3px solid #419aeb;outline-offset:3px}
+@media(max-width:480px){header button.vma-mode{width:36px;height:36px}}
+@media(max-width:740px){
+ .vma-theory .header-inner,.vma-teachers .nav,html.vma-games header.wrap{position:relative}
+ :is(.vma-theory,.vma-teachers,.vma-games) header .vma-mode{position:absolute;right:0;top:12px}
+ :is(.vma-theory,.vma-teachers,.vma-games) header .brand{max-width:calc(100% - 46px)}
+ .vma-game header .back{padding:8px;font-size:12px}
+ .vma-game header .brand{font-size:14px;gap:5px}
+ .vma-game header .brand small{display:none}
+ .vma-game header .wrap,.vma-game header{gap:5px;flex-wrap:wrap}
+}
+@media(hover:hover){
+ header .vma-mode:hover{scale:1.08}
+ :is(.btn,.nav-cta,.play-button,.teacher-options a,.channel-link,.tool-button,.primary,.practice-btn,.back):hover{translate:0 -2px}
+ .learning-card:hover,.learning-card:focus-within{translate:0 -5px;box-shadow:0 16px 34px #123b6820;border-color:var(--accent)}
+ .learning-card:hover .learning-icon{transform:rotate(-7deg) scale(1.07)}
+}
+:is(.btn,.nav-cta,.play-button,.teacher-options a,.channel-link,.tool-button,.primary,.practice-btn,.back,.learning-card,.learning-icon){transition:translate .22s,scale .18s,transform .25s,box-shadow .22s,border-color .22s,background-color .2s}
+:is(.btn,.nav-cta,.play-button,.tool-button,.primary,.practice-btn,.back,header button):active{scale:.95;translate:0 1px}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:0s!important;animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+@media print{header .vma-mode{display:none}}
+.vma-theory .header-inner nav{margin-left:auto}
+@media(max-width:740px){
+ .vma-theory .header-inner nav{margin-left:0}
+ .vma-teachers .nav,.vma-games header.wrap{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:6px;padding-block:9px}
+ .vma-teachers .navlinks a:nth-child(2){display:inline}
+ .vma-games header nav{flex-wrap:wrap}
+}
+@media(max-width:355px){
+ .vma-game header .brand{max-width:50%}
+ .vma-game header .back{font-size:11px;padding:6px}
+}
+@media print{html[data-theme]{color-scheme:light}}

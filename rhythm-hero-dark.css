@@ -1,0 +1,97 @@
+@media screen {
+html[data-theme=dark] { --navy:#e7f0fb;--muted:#bdd0e4;--pale:#101b2a;--panel:#192b42;--line:#38536f;--text:#c0d2e7 }
+:where(html[data-theme=dark]) body {background-color:#101b2a;color:#e7f0fb}
+/* index */
+html[data-theme=dark] {--ink:#e7f0fb;--muted:#c0d2e7;--purple:#c0d2e7;--sky:#1d3749;--green:#93fbdb;--red:#c0d2e7;--line:#38536f}
+:where(html[data-theme=dark]) body {background:#1c2f46}
+:where(html[data-theme=dark]) header {background:#192b42}
+:where(html[data-theme=dark]) .brand small {color:#93c8fb}
+:where(html[data-theme=dark]) .back {background:#1d3448;color:#93c9fb}
+
+:where(html[data-theme=dark]) .tab {background:#192b42}
+:where(html[data-theme=dark]) .tab:hover:not([aria-pressed=true]) {background:#1d3348}
+:where(html[data-theme=dark]) .card {background:#192b42}
+:where(html[data-theme=dark]) .pill {color:#93c8fb;background:#1d354a}
+:where(html[data-theme=dark]) .panel {background:#1c2f46;border:1px solid #38536f}
+:where(html[data-theme=dark]) .label {color:#93c2fb}
+:where(html[data-theme=dark]) .pick {background:#192b42}
+:where(html[data-theme=dark]) .pick[aria-pressed=true] {background:#1d334a}
+:where(html[data-theme=dark]) .toggle button {background:#1d314a}
+:where(html[data-theme=dark]) .secondary {background:#1d3349;color:#93c5fb}
+:where(html[data-theme=dark]) .status {color:#c0d2e7}
+:where(html[data-theme=dark]) .unit {background:#1f374e}
+:where(html[data-theme=dark]) .unit.active {background:#604b26}
+:where(html[data-theme=dark]) .learn-info p {color:#c0d2e7}
+:where(html[data-theme=dark]) .stat {background:#1d3449}
+:where(html[data-theme=dark]) .stat span {color:#c0d2e7}
+:where(html[data-theme=dark]) .progress {background:#1f344d}
+:where(html[data-theme=dark]) .answer {border:1.5px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) .answer:hover:not(:disabled) {background:#1d3349}
+:where(html[data-theme=dark]) .answer.good {background:#1e4a37;color:#93fbd2}
+:where(html[data-theme=dark]) .answer.bad {background:#4b1e24;color:#fb93a8}
+:where(html[data-theme=dark]) .feedback {background:#1d3048}
+:where(html[data-theme=dark]) .feedback.good {color:#93fbd8;background:#1d4933}
+:where(html[data-theme=dark]) .feedback.bad {color:#fb93a5;background:#4a1d25}
+:where(html[data-theme=dark]) .result .big {color:#93c2fb}
+:where(html[data-theme=dark]) .beat {background:#1e334b;color:#c0d2e7;border:2px solid #38536f}
+:where(html[data-theme=dark]) .beat.downbeat {color:#c0d2e7}
+:where(html[data-theme=dark]) .beat.active {background:#5b4a24;color:#e7f0fb}
+:where(html[data-theme=dark]) .tap {border:6px solid #38536f}
+:where(html[data-theme=dark]) .tempo {background:#1d3249}
+:where(html[data-theme=dark]) .tempo select {border:1px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) .listen-box {background:#1d3048}
+:where(html[data-theme=dark]) .pulse-bars i {background:#284165}
+:where(html[data-theme=dark]) footer {color:#c0d2e7}
+:where(html[data-theme=dark]) body {background:radial-gradient(ellipse at top,#1e3e4b 0,#1c3447 48%,#1c2a46 88%)}
+:where(html[data-theme=dark]) .hero, :where(html[data-theme=dark]) .challenge-mode .hero {color:#e7f0fb}
+:where(html[data-theme=dark]) .hero h1 span {color:#93c2fb}
+:where(html[data-theme=dark]) .hero h1:after {background:#192b42;border:1px solid #38536f;color:#93c0fb}
+:where(html[data-theme=dark]) .tabs {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) #learn .panel {background:#1d3248}
+:where(html[data-theme=dark]) .pick[aria-pressed=true] {background:#192b42;color:#93c2fb}
+:where(html[data-theme=dark]) #learnNotation {background:linear-gradient(135deg,#192b42,#1d2348);color:#e7f0fb}
+:where(html[data-theme=dark]) .counts span {background:#1d3048;color:#c0d2e7;border-left:3px solid #38536f}
+:where(html[data-theme=dark]) .counts .used {color:#93befb;background:#1e324b}
+:where(html[data-theme=dark]) .counts .active {background:#544722;color:#fbd493}
+:where(html[data-theme=dark]) .unit.active {background:#604d26}
+:where(html[data-theme=dark]) #voice {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .duet {background:#1d2d49}
+:where(html[data-theme=dark]) .rack label {color:#c0d2e7}
+:where(html[data-theme=dark]) .rack select {background:#1c2e45;border:1px solid #38536f}
+:where(html[data-theme=dark]) .slot.on {background:#234557;color:#e7f0fb}
+:where(html[data-theme=dark]) .slot.hit {background:#245a46;color:#e7f0fb}
+:where(html[data-theme=dark]) .slot.missed {background:#5c252d;color:#e7f0fb}
+:where(html[data-theme=dark]) .lower21 p {color:#c0d2e7}
+:where(html[data-theme=dark]) #pad {border:5px solid #38536f}
+:where(html[data-theme=dark]) #points21 {color:#93c2fb}
+:where(html[data-theme=dark]) #builder select {background:#1c3146;border:1px solid #38536f}
+:where(html[data-theme=dark]) #pulse22>div {border-left:2px solid #38536f}
+:where(html[data-theme=dark]) #pulse22 .lit22 {background:#554822;color:#e7f0fb!important}
+:where(html[data-theme=dark]) #bar22 div {background:#234757;color:#e7f0fb}
+:where(html[data-theme=dark]) #bar22 .silence {background:#322154}
+:where(html[data-theme=dark]) #bar22 .active22 {background:#554822}
+:where(html[data-theme=dark]) .msg22 {color:#93c7fb}
+:where(html[data-theme=dark]) #bank22 button {background:#1d3548;border:1px solid #38536f;color:#e7f0fb}
+:where(html[data-theme=dark]) #bank22 button.silence {background:#281d49;border-color:#38536f;color:#c0d2e7}
+:where(html[data-theme=dark]) #info22 {color:#c0d2e7}
+:where(html[data-theme=dark]) #names23 input {color:#e7f0fb}
+:where(html[data-theme=dark]) #opts23 button {border:2px solid #38536f;background:#1c2e46;color:#e7f0fb}
+:where(html[data-theme=dark]) #opts23 button:enabled:hover {background:#1e3a4c}
+:where(html[data-theme=dark]) #opts23 button.right23 {background:#1e4b35}
+:where(html[data-theme=dark]) #opts23 button.wrong23 {background:#4d1f28}
+:where(html[data-theme=dark]) #confirm23 {background:#483e1d}
+:where(html[data-theme=dark]) #pips24 i.got {background:#584823}
+:where(html[data-theme=dark]) #open24 {background:#544622;color:#e7f0fb}
+:where(html[data-theme=dark]) #cards24 button {background:#1c2e45;border:1px solid #38536f;color:#e7f0fb}
+:where(html[data-theme=dark]) #cards24 button.got {background:#192b42;border-color:#38536f}
+:where(html[data-theme=dark]) #cards24 small, :where(html[data-theme=dark]) #cards24 em {color:#c0d2e7}
+:where(html[data-theme=dark]) #cards24 em {color:#93c3fb}
+:where(html[data-theme=dark]) #local24 {color:#c0d2e7}
+:where(html[data-theme=dark]) #confirm24 {background:#483b1d}
+:where(html[data-theme=dark]) #name24 {border:1px solid #38536f}
+:where(html[data-theme=dark]) #paper24 {background:linear-gradient(135deg,#1d3949,#192b42 35%,#192b42 65%,#1d3949);color:#e7f0fb}
+:where(html[data-theme=dark]) #paper24 h3 {color:#93cdfb}
+:where(html[data-theme=dark]) #earned24 span {border:1px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) header {background:#142338}
+:where(html[data-theme=dark]) :is(input,select,textarea)::placeholder {color:#b2c8df}
+}

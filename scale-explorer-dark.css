@@ -1,0 +1,92 @@
+@media screen {
+html[data-theme=dark] { --navy:#e7f0fb;--muted:#bdd0e4;--pale:#101b2a;--panel:#192b42;--line:#38536f;--text:#c0d2e7 }
+:where(html[data-theme=dark]) body {background-color:#101b2a;color:#e7f0fb}
+/* index */
+:where(html[data-theme=dark]) body {background:linear-gradient(120deg,#1d3948,#1c3645 58%,#1d4946);color:#e7f0fb}
+:where(html[data-theme=dark]) header {background:#192b42;border-bottom:1px solid #38536f}
+:where(html[data-theme=dark]) .brand small {color:#93ccfb}
+:where(html[data-theme=dark]) button, :where(html[data-theme=dark]) select, :where(html[data-theme=dark]) .back {background:#1d3248}
+:where(html[data-theme=dark]) h1 span {color:#93c8fb}
+:where(html[data-theme=dark]) h1 small {background:#192b42;color:#93c9fb}
+:where(html[data-theme=dark]) nav {background:#192b42}
+:where(html[data-theme=dark]) article {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) label {color:#c0d2e7}
+:where(html[data-theme=dark]) select {background:#1c2f46;color:#e7f0fb;border:1px solid #38536f}
+:where(html[data-theme=dark]) .info {border-top:1px solid #38536f}
+:where(html[data-theme=dark]) #sig {color:#93fbf4;background:#1d483d}
+:where(html[data-theme=dark]) #score .focus {color:#93c7fb}
+:where(html[data-theme=dark]) .steps button {background:#1d3948;color:#93cffb}
+:where(html[data-theme=dark]) .steps button.root {color:#93fbf1;background:#1f4d3f}
+:where(html[data-theme=dark]) .steps span {color:#93cafb}
+:where(html[data-theme=dark]) .steps span.s {color:#fbc193}
+:where(html[data-theme=dark]) .steps span.a {color:#c0d2e7}
+:where(html[data-theme=dark]) #explain {color:#c0d2e7}
+:where(html[data-theme=dark]) #foot {color:#c0d2e7}
+:where(html[data-theme=dark]) #modes {background:#1d3248}
+:where(html[data-theme=dark]) #points {color:#93fbdb;background:#1d4939}
+:where(html[data-theme=dark]) #track button, :where(html[data-theme=dark]) #tiles button {border:1px solid #38536f;background:#1c3146}
+:where(html[data-theme=dark]) #track small, :where(html[data-theme=dark]) #tiles small {color:#c0d2e7}
+:where(html[data-theme=dark]) #track .target {background:#1d364a;color:#93c6fb}
+:where(html[data-theme=dark]) #track .hit {background:#1d4a3b;border-color:#38536f;color:#93fbe6}
+:where(html[data-theme=dark]) #track .selectable, :where(html[data-theme=dark]) #tiles button {background:#192b42;border:2px solid #38536f}
+:where(html[data-theme=dark]) #track .selectable:hover, :where(html[data-theme=dark]) #tiles button:hover {background:#1e384b}
+:where(html[data-theme=dark]) #track .miss {background:#4b1e27}
+:where(html[data-theme=dark]) #feedback.bad {color:#fb93a7}
+:where(html[data-theme=dark]) #feedback.good {color:#93fbe4}
+:where(html[data-theme=dark]) #piano .pressed {background:#265f50;color:#e7f0fb}
+:where(html[data-theme=dark]) #piano .mistake {background:#642833;color:#e7f0fb}
+:where(html[data-theme=dark]) .bottom {color:#c0d2e7}
+:where(html[data-theme=dark]) .legend {color:#c0d2e7}
+:where(html[data-theme=dark]) #detail {background:#1c3147;border:1px solid #38536f}
+:where(html[data-theme=dark]) #cfCount {color:#93fbeb}
+:where(html[data-theme=dark]) #cfStaff, :where(html[data-theme=dark]) #qImage {color:#e7f0fb;background:#192b42}
+:where(html[data-theme=dark]) #spell {color:#c0d2e7;background:#2a1e4c}
+:where(html[data-theme=dark]) #related button {background:#1e344c;color:#93c4fb}
+:where(html[data-theme=dark]) #related button:last-child {background:#1e4b3e;color:#93fbec}
+:where(html[data-theme=dark]) #cfText {color:#c0d2e7}
+:where(html[data-theme=dark]) #cfOrder span {background:#192b42;color:#c0d2e7}
+:where(html[data-theme=dark]) #cfQuiz {background:#1c3147}
+:where(html[data-theme=dark]) #optionsCF button {background:#192b42;border:2px solid #38536f}
+:where(html[data-theme=dark]) #optionsCF .yes {background:#1f4d3e}
+:where(html[data-theme=dark]) #optionsCF .no {background:#4d221f}
+:where(html[data-theme=dark]) #earModes {background:#1d3248}
+:where(html[data-theme=dark]) #earModes button {color:#c0d2e7}
+:where(html[data-theme=dark]) #rail i {background:#1e344c}
+:where(html[data-theme=dark]) #earPoints {color:#93fbe9}
+:where(html[data-theme=dark]) #beats .now {background:#554722;color:#e7f0fb}
+:where(html[data-theme=dark]) #beats .reveal {background:#23584e;color:#e7f0fb}
+:where(html[data-theme=dark]) #earPanel button {background:#22544b;color:#e7f0fb}
+:where(html[data-theme=dark]) #earPanel #reference {background:#1e324b}
+:where(html[data-theme=dark]) #responses button {border:2px solid #38536f;background:#192b42;color:#e7f0fb}
+:where(html[data-theme=dark]) #responses button.right {color:#93fbe9;background:#1e4a3c}
+:where(html[data-theme=dark]) #responses button.wrong {color:#fb93ad;background:#4d1f2e}
+:where(html[data-theme=dark]) #echoKeys .flash {background:#255d50;color:#e7f0fb}
+:where(html[data-theme=dark]) #echoKeys .error {background:#5c252e}
+:where(html[data-theme=dark]) #beats .now.reveal {background:#554722}
+:where(html[data-theme=dark]) #echoKeys .black.in span {color:#e7f0fb}
+:where(html[data-theme=dark]) #beats .corrected:not(.now) {background:#503e20;color:#e7f0fb}
+:where(html[data-theme=dark]) #families {background:#1d3248}
+:where(html[data-theme=dark]) #playW {background:#23584e;color:#e7f0fb}
+:where(html[data-theme=dark]) #trail button {background:#1d3449;color:#e7f0fb}
+:where(html[data-theme=dark]) #trail button:first-of-type, :where(html[data-theme=dark]) #trail button:last-of-type {background:#22574e}
+:where(html[data-theme=dark]) #trail button.lit, :where(html[data-theme=dark]) #pianoW .lit {background:#594824;color:#e7f0fb}
+:where(html[data-theme=dark]) #choicesW button {background:#1d3049;color:#e7f0fb}
+:where(html[data-theme=dark]) #choicesW .yes {background:#215243;color:#e7f0fb}
+:where(html[data-theme=dark]) #choicesW .no {background:#4f1f23;color:#fb93bd}
+:where(html[data-theme=dark]) #openM {background:#1d4941;color:#93fbef}
+:where(html[data-theme=dark]) #tabsM {background:#1d3248}
+:where(html[data-theme=dark]) #teacherM[aria-pressed=false], :where(html[data-theme=dark]) #resetM {background:#1d3149;color:#e7f0fb}
+:where(html[data-theme=dark]) #demoM {background:#215347;color:#e7f0fb}
+:where(html[data-theme=dark]) #stripM .played {background:#23574b;color:#e7f0fb}
+:where(html[data-theme=dark]) #stripM .next, :where(html[data-theme=dark]) #keysM .next {background:#544622;color:#e7f0fb}
+:where(html[data-theme=dark]) #stripM .sounding, :where(html[data-theme=dark]) #keysM .sounding {background:#295267;color:#e7f0fb}
+:where(html[data-theme=dark]) #boardM div, :where(html[data-theme=dark]) #medalsM div {background:#1d3148}
+:where(html[data-theme=dark]) #boardM .turn {background:#524421}
+:where(html[data-theme=dark]) #medalsM .earned {background:#1e4c40}
+:where(html[data-theme=dark]) #master #optsM button[aria-pressed] {background:#1c3146;color:#e7f0fb;border:2px solid #38536f}
+:where(html[data-theme=dark]) #master #optsM button.yes {background:#20503f}
+:where(html[data-theme=dark]) #master #optsM button.no {background:#4e201f;border-color:#38536f}
+:where(html[data-theme=dark]) #studentM {border:1px solid #38536f}
+:where(html[data-theme=dark]) header {background:#142338}
+:where(html[data-theme=dark]) :is(input,select,textarea)::placeholder {color:#b2c8df}
+}

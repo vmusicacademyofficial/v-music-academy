@@ -1,0 +1,85 @@
+@media screen {
+html[data-theme=dark] { --navy:#e7f0fb;--muted:#bdd0e4;--pale:#101b2a;--panel:#192b42;--line:#38536f;--text:#c0d2e7 }
+:where(html[data-theme=dark]) body {background-color:#101b2a;color:#e7f0fb}
+/* index */
+:where(html[data-theme=dark]) body {background:#1c3d46;color:#e7f0fb}
+:where(html[data-theme=dark]) header {background:#192b42}
+:where(html[data-theme=dark]) button {background:#192b42}
+:where(html[data-theme=dark]) .brand small {color:#93d0fb}
+:where(html[data-theme=dark]) .back {background:#1c3447;color:#93c6fb}
+:where(html[data-theme=dark]) main {background:radial-gradient(ellipse at top,#1c3c45,transparent 60%),linear-gradient(#214253,#1c3947 78%)}
+:where(html[data-theme=dark]) h1 span {color:#93c0fb}
+:where(html[data-theme=dark]) h1 span:after {border-top:5px solid #38536f}
+:where(html[data-theme=dark]) .label {color:#93cbfb}
+:where(html[data-theme=dark]) .switch {background:#1d3349}
+:where(html[data-theme=dark]) .switch button {color:#c0d2e7}
+:where(html[data-theme=dark]) .toolbar {background:#192b42}
+:where(html[data-theme=dark]) .sheet, :where(html[data-theme=dark]) .side, :where(html[data-theme=dark]) .results {background:#192b42}
+:where(html[data-theme=dark]) #status {background:#1c3447;color:#93c8fb}
+:where(html[data-theme=dark]) #caption {color:#c0d2e7}
+:where(html[data-theme=dark]) .big {color:#93c0fb}
+:where(html[data-theme=dark]) #learnText {background:#1c3547}
+:where(html[data-theme=dark]) .tip {color:#c0d2e7}
+:where(html[data-theme=dark]) #picks button, :where(html[data-theme=dark]) .answer button {border:2px solid #38536f}
+:where(html[data-theme=dark]) .alt {background:#1d3048;color:#93c7fb}
+:where(html[data-theme=dark]) .answer .yes {color:#93fbd5;background:#1f4e3b}
+:where(html[data-theme=dark]) .answer .no {color:#fb93a5;background:#4d1e28}
+:where(html[data-theme=dark]) .steps i {background:#1e344c}
+:where(html[data-theme=dark]) .feedback {background:#1c3447}
+:where(html[data-theme=dark]) .feedback.good {background:#1d4935}
+:where(html[data-theme=dark]) .feedback.bad {background:#49371d}
+:where(html[data-theme=dark]) #next:disabled {background:#1d3149;color:#c0d2e7}
+:where(html[data-theme=dark]) footer {color:#c0d2e7}
+:where(html[data-theme=dark]) #instrument button:not(.white), :where(html[data-theme=dark]) #sound {color:#93c5fb;background:#1d3248}
+:where(html[data-theme=dark]) #keyboard .white {background:linear-gradient(#203550,#192b42 23%);color:#e7f0fb}
+:where(html[data-theme=dark]) #keyboard .white[aria-pressed=true] {background:#584a23}
+:where(html[data-theme=dark]) #keyboard .white.target {background:#235840}
+:where(html[data-theme=dark]) #keyboard .white.mistake {background:#5d2529}
+:where(html[data-theme=dark]) #keyHelp {color:#c0d2e7}
+:where(html[data-theme=dark]) #tally {color:#93bffb}
+:where(html[data-theme=dark]) #meter {background:#1c3147}
+:where(html[data-theme=dark]) #resource {color:#93bafb}
+:where(html[data-theme=dark]) #resource.urgent {color:#fb93af}
+:where(html[data-theme=dark]) #run {color:#c0d2e7}
+:where(html[data-theme=dark]) #track {background:#1f344f}
+:where(html[data-theme=dark]) #rules {color:#c0d2e7}
+:where(html[data-theme=dark]) #end {color:#fb93b1}
+:where(html[data-theme=dark]) #progressBtn {background:#49401d;color:#fbd293}
+:where(html[data-theme=dark]) #book {color:#e7f0fb;background:#192b42}
+:where(html[data-theme=dark]) .medal, :where(html[data-theme=dark]) .summaryStats div {background:#1d3348}
+:where(html[data-theme=dark]) .medal {color:#c0d2e7}
+:where(html[data-theme=dark]) .medal.earned {color:#e7f0fb;background:linear-gradient(#49401d,#46391c)}
+:where(html[data-theme=dark]) .earned b {color:#fbd693}
+:where(html[data-theme=dark]) .summaryStats strong {color:#93bdfb}
+:where(html[data-theme=dark]) .summaryStats span, :where(html[data-theme=dark]) #detailNote, :where(html[data-theme=dark]) #whereSaved {color:#c0d2e7}
+:where(html[data-theme=dark]) #earned, :where(html[data-theme=dark]) #clearBox {background:#49401d;color:#fbcd93}
+:where(html[data-theme=dark]) summary {color:#93c1fb}
+:where(html[data-theme=dark]) td, :where(html[data-theme=dark]) th {border-bottom:1px solid #38536f}
+:where(html[data-theme=dark]) th {background:#1d3348}
+:where(html[data-theme=dark]) tr.retry {background:#48221d;color:#c0d2e7}
+:where(html[data-theme=dark]) tr.pass td:last-child {color:#93fbdc}
+:where(html[data-theme=dark]) #resetBtn, :where(html[data-theme=dark]) #okReset {color:#fb93a5}
+:where(html[data-theme=dark]) .roomNav button {background:#192b42}
+:where(html[data-theme=dark]) #setup, :where(html[data-theme=dark]) .arena, :where(html[data-theme=dark]) #confirmAbandon {background:#192b42}
+:where(html[data-theme=dark]) .settings label {color:#c0d2e7}
+:where(html[data-theme=dark]) .settings input, :where(html[data-theme=dark]) .settings select {background:#1c3146;color:#e7f0fb;border:1px solid #38536f}
+:where(html[data-theme=dark]) #teamError, :where(html[data-theme=dark]) #roomNotice {color:#fb93af}
+:where(html[data-theme=dark]) #scores button {background:#192b42}
+:where(html[data-theme=dark]) #roomMeter {background:#1e344b}
+:where(html[data-theme=dark]) #roomClock {color:#93bdfb}
+:where(html[data-theme=dark]) #roomClock.red {color:#fb93b0}
+:where(html[data-theme=dark]) .teacher {background:#1c3447}
+:where(html[data-theme=dark]) .teacher h2 {color:#e7f0fb}
+:where(html[data-theme=dark]) .teacher p {color:#c0d2e7}
+:where(html[data-theme=dark]) .teacher button {background:#192b42}
+:where(html[data-theme=dark]) #teacherTools button {background:#192b42}
+:where(html[data-theme=dark]) #abandon, :where(html[data-theme=dark]) #discard {color:#fb93a7}
+:where(html[data-theme=dark]) #paper {background:#192b42;color:#e7f0fb}
+:where(html[data-theme=dark]) #paper input, :where(html[data-theme=dark]) #paper select {border:1px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) #sheet td, :where(html[data-theme=dark]) #sheet th {border:1px solid #38536f}
+:where(html[data-theme=dark]) #sheet tr:first-child, :where(html[data-theme=dark]) #sheet tr:last-child {background:#1d3649}
+:where(html[data-theme=dark]) #soloAward, :where(html[data-theme=dark]) #teamAward {background:#524621;color:#e7f0fb}
+:where(html[data-theme=dark]) header {background:#142338}
+:where(html[data-theme=dark]) :is(input,select,textarea)::placeholder {color:#b2c8df}
+:where(html[data-theme=dark]) :is(#staff,#classStaff svg){background:#f6fbff;color:#142f50;border-radius:12px}
+}

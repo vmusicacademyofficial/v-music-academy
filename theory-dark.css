@@ -1,0 +1,230 @@
+@media screen {
+html[data-theme=dark] { --navy:#e7f0fb;--muted:#bdd0e4;--pale:#101b2a;--panel:#192b42;--line:#38536f;--text:#c0d2e7 }
+:where(html[data-theme=dark]) body {background-color:#101b2a;color:#e7f0fb}
+/* style */
+html[data-theme=dark] {--text:#c0d2e7;--line:#38536f;--panel:#1c3346}
+:where(html[data-theme=dark]) body {background:#101b2a}
+:where(html[data-theme=dark]) .skip {background:#192b42}
+:where(html[data-theme=dark]) header {background:#192b42}
+:where(html[data-theme=dark]) .brand small {color:#93d6fb}
+:where(html[data-theme=dark]) .header-inner nav a:hover, :where(html[data-theme=dark]) .header-inner nav .active {background:#1d3149;color:#93cbfb}
+:where(html[data-theme=dark]) .hero {background:linear-gradient(115deg,#1c3547,#1f3b4d);border:1px solid #38536f}
+:where(html[data-theme=dark]) .hero h1 {color:#e7f0fb}
+:where(html[data-theme=dark]) .hero-aside {color:#93cbfb;background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .search input {border:1px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) .search input::placeholder {color:#c0d2e7}
+:where(html[data-theme=dark]) .category {background:#192b42}
+:where(html[data-theme=dark]) .panel {background:#192b42}
+:where(html[data-theme=dark]) .topic-row .number {color:#c0d2e7}
+:where(html[data-theme=dark]) .status {color:#c0d2e7;background:#1d3548}
+:where(html[data-theme=dark]) .available {background:#1d4a36;color:#93fbdd}
+:where(html[data-theme=dark]) .topic-list a:hover {background:#1c3447}
+:where(html[data-theme=dark]) .side-links a {color:#c0d2e7;background:#1c3346}
+:where(html[data-theme=dark]) .side-links a:hover {background:#1d3149;color:#93cbfb}
+:where(html[data-theme=dark]) .side-links .current {background:#1d3149;color:#93cbfb}
+:where(html[data-theme=dark]) .back {color:#93cbfb}
+/* form-lessons */
+:where(html[data-theme=dark]) .form-ready .status {background:#1e4a2b;color:#93fbc5}
+:where(html[data-theme=dark]) .form-table {border:1px solid #38536f}
+:where(html[data-theme=dark]) .form-table th, :where(html[data-theme=dark]) .form-table td {border-bottom:1px solid #38536f}
+:where(html[data-theme=dark]) .form-table thead {background:#2b1e4b;color:#e7f0fb}
+:where(html[data-theme=dark]) .form-block {border:1px solid #38536f;background:#2a1e4b;color:#e7f0fb}
+:where(html[data-theme=dark]) .form-block[data-kind=b] {background:#1d4a45;color:#93f0fb;border-color:#38536f}
+:where(html[data-theme=dark]) .form-block[data-kind=c] {background:#49381d;color:#fbc193;border-color:#38536f}
+:where(html[data-theme=dark]) .form-block[data-kind=d] {background:#1e2e4b;color:#c0d2e7;border-color:#38536f}
+:where(html[data-theme=dark]) .form-block[data-kind=other]:nth-child(2) {background:#1d4a45;color:#93f0fb;border-color:#38536f}
+:where(html[data-theme=dark]) .form-build-slots span {border:1px dashed #38536f;background:#2f1d49;color:#e7f0fb}
+:where(html[data-theme=dark]) .form-build-slots span.filled {background:#1e4b28;border:1px solid #38536f;color:#c0d2e7}
+:where(html[data-theme=dark]) .form-figure {background:#192b42;border:1px solid #38536f;color:#e7f0fb}
+:where(html[data-theme=dark]) .form-keys>div, :where(html[data-theme=dark]) .form-composite>div {border:1px solid #38536f;color:#e7f0fb;background:#2b1e4b}
+:where(html[data-theme=dark]) .form-keys>div:nth-child(2), :where(html[data-theme=dark]) .form-composite>div:nth-child(2) {background:#1d4a45;color:#93f0fb;border-color:#38536f}
+:where(html[data-theme=dark]) .form-canon .entry {background:#2e1f4e;color:#e7f0fb}
+:where(html[data-theme=dark]) .form-canon .continue {background:#2a1d49;color:#c0d2e7;border:1px dashed #38536f}
+/* history */
+:where(html[data-theme=dark]) .history-timeline a {background:#1d3248;border:1px solid #38536f;color:#e7f0fb}
+:where(html[data-theme=dark]) .history-timeline a[aria-current=page] {background:#1f344d}
+:where(html[data-theme=dark]) .history-ready {color:#93fbc5;background:#1d492e}
+:where(html[data-theme=dark]) .history-person {border:1px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) .history-person figure {background:#21354d}
+:where(html[data-theme=dark]) .history-person img {background:#21354d}
+:where(html[data-theme=dark]) .history-person figcaption {color:#c0d2e7}
+:where(html[data-theme=dark]) .history-terms div {background:#1d3248}
+:where(html[data-theme=dark]) .history-terms dt {color:#93c9fb}
+:where(html[data-theme=dark]) .history-form span {background:#1d3149;color:#93c9fb}
+/* phase2 */
+:where(html[data-theme=dark]) .history-search label {color:#93c9fb}
+:where(html[data-theme=dark]) .history-search input, :where(html[data-theme=dark]) .history-search select {border:1px solid #38536f;background:#192b42;color:#e7f0fb}
+:where(html[data-theme=dark]) .history-composer-card {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .history-composer-card h3 {color:#93c9fb}
+:where(html[data-theme=dark]) .history-meta {color:#c0d2e7}
+:where(html[data-theme=dark]) .history-revision {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .history-revision summary {color:#93c9fb}
+:where(html[data-theme=dark]) .history-photo {border:1px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) .history-photo img {background:#21354d}
+:where(html[data-theme=dark]) .history-graphic-score span {border:1px solid #38536f;background:#1d3248;color:#93c9fb}
+/* instruments */
+:where(html[data-theme=dark]) .instrument-photo {background:#1c3346;border:1px solid #38536f}
+:where(html[data-theme=dark]) .instrument-photo>a {background:#192b42}
+:where(html[data-theme=dark]) .instrument-photo img {background:#192b42}
+:where(html[data-theme=dark]) .instrument-photo figcaption {color:#e7f0fb}
+:where(html[data-theme=dark]) .instrument-photo figcaption small {color:#c0d2e7}
+:where(html[data-theme=dark]) .instrument-photo a, :where(html[data-theme=dark]) .lesson #learn p a {color:#93cbfb}
+:where(html[data-theme=dark]) .practice-counter {color:#c0d2e7}
+:where(html[data-theme=dark]) .practice-btn[data-chosen=true] {background:#1c3647}
+:where(html[data-theme=dark]) .unpitched {background:#192b42;border:1px solid #38536f;color:#e7f0fb}
+:where(html[data-theme=dark]) .perc-clef {background:#192b42}
+:where(html[data-theme=dark]) .perc-meter {background:#192b42}
+/* phase2 */
+:where(html[data-theme=dark]) .phase-flow>span {border:1px solid #38536f;background:#1c3447;color:#e7f0fb}
+:where(html[data-theme=dark]) .phase-lab {background:#1c3346;border:1px solid #38536f}
+:where(html[data-theme=dark]) .phase-lab select {border:1px solid #38536f;background:#192b42;color:#e7f0fb}
+:where(html[data-theme=dark]) .phase-step {border:1px solid #38536f;background:#192b42;color:#e7f0fb}
+/* phase3 */
+:where(html[data-theme=dark]) .p3-lab {border:1px solid #38536f;background:#1c3346;color:#e7f0fb}
+:where(html[data-theme=dark]) .p3-lab select {border:1px solid #38536f;background:#192b42;color:#e7f0fb}
+:where(html[data-theme=dark]) .p3-feedback {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .p3-feedback.good {background:#1c4632}
+:where(html[data-theme=dark]) .p3-feedback.retry {border-color:#38536f;background:#46371c}
+:where(html[data-theme=dark]) .p3-stage {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .p3-stage button {border:1px solid #38536f;color:#e7f0fb}
+:where(html[data-theme=dark]) .p3-stage button[data-family=strings] {background:#1e304a}
+:where(html[data-theme=dark]) .p3-stage button[data-family=woodwind] {background:#1d4a37}
+:where(html[data-theme=dark]) .p3-stage button[data-family=brass] {background:#493c1d}
+:where(html[data-theme=dark]) .p3-stage button[data-family=percussion] {background:#4c1e20}
+:where(html[data-theme=dark]) .p3-stage button[data-family=additional] {background:#321e4b}
+:where(html[data-theme=dark]) .p3-stage button[data-family=leader] {background:#21354d}
+:where(html[data-theme=dark]) .p3-stage-caption {color:#c0d2e7}
+:where(html[data-theme=dark]) .p3-legend span {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .ensemble-order span {background:#1c3447;border:1px solid #38536f}
+:where(html[data-theme=dark]) .p3-player {border:1px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) .p3-player button {border:1px solid #38536f;background:#1d3348;color:#e7f0fb}
+:where(html[data-theme=dark]) .p3-sample {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .p3-quiz-choices button[data-correct-choice=true] {background:#1d4a31}
+:where(html[data-theme=dark]) .p3-quiz-choices button[data-wrong-choice=true] {background:#482c1d}
+/* lesson */
+:where(html[data-theme=dark]) .lesson-menu a {background:#192b42;border:1px solid #38536f;color:#93cbfb}
+:where(html[data-theme=dark]) .lesson-menu a:hover {background:#192b42}
+:where(html[data-theme=dark]) .clef-symbol {color:#e7f0fb}
+:where(html[data-theme=dark]) .note-label {color:#93cbfb}
+:where(html[data-theme=dark]) .music-glyph {color:#e7f0fb}
+:where(html[data-theme=dark]) .learn-table th {background:#1d3348;color:#e7f0fb}
+:where(html[data-theme=dark]) .duration-track {background:#1d3649}
+:where(html[data-theme=dark]) .activity-panel {background:#1c3346}
+:where(html[data-theme=dark]) .activity-panel .activity-box {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .activity-prompt {color:#e7f0fb}
+:where(html[data-theme=dark]) .practice-btn, :where(html[data-theme=dark]) .answer-btn, :where(html[data-theme=dark]) .lesson-btn {border:1px solid #38536f;background:#192b42;color:#e7f0fb}
+:where(html[data-theme=dark]) .practice-btn:hover, :where(html[data-theme=dark]) .answer-btn:hover, :where(html[data-theme=dark]) .lesson-btn:hover {background:#1d3149}
+:where(html[data-theme=dark]) .feedback {color:#c0d2e7}
+:where(html[data-theme=dark]) .feedback.good {color:#93fbdc}
+:where(html[data-theme=dark]) .feedback.retry {color:#fbc893}
+:where(html[data-theme=dark]) .position-grid button::after {border:1px solid #38536f}
+:where(html[data-theme=dark]) .keyboard button {background:linear-gradient(#1d2f4a,#192b42 34%);color:#e7f0fb}
+:where(html[data-theme=dark]) .keyboard button.selected {background:#544722;color:#e7f0fb}
+:where(html[data-theme=dark]) .beat-total {color:#e7f0fb}
+:where(html[data-theme=dark]) .beat-sequence {background:#1c3446}
+:where(html[data-theme=dark]) .beat-chip {background:#1e364c;color:#93cbfb}
+:where(html[data-theme=dark]) .answer-btn.correct {background:#1e4a32;color:#93fbda}
+:where(html[data-theme=dark]) .answer-btn.wrong {background:#49311d;color:#fbbe93}
+:where(html[data-theme=dark]) .quiz-score {background:#1c3147;color:#93cbfb}
+:where(html[data-theme=dark]) .resources .worksheet {background:#192b42}
+:where(html[data-theme=dark]) .worksheet .write-line {border-bottom:1px solid #38536f}
+:where(html[data-theme=dark]) .worksheet summary {color:#93cbfb}
+:where(html[data-theme=dark]) .lesson-pagination a {color:#93cbfb}
+:where(html[data-theme=dark]) .lesson .game-link {color:#93cbfb}
+/* science-lessons */
+:where(html[data-theme=dark]) .science-ready .status {background:#1e4a2b;color:#93fbc5}
+:where(html[data-theme=dark]) .science-flow>div {border:1px solid #38536f;background:#1c4747;color:#93f1fb}
+:where(html[data-theme=dark]) .science-flow strong {color:#93f2fb}
+:where(html[data-theme=dark]) .science-slider output {color:#93f2fb;background:#1e484a}
+:where(html[data-theme=dark]) .science-slider select {border:1px solid #38536f;background:var(--card,#192b42);color:#93f1fb}
+:where(html[data-theme=dark]) .science-equation {border:1px solid #38536f;background:#1d4749;color:#93f1fb}
+:where(html[data-theme=dark]) .science-bar-chart {background:#1d4a4a}
+/* science-phase2 */
+:where(html[data-theme=dark]) .sci2-slots span {background:#1c4246;color:#93f1fb}
+:where(html[data-theme=dark]) .sci2-slots .filled {background:#1f4d2d;color:#c0d2e7;border:1px solid #38536f}
+:where(html[data-theme=dark]) .sci2-event {border:1px solid #38536f;background:#1d4848;color:#93f1fb}
+/* phase2 */
+:where(html[data-theme=dark]) .style-movements>div, :where(html[data-theme=dark]) .style-group, :where(html[data-theme=dark]) .style-blues-grid>div {border:1px solid #38536f;background:#1d3248;color:#e7f0fb}
+:where(html[data-theme=dark]) .style-people {color:#93ccfb}
+:where(html[data-theme=dark]) .style-blues-grid .style-chord-iv {background:#1e4b21;border-color:#38536f;color:#e7f0fb}
+:where(html[data-theme=dark]) .style-blues-grid .style-chord-v {background:#493a1d;border-color:#38536f;color:#fbd493}
+/* phase3 */
+:where(html[data-theme=dark]) .phase3-beats span {border:1px solid #38536f;background:#1d3248;color:#c0d2e7}
+:where(html[data-theme=dark]) .phase3-beats .accent {background:#203a4f;color:#e7f0fb}
+:where(html[data-theme=dark]) .phase3-process>div {background:#1d3248;border:1px solid #38536f;color:#e7f0fb}
+:where(html[data-theme=dark]) .phase3-wave {border:1px solid #38536f;background:#1d3248;color:#e7f0fb}
+:where(html[data-theme=dark]) .phase3-wave svg {color:#93d2fb}
+:where(html[data-theme=dark]) .phase3-envelope {background:#1d3248;color:#e7f0fb;border:1px solid #38536f}
+:where(html[data-theme=dark]) .phase3-envelope svg {color:#93d2fb}
+/* phase4 */
+:where(html[data-theme=dark]) .phase4-steps>div {background:#1d3248;color:#e7f0fb;border:1px solid #38536f}
+:where(html[data-theme=dark]) .phase4-slots span {background:#1c3247;color:#e7f0fb}
+:where(html[data-theme=dark]) .phase4-slots .filled {background:#1f4d2d;border:1px solid #38536f;color:#c0d2e7}
+/* styles-lessons */
+:where(html[data-theme=dark]) .styles-ready .status {background:#1e4a2b;color:#93fbc5}
+:where(html[data-theme=dark]) .style-photo {border:1px solid #38536f;background:var(--card,#192b42)}
+:where(html[data-theme=dark]) .style-photo figcaption {color:var(--text,#e7f0fb)}
+:where(html[data-theme=dark]) .style-beats span {border:1px solid #38536f;background:#1c3247;color:#e7f0fb}
+:where(html[data-theme=dark]) .style-beats .accent {background:#1f364e;color:#e7f0fb}
+:where(html[data-theme=dark]) .style-demo, :where(html[data-theme=dark]) .style-challenge {border:1px solid #38536f}
+:where(html[data-theme=dark]) .style-table th, :where(html[data-theme=dark]) .style-table td {border-bottom:1px solid #38536f}
+:where(html[data-theme=dark]) .style-table thead th {background:#1f3a4d;color:#e7f0fb}
+/* terms-phase2 */
+:where(html[data-theme=dark]) .glossary-controls input, :where(html[data-theme=dark]) .glossary-controls select {background:#192b42;color:#e7f0fb}
+/* terms */
+:where(html[data-theme=dark]) .terms-ready .status {background:#1e4a2b;color:#93fbc5}
+:where(html[data-theme=dark]) .terms-table {border:1px solid #38536f}
+:where(html[data-theme=dark]) .terms-table th, :where(html[data-theme=dark]) .terms-table td {border-bottom:1px solid #38536f}
+:where(html[data-theme=dark]) .terms-table thead {background:#4a351e;color:#fbc093}
+:where(html[data-theme=dark]) .terms-lab select, :where(html[data-theme=dark]) [data-terms-repeat] select {color:#e7f0fb;background:#192b42}
+:where(html[data-theme=dark]) .terms-lab output {color:#fbc193}
+:where(html[data-theme=dark]) .terms-beats span {border:1px solid #38536f;background:#4a351e;color:#fbbd93}
+:where(html[data-theme=dark]) .terms-mark {background:#47341c;color:#fbbf93}
+:where(html[data-theme=dark]) .terms-route span {background:#47341c;color:#fbbd93;border:1px solid #38536f}
+:where(html[data-theme=dark]) .terms-route .route-note {background:#21354d;color:#c0d2e7}
+/* theory-search */
+:where(html[data-theme=dark]) .theory-search-box {border:1px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) .theory-search-icon {color:#93cbfb}
+:where(html[data-theme=dark]) .theory-search-box button {background:#1d3149;color:#93cbfb}
+:where(html[data-theme=dark]) .theory-category-filter select {background:#192b42}
+:where(html[data-theme=dark]) .theory-result {background:#192b42}
+:where(html[data-theme=dark]) .theory-result:hover, :where(html[data-theme=dark]) .theory-result:focus-visible {background:#1c3346}
+:where(html[data-theme=dark]) .theory-result-path {color:#c0d2e7}
+:where(html[data-theme=dark]) .theory-result-title {color:#93ccfb}
+:where(html[data-theme=dark]) .theory-result-type {color:#93cbfb;background:#1d3149}
+:where(html[data-theme=dark]) .theory-result-arrow {color:#93cbfb}
+:where(html[data-theme=dark]) .theory-result mark {background:#4d421f}
+:where(html[data-theme=dark]) .theory-more {border:1px solid #38536f;background:#1d3149;color:#93cbfb}
+:where(html[data-theme=dark]) .theory-more:hover {background:#1f374e}
+/* world-lessons */
+:where(html[data-theme=dark]) .world-ready .status {background:#1e4a2b;color:#93fbc5}
+:where(html[data-theme=dark]) .world-table {border:1px solid #38536f}
+:where(html[data-theme=dark]) .world-table th, :where(html[data-theme=dark]) .world-table td {border-bottom:1px solid #38536f}
+:where(html[data-theme=dark]) .world-table thead {background:#1e324b;color:#93c2fb}
+:where(html[data-theme=dark]) .world-photo {border:1px solid #38536f;background:#1c2b45;color:#e7f0fb}
+:where(html[data-theme=dark]) .world-photo img {background:#1e334a}
+:where(html[data-theme=dark]) .world-lab {border:1px solid #38536f;background:var(--panel,#1c2e46);color:#e7f0fb}
+:where(html[data-theme=dark]) .world-beat {border:1px solid #38536f;background:#1e324b;color:#93c2fb}
+:where(html[data-theme=dark]) .world-beat.accent {background:#213753}
+:where(html[data-theme=dark]) .world-beat.wave {background:#4e3e1f}
+:where(html[data-theme=dark]) .pitch-compare, :where(html[data-theme=dark]) .world-groups {border:1px solid #38536f;background:#1c2e46;color:#e7f0fb}
+:where(html[data-theme=dark]) .pitch-row span {background:#203550;color:#93c2fb}
+:where(html[data-theme=dark]) .pitch-row .pitch-gap {background:#21354d;color:#c0d2e7}
+:where(html[data-theme=dark]) .group-row span {background:#203550}
+:where(html[data-theme=dark]) .group-row span:nth-child(2) {background:#1f4e3f;color:#93fbe6}
+:where(html[data-theme=dark]) .group-row span:nth-child(3) {background:#4e3c1f;color:#fbc993}
+:where(html[data-theme=dark]) .world-beat.cross-a {background:#213753}
+:where(html[data-theme=dark]) .world-beat.cross-b {background:#4e3e1f}
+:where(html[data-theme=dark]) .world-beat.cross-both {background:#3a2358}
+:where(html[data-theme=dark]) header {background:#142338}
+:where(html[data-theme=dark]) :is(input,select,textarea)::placeholder {color:#b2c8df}
+html[data-theme=dark] {--blue:#8ecbff}
+:where(html[data-theme=dark]) .category {color:#edf5ff}
+:where(html[data-theme=dark]) .category :is(.status,.arrow,.action,.link),:where(html[data-theme=dark]) .category>span:last-child {color:#96d3ff}
+:where(html[data-theme=dark]) :is(.notation,.staff,.keyboard-example span,.terms-figure,.science-plot,.science-longitudinal,.phase-wave) {color:#142f50;--navy:#142f50;--text:#486079;--blue:#0769c5;color-scheme:light}
+:where(html[data-theme=dark]) :is(.notation,.staff) {background:#f6fbff}
+:where(html[data-theme=dark]) :is(.practice-btn,.theory-search-box button,.theory-more) {--blue:#1265bc}
+:where(html[data-theme=dark]) .header-inner nav {margin-left:auto}
+@media(max-width:740px){:where(html[data-theme=dark]) .header-inner nav{margin-left:0}}
+}
+@media screen{html[data-theme=dark] .category-bottom{color:#94cdff}}

@@ -1,0 +1,42 @@
+@media screen {
+html[data-theme=dark] { --navy:#e7f0fb;--muted:#bdd0e4;--pale:#101b2a;--panel:#192b42;--line:#38536f;--text:#c0d2e7 }
+:where(html[data-theme=dark]) body {background-color:#101b2a;color:#e7f0fb}
+/* index */
+html[data-theme=dark] {--muted:#c0d2e7;--line:#38536f}
+:where(html[data-theme=dark]) header {background:#192b42}
+:where(html[data-theme=dark]) .hero {background:linear-gradient(115deg,#1c3947,#1f3b4e);border-bottom:1px solid #38536f}
+:where(html[data-theme=dark]) .crumb {color:#c0d2e7}
+:where(html[data-theme=dark]) .hero p {color:#c0d2e7}
+:where(html[data-theme=dark]) .btn.secondary {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .btn.secondary:hover {background:#1d3348}
+:where(html[data-theme=dark]) .hero-panel {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .hero-panel a {background:#1c3146}
+:where(html[data-theme=dark]) .hero-panel a:hover {background:#1e364a}
+:where(html[data-theme=dark]) .category {background:#192b42}
+:where(html[data-theme=dark]) .category:hover, :where(html[data-theme=dark]) .category[aria-pressed=true] {background:#1c3347}
+:where(html[data-theme=dark]) .category:nth-child(2n) .symbol {background:#1d4a38;color:#93fbdd}
+:where(html[data-theme=dark]) .category:nth-child(3n) .symbol {background:#2b1e4b;color:#c0d2e7}
+:where(html[data-theme=dark]) .library {background:#192b42}
+:where(html[data-theme=dark]) input, :where(html[data-theme=dark]) select {border:1px solid #38536f;background:#192b42}
+:where(html[data-theme=dark]) .resource {background:#192b42}
+:where(html[data-theme=dark]) .preview-art {background:linear-gradient(130deg,#1d3749,#1f334f)}
+:where(html[data-theme=dark]) .paper-icon {background:#192b42;color:#93c9fb}
+:where(html[data-theme=dark]) .paper-icon i {background:#213952}
+:where(html[data-theme=dark]) .meta {color:#93cbfb}
+:where(html[data-theme=dark]) .future {background:#192b42}
+:where(html[data-theme=dark]) .future ul {color:#c0d2e7}
+:where(html[data-theme=dark]) .status {color:#c0d2e7}
+:where(html[data-theme=dark]) .dialogbar {background:#192b42}
+:where(html[data-theme=dark]) .paper {color:#e7f0fb}
+:where(html[data-theme=dark]) .paper .byline {color:#c0d2e7}
+:where(html[data-theme=dark]) .paper-grid>div {border:1px solid #38536f}
+:where(html[data-theme=dark]) .paper th, :where(html[data-theme=dark]) .paper td {border:1px solid #38536f}
+:where(html[data-theme=dark]) .paper summary {color:#93cbfb}
+:where(html[data-theme=dark]) header {background:#142338}
+:where(html[data-theme=dark]) :is(input,select,textarea)::placeholder {color:#b2c8df}
+:where(html[data-theme=dark]) :is(a:not(.btn),.crumb,.category) {--blue:#8bcaff}
+}
+@media screen{
+html[data-theme=dark] .btn.secondary,html[data-theme=dark] button:not(.btn,.vma-mode){--blue:#91ccff}
+html[data-theme=dark] dialog{background:#192b42}
+}

@@ -1,0 +1,29 @@
+@media screen {
+html[data-theme=dark] { --navy:#e7f0fb;--muted:#bdd0e4;--pale:#101b2a;--panel:#192b42;--line:#38536f;--text:#c0d2e7 }
+:where(html[data-theme=dark]) body {background-color:#101b2a;color:#e7f0fb}
+/* index */
+:where(html[data-theme=dark]) body {color:#e7f0fb}
+:where(html[data-theme=dark]) .brand small {color:#93d4fb}
+:where(html[data-theme=dark]) nav a:hover, :where(html[data-theme=dark]) nav [aria-current] {color:#93bffb}
+:where(html[data-theme=dark]) .hero {background:linear-gradient(115deg,#1c3846,#214252 78%,#1e3d4b)}
+:where(html[data-theme=dark]) .label, :where(html[data-theme=dark]) .tag {color:#93cbfb}
+:where(html[data-theme=dark]) h1 span {color:#93c3fb}
+:where(html[data-theme=dark]) .copy p, :where(html[data-theme=dark]) .game-content p, :where(html[data-theme=dark]) .section-heading p {color:#c0d2e7}
+:where(html[data-theme=dark]) .steps .hit {background:#255d4b}
+:where(html[data-theme=dark]) .game-card {border:1px solid #38536f}
+:where(html[data-theme=dark]) .coming-soon {background:#1d3549;color:#c0d2e7}
+:where(html[data-theme=dark]) .info-box {background:#1c3647}
+:where(html[data-theme=dark]) .peek {color:#e7f0fb}
+:where(html[data-theme=dark]) .peek b, :where(html[data-theme=dark]) .filters b {background:#192b42;color:#93c4fb}
+:where(html[data-theme=dark]) #soon {background:linear-gradient(#1c3447,#192b42)}
+:where(html[data-theme=dark]) .filters button {background:#192b42;color:#93c1fb;border:1px solid #38536f}
+:where(html[data-theme=dark]) .filters b {background:#1d3349}
+:where(html[data-theme=dark]) #lineup article {background:#192b42;border:1px solid #38536f}
+:where(html[data-theme=dark]) .soon-top small {border:1px solid #38536f;color:#c0d2e7}
+:where(html[data-theme=dark]) #lineup p {color:#c0d2e7}
+:where(html[data-theme=dark]) .soon-foot {color:#c0d2e7}
+:where(html[data-theme=dark]) .soon-foot a {color:#93c4fb}
+:where(html[data-theme=dark]) header {background:#142338}
+:where(html[data-theme=dark]) :is(input,select,textarea)::placeholder {color:#b2c8df}
+:where(html[data-theme=dark]) .game-art{color:#142f50}:where(html[data-theme=dark]) .hero svg.edge path{fill:#101b2a}
+}
