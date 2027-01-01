@@ -43,3 +43,12 @@
 }
 @media(max-width:1040px){.navbar .nav-links.open{align-items:stretch}.navbar .nav-links .nav-cta{margin-bottom:6px}}
 @media(max-width:400px){.hero-buttons .btn{padding:12px 14px;font-size:.9rem}.navbar .header-tools button{width:34px;height:36px}}
+
+.youtube-actions .btn{align-items:center;gap:8px}
+.youtube-section :is(.option-arrow,.btn span){display:inline-flex;align-items:center}
+.youtube-section .channel-icon svg{display:block;flex:none}
+[data-theme=dark] .youtube-section .channel-icon{background:#442636;color:#ff94a8}
+@media(prefers-reduced-motion:no-preference){
+ .youtube-section .option-arrow svg{transition:transform .2s}
+ .youtube-section .channel-link:is(:hover,:focus-visible) .option-arrow svg{transform:translate(2px,-2px)}
+}
